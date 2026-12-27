@@ -100,9 +100,10 @@ header nav a:hover{text-decoration:underline}
 .tape.b{right:2%;bottom:15%;transform:rotate(-8deg);background:var(--orange);color:var(--ink)}
 .weeks{margin-top:clamp(48px,6vw,84px)}
 .weeks h3{margin-bottom:20px}
-.weeks ol{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
-.weeks li{grid-column:span var(--n);background:var(--ink);color:#fff;border-radius:18px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;line-height:1.35;font-size:16px}
+.weeks ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.weeks li{background:var(--ink);color:#fff;border-radius:18px;padding:18px;min-height:230px;display:flex;flex-direction:column;gap:28px;line-height:1.45;font-size:15px}
 .weeks li span{color:var(--mint);font-weight:500;font-size:14px;white-space:nowrap}
+.weeks li b{display:block;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.3;margin-bottom:6px}
 .weeks li:nth-child(n+6){background:#fff;color:var(--ink)}
 .weeks li:nth-child(n+6) span{color:#17633a}
 
@@ -144,11 +145,6 @@ figcaption{margin-top:12px;font-size:15px;opacity:.9}
 
 #genesis{background:var(--night);color:#fff;overflow:hidden}
 .shapes{position:absolute;top:0;right:0;width:min(44vw,560px)}
-.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px 40px;margin-bottom:clamp(48px,6vw,80px)}
-.nums dd{font-size:clamp(46px,7.2vw,112px);line-height:1;white-space:nowrap}
-.nums dd small{font:700 .34em/1 var(--sans);letter-spacing:-.02em;margin:0 .15em}
-.nums dt{margin-top:8px;color:#cfcfcf}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .mosaic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-bottom:clamp(44px,5vw,72px)}
 .mosaic>figure img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
 .mosaic>figure{position:relative}
@@ -196,10 +192,8 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
 @media(max-width:860px){
   .profile,.title,.film,.work,.mosaic{grid-template-columns:minmax(0,1fr)}
   .oval{max-width:300px;margin-inline:auto;padding:9px}
-  .weeks ol{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .weeks li{grid-column:span 2;min-height:118px}
-  .weeks li:nth-child(-n+2){grid-column:span 3}
-  .weeks li:nth-child(n+6){grid-column:1/-1;min-height:96px}
+  .weeks ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .weeks li{min-height:190px}
   .flow{grid-template-columns:minmax(0,1fr)}
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow li{border-top:0;border-left:2px solid #ffffff90;padding:0 0 26px 24px}
@@ -230,10 +224,10 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
   .disc{aspect-ratio:1/.5}
   .zones dl{padding:20px 0 0}
   .zones li:nth-child(2) .disc{margin-inline:0;aspect-ratio:1/.5}
-  .nums{grid-template-columns:minmax(0,1fr)}
-  .nums dd{font-size:64px}
   .papers img{padding:8px}
   .feats{grid-template-columns:minmax(0,1fr);gap:14px}
+  .weeks ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .weeks li{padding:16px;min-height:170px;gap:20px}
   .shift thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .shift,.shift tbody,.shift tr{display:block}
   .shift tr{padding:16px 0;border-top:1px solid rgb(255 255 255/.35)}
@@ -301,7 +295,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       </div>
       <div>
         <h3>사용 도구</h3>
-        <p>Premiere Pro, After Effects<br>Excel, AI 도구</p>
+        <p>Premiere Pro, After Effects<br>ChatGPT, Claude<br>Excel, PowerPoint</p>
       </div>
     </div>
   </div>
@@ -377,14 +371,14 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       </div>
     </div>
     <div class="weeks">
-      <h3>굴리기부터 실외 라운드까지, 15차시 구성</h3>
+      <h3>안전교육부터 라운딩까지, 15차시 6단계</h3>
       <ol>
-        <li style="--n:2"><span>1차시</span>오리엔테이션, 안전 교육</li>
-        <li style="--n:3"><span>2~5차시</span>롤러로 롤링 자세와 타겟 연습</li>
-        <li style="--n:2"><span>6~7차시</span>런처로 치핑</li>
-        <li style="--n:2"><span>8~9차시</span>피칭</li>
-        <li style="--n:2"><span>10~11차시</span>런칭, 스윙과 피니시</li>
-        <li style="--n:4"><span>12~15차시</span>드라이빙 레인지, 실내 6홀 라운드, 실외 파3 라운드 체험</li>
+        <li><span>1단계<br>1차시</span><div><b>안전교육</b><p>오리엔테이션과 안전 교육</p></div></li>
+        <li><span>2단계<br>2~5차시</span><div><b>롤링</b><p>롤러로 롤링 자세와 타겟 연습</p></div></li>
+        <li><span>3단계<br>6~7차시</span><div><b>치핑</b><p>런처로 치핑 자세 익히기</p></div></li>
+        <li><span>4단계<br>8~9차시</span><div><b>피칭</b><p>치핑 숙달과 피칭 자세</p></div></li>
+        <li><span>5단계<br>10~11차시</span><div><b>런칭</b><p>런칭 자세, 스윙과 피니시</p></div></li>
+        <li><span>6단계<br>12~15차시</span><div><b>라운딩</b><p>드라이빙 레인지, 실내 6홀 라운드, 실외 파3 라운드 체험</p></div></li>
       </ol>
     </div>
   </div>
@@ -411,7 +405,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
         <div><dt>담당 업무</dt><dd>행사 기획 및 현장 운영 총괄</dd></div>
         <div><dt>행사 계획</dt><dd>세부 운영 계획, 행사 개요 등</dd></div>
         <div><dt>현장 스케치 영상</dt><dd>주요 현장 촬영 및 편집</dd></div>
-        <div><dt>일시와 참가 인원</dt><dd>2026년 2월 5일, 약 180명</dd></div>
+        <div><dt>일시와 참가 인원</dt><dd>2026년 2월 5일, 약 200명 참석</dd></div>
       </dl>
     </div>
     <div class="zone-intro">
@@ -458,8 +452,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       <a class="pill" href="https://www.mhnse.com/news/articleView.html?idxno=506904" target="_blank" rel="noopener">언론 보도 보기</a>
     </div>
     <dl class="facts">
-      <div><dt>참가 인원</dt><dd>약 180명 (계획 약 200명)</dd></div>
-      <div><dt>만족도</dt><dd>학생, 학부모, 교사 모두 매우 만족</dd></div>
+      <div><dt>참가 인원</dt><dd>약 200명</dd></div>
       <div><dt>후속 수업</dt><dd>서울경수초 스내그 에듀테크 교실에서 2026년 정규 수업 진행</dd></div>
       <div><dt>언론 보도</dt><dd>MHN, 2026년 2월 5일</dd></div>
     </dl>
@@ -476,11 +469,6 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       </div>
       <p>대회 기간에 체험 부스 운영을 총괄하고 현장 상황에 맞춰 프로그램 진행을 조율했습니다.</p>
     </div>
-    <dl class="nums">
-      <div><dt>참가 인원</dt><dd class="serif"><small>약</small>300<small>명</small></dd></div>
-      <div><dt>2026년 10월 22일부터 25일까지</dt><dd class="serif">4<small>일</small></dd></div>
-      <div><dt>풀스윙, 롤러 지그재그 달리기, 퍼팅</dt><dd class="serif">3<small>코스</small></dd></div>
-    </dl>
     <div class="mosaic">
       <figure><img src="images/fanvillage-cover.jpg" width="719" height="398" loading="lazy" alt="제네시스 챔피언십 팬 빌리지 결과보고서 표지"></figure>
       <div>
@@ -490,6 +478,8 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     </div>
     <div class="two">
       <dl class="facts">
+        <div><dt>일정과 참가 인원</dt><dd>2026년 10월 22일부터 25일까지, 약 300명</dd></div>
+        <div><dt>체험 코스</dt><dd>풀스윙, 롤러 지그재그 달리기, 퍼팅</dd></div>
         <div><dt>운영 개요</dt><dd>운영 일정과 체험 프로그램 구성, 운영 인력 등</dd></div>
         <div><dt>운영 결과</dt><dd>참여 현황, 현장 사진, 현장 영상 촬영 및 제작</dd></div>
       </dl>
