@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>유준환 포트폴리오</title>
+<meta name="claude:search" content="기획, 운영, 교육, 콘텐츠 제작 경력을 담은 유준환의 웹 포트폴리오. 학력과 경력, 스내그골프 교사 지도서, 3+ 건강 채움 데이, 제네시스 챔피언십 체험부스 프로젝트와 업무 경험, 연락처를 한 페이지에서 스크롤하며 본다. 초록 표지와 흑백 매듭 조형, 프로젝트마다 다른 색면으로 구성했다. Portfolio, resume, personal site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="복잡한 일도 직접 해보고, 누구나 쉽게 할 수 있게 바꾸는 유준환의 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --green:#0b6b40;--lime:#d7f0a0;--ink:#101a14;--mint:#5fe293;--blue:#2346b5;--sky:#dde4f8;
+  --night:#151515;--orange:#ff6c22;--olive:#434a2c;--sand:#ece6c9;--field:#ebefe1;
+  --serif:Newsreader,"Times New Roman",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --gut:max(5vw,20px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 var(--sans);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,dl,dd,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h2{font-size:clamp(34px,5.2vw,68px);line-height:1.14;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+h3{font-size:clamp(21px,2vw,27px);line-height:1.35;letter-spacing:-.02em;font-weight:700}
+.wrap{max-width:1320px;margin-inline:auto}
+section,footer{padding:clamp(72px,9vw,136px) var(--gut);position:relative}
+.kind{font-weight:600;font-size:16px;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:6px 22px;border:1.5px solid currentColor;border-radius:99px;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none}
+a.pill{transition:background .2s,color .2s}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.035em}
+
+/* running header: takes the colour of the section beneath it */
+header{position:sticky;top:0;z-index:20;background:var(--bar,var(--green));color:var(--barink,#fff);transition:background .35s,color .35s}
+header>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-inline:var(--gut);height:52px;font-size:15px;font-weight:600}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+header nav a:hover{text-decoration:underline}
+
+/* cover */
+#top{background:var(--green);color:#fff;padding:0;overflow:hidden;height:calc(100svh - 52px);min-height:620px;max-height:980px}
+#top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orbit{position:absolute;left:0;right:0;top:7%;bottom:7%;border:1px solid #ffffff80;border-radius:50%}
+.form{position:absolute;width:min(50vw,86vh,760px);left:50%;top:50%;transform:translate(-53%,-42%)}
+#top h1{position:absolute;left:var(--gut);top:50%;transform:translateY(-56%);line-height:.86;z-index:2}
+#top h1 small{display:flex;align-items:center;gap:.35em;font-size:clamp(52px,7.4vw,116px);font-style:italic;font-weight:300}
+#top h1 small b{font:600 clamp(15px,1.45vw,21px)/1 var(--sans);letter-spacing:0;border:1.5px solid #fff;border-radius:50%;padding:1em 1.9em;white-space:nowrap}
+#top h1 span{display:block;font-size:clamp(80px,12.6vw,204px)}
+.lead{background:var(--green);position:absolute;right:var(--gut);top:11%;text-align:right;color:var(--lime);font-size:clamp(21px,2.35vw,40px);line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.foot{position:absolute;left:var(--gut);right:var(--gut);bottom:34px;display:flex;justify-content:space-between;align-items:end;gap:20px;z-index:2;font-weight:600}
+.foot ul{display:flex;gap:10px;flex-wrap:wrap}
+
+/* profile */
+.profile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:center}
+.oval{width:100%;max-width:460px;aspect-ratio:4/5;border-radius:50%;background:var(--green);padding:12px}
+.oval img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:50%}
+.name h2{font-size:clamp(52px,6vw,84px);line-height:1}
+.name p{margin-top:14px;font-weight:600;font-size:19px;color:var(--green)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,4vw,64px)}
+.cols h3{color:var(--green);margin-bottom:18px}
+.cols .wide{grid-column:1/-1}
+.edu li{display:grid;grid-template-columns:172px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid #cfd8d0}
+.edu time,.jobs time{font-variant-numeric:tabular-nums;color:#4b5a50}
+.edu b,.jobs b{display:block;font-size:19px;line-height:1.4}
+.muted{color:#4b5a50}
+
+/* career */
+#career{padding-top:0;scroll-margin-top:72px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.years{color:var(--green);line-height:.8;font-size:clamp(84px,12vw,190px);white-space:nowrap}
+.years small{font:700 22px/1 var(--sans);letter-spacing:-.02em;margin-right:14px;vertical-align:.12em}
+.bar{display:grid;grid-template-columns:84fr 5fr 3fr 15fr;height:64px;margin-bottom:10px}
+.bar i{background:var(--green);border-radius:99px}
+.bar i:nth-child(2){visibility:hidden}.bar i:nth-child(3){background:var(--orange)}.bar i:nth-child(4){background:var(--mint)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:#4b5a50;margin-bottom:36px}
+.jobs li{display:grid;grid-template-columns:3fr 4fr 5fr;gap:6px 32px;padding:24px 0;border-top:1px solid #cfd8d0}
+.jobs b{font-size:22px}
+.jobs b::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c);margin-right:.45em}
+
+/* projects */
+.title{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.title p:last-child{font-size:18px}
+.title h2{max-width:14em}
+.facts{display:grid;gap:22px}
+.facts dt{font-weight:700;font-size:19px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px)}
+
+#guide{background:var(--mint)}
+.book{position:relative;display:flex;justify-content:center;padding:18px 0 64px}
+.book img{width:min(38%,446px);box-shadow:0 26px 50px #06402055}
+.book img:nth-child(1){transform:rotate(-7deg) translate(4%,3%);z-index:1}
+.book img:nth-child(2){transform:rotate(4deg)}
+.tape{position:absolute;z-index:3;background:var(--ink);color:#fff;font-weight:700;font-size:clamp(17px,2.3vw,32px);letter-spacing:-.02em;padding:.32em .8em;white-space:nowrap}
+.tape.a{left:3%;top:9%;transform:rotate(-13deg)}
+.tape.b{right:2%;bottom:15%;transform:rotate(-8deg);background:var(--orange);color:var(--ink)}
+.weeks{margin-top:clamp(48px,6vw,84px)}
+.weeks h3{margin-bottom:20px}
+.weeks ol{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
+.weeks li{grid-column:span var(--n);background:var(--ink);color:#fff;border-radius:18px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;line-height:1.35;font-size:16px}
+.weeks li span{color:var(--mint);font-weight:500;font-size:14px;white-space:nowrap}
+.weeks li:nth-child(n+6){background:#fff;color:var(--ink)}
+.weeks li:nth-child(n+6) span{color:#17633a}
+
+#health{background:var(--blue);color:#fff}
+.film{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);align-items:center}
+.film img{width:100%;border-radius:50% / 50%;aspect-ratio:16/10;object-fit:cover}
+.play{display:grid;place-items:center;border-radius:50%}
+.play>*{grid-area:1/1}
+.play .pill{background:#fff;color:var(--blue);border-color:#fff;z-index:1;align-self:end;margin-bottom:9%;transition:background .2s,color .2s}
+.play:hover .pill{background:var(--blue);color:#fff}
+figcaption{margin-top:12px;font-size:15px;opacity:.9}
+.zone-intro{margin-top:clamp(56px,7vw,96px);display:grid;gap:14px}
+.zone-intro p{max-width:44em;line-height:1.65}
+.zone-intro .ask{font-size:clamp(24px,3vw,40px);line-height:1.35;letter-spacing:-.03em;font-weight:700;color:var(--lime);max-width:none;text-wrap:balance}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,3.5vw,48px) 0 clamp(56px,7vw,96px)}
+.disc{aspect-ratio:1/.72;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-content:center;text-align:center;padding:8%;line-height:1.45;font-weight:600}
+.zones li:nth-child(2) .disc{background:var(--sky);margin-inline:-5%;aspect-ratio:1.1/.72;position:relative;z-index:1}
+.zones h4{color:var(--blue);font-size:clamp(26px,3.2vw,46px);line-height:1.2;margin-bottom:8px}
+.zones dl{padding:28px clamp(14px,2.4vw,36px) 0;line-height:1.6}
+.zones dt{font-weight:700;color:var(--lime)}
+.zones dd{margin:2px 0 16px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.flow li{border-top:2px solid #ffffff90;padding:18px 18px 0 0;position:relative;line-height:1.45}
+.flow li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--lime)}
+.flow time{display:block;font-size:clamp(26px,2.8vw,38px);line-height:1.2;margin-bottom:6px}
+.papers{background:var(--sky);color:var(--ink)}
+.papers img{background:#fff;padding:18px;width:100%}
+.papers .two{align-items:start}
+
+#genesis{background:var(--night);color:#fff;overflow:hidden}
+.shapes{position:absolute;top:0;right:0;width:min(44vw,560px)}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px 40px;margin-bottom:clamp(48px,6vw,80px)}
+.nums dd{font-size:clamp(46px,7.2vw,112px);line-height:1;white-space:nowrap}
+.nums dd small{font:700 .34em/1 var(--sans);letter-spacing:-.02em;margin:0 .15em}
+.nums dt{margin-top:8px;color:#cfcfcf}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.mosaic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-bottom:clamp(44px,5vw,72px)}
+.mosaic>figure img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.mosaic>figure{position:relative}
+.mosaic>div{display:grid;gap:18px;align-content:space-between}
+.mosaic div img{width:100%}
+#genesis .pill{background:#fff;color:var(--night);border-color:#fff}
+#genesis .pill:hover{background:var(--night);color:#fff}
+#guide .pill{background:var(--ink);color:#fff;border-color:var(--ink)}
+#guide .pill:hover{background:transparent;color:var(--ink)}
+
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,100px)}
+.work h2{font-size:clamp(32px,4.2vw,56px)}
+.list li{padding:24px 0;border-top:1.5px solid currentColor}
+.list li:last-child{padding-bottom:0}
+.list h3{margin-bottom:6px}
+.list small{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+#events{background:var(--orange)}
+#army{background:var(--olive);color:var(--sand);overflow:hidden}
+.award{border:1.5px solid var(--sand);border-radius:50%;aspect-ratio:1.35;display:grid;place-content:center;text-align:center;margin-top:44px;padding:20px;max-width:480px}
+.award b{font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1.3}
+#ops{background:var(--field)}
+.dash{margin-top:clamp(48px,6vw,84px);background:var(--green);border-radius:28px;padding:clamp(16px,4vw,56px) clamp(16px,4vw,56px) 0;overflow:hidden;color:#fff}
+.dash h3{margin-bottom:4px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:28px;line-height:1.5}
+.feats dt{font-weight:700;color:var(--lime);margin-bottom:4px}
+.dash .note{margin-top:28px;font-size:15px}
+.dash img{margin-top:12px;width:100%;border-radius:14px 14px 0 0}
+
+footer{background:var(--green);color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:space-between;gap:80px}
+footer .form{width:min(62vw,720px);left:auto;right:-9vw;top:auto;bottom:-24%;transform:none}
+footer h2{font:300 clamp(64px,11.4vw,184px)/.9 var(--serif);letter-spacing:-.035em;position:relative;z-index:1}
+footer h2 i{display:block}
+footer address{font-style:normal;position:relative;z-index:1;font-size:clamp(19px,2vw,27px);font-weight:600;line-height:1.5}
+footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);text-decoration-thickness:1px}
+
+@media(max-width:860px){
+  .profile,.title,.film,.work,.mosaic{grid-template-columns:minmax(0,1fr)}
+  .oval{max-width:300px;margin-inline:auto;padding:9px}
+  .weeks ol{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .weeks li{grid-column:span 2;min-height:118px}
+  .weeks li:nth-child(-n+2){grid-column:span 3}
+  .weeks li:nth-child(n+6){grid-column:1/-1;min-height:96px}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li{border-top:0;border-left:2px solid #ffffff90;padding:0 0 26px 24px}
+  .flow li::before{left:-8px;top:10px}
+  .shapes{opacity:.16}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  header>div{font-size:14px;gap:8px}
+  header nav{gap:13px}
+  #top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:34px var(--gut) 28px}
+  .lead,.foot,#top h1,#top .form{position:relative;inset:auto;transform:none}
+  .lead{text-align:left;order:0;font-size:clamp(24px,7vw,30px)}
+  #top .form{order:1;width:88vw;max-width:none;margin:18px -14vw -22vw auto}
+  #top h1{order:2}
+  #top h1 small{font-size:15vw}
+  #top h1 span{font-size:24.5vw}
+  .foot{order:3;display:block;margin-top:34px}
+  .foot p{display:none}
+  .cols,.two{grid-template-columns:minmax(0,1fr)}
+  .edu li,.jobs li{grid-template-columns:minmax(0,1fr)}
+  .bar{height:40px}
+  .book{margin-inline:-8px;padding-bottom:78px}
+  .book img{width:51%}
+  .zones{grid-template-columns:minmax(0,1fr);gap:28px}
+  .disc{aspect-ratio:1/.5}
+  .zones dl{padding:20px 0 0}
+  .zones li:nth-child(2) .disc{margin-inline:0;aspect-ratio:1/.5}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .nums dd{font-size:64px}
+  .papers img{padding:8px}
+  .dash{margin-inline:-6px}
+  .feats{grid-template-columns:minmax(0,1fr);gap:14px}
+  footer{justify-content:flex-start;gap:36px;min-height:0;padding-bottom:78vw}
+  footer .form{width:104vw;right:-22vw;bottom:-34vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="#top">유준환</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#profile">소개</a>
+      <a href="#career">경력</a>
+      <a href="#guide">프로젝트</a>
+      <a href="#work">업무</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top">
+  <div class="orbit"></div>
+  <img class="form" src="images/knot.png" width="1100" height="1100" alt="">
+  <p class="lead">복잡한 일도 직접 해보고,<br>누구나 쉽게 할 수 있게<br>바꾸는 유준환입니다.</p>
+  <h1 class="serif" lang="en"><small>2026 <b>WORKS</b></small><span>Portfolio</span></h1>
+  <div class="foot">
+    <p>유준환<br>기획·운영·교육·콘텐츠 제작</p>
+    <ul>
+      <li><a class="pill" href="#guide">교육 콘텐츠</a></li>
+      <li><a class="pill" href="#health">학교 행사</a></li>
+      <li><a class="pill" href="#genesis">대회 체험부스</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap profile">
+    <div class="oval"><img src="images/profile.jpg" width="960" height="1235" alt="유준환 프로필 사진"></div>
+    <div class="cols">
+      <div class="wide name">
+        <h2>유준환</h2>
+        <p>기획·운영·교육·콘텐츠 제작</p>
+      </div>
+      <div class="wide">
+        <h3>학력 및 교육</h3>
+        <ul class="edu">
+          <li><time>2025.03 ~ 2025.06</time><div><b>스포츠 마케팅 아카데미 수료</b><span class="muted">브리온스포츠·스포츠잡스</span></div></li>
+          <li><time>2025.01</time><div><b>PC활용능력평가시험(PCT) 합격</b><span class="muted">한국정보산업연합회</span></div></li>
+          <li><time>2019.02 ~ 2021.02</time><div><b>영진사이버대학 졸업</b><span class="muted">컴퓨터정보통신학과</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>주요 분야</h3>
+        <p>스포츠 교육 콘텐츠 기획<br>지도자 연수 및 행사 운영<br>교육·홍보 영상 제작</p>
+      </div>
+      <div>
+        <h3>사용 도구</h3>
+        <p>Premiere Pro, After Effects<br>Excel, AI 도구</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="head">
+      <h2>경력 개요</h2>
+      <p class="years serif"><small>총 경력</small>8<small style="margin:0 0 0 8px">년</small></p>
+    </div>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="ends"><span>2018.02</span><span>재직 중</span></p>
+    <ol class="jobs">
+      <li><time>2025.10 ~ 재직 중</time><div><b style="--c:var(--mint)">㈜바이스앤</b><span class="muted">학교체육팀 사원</span></div><p>스포츠 교육 콘텐츠 기획<br>지도자 연수 및 행사 운영</p></li>
+      <li><time>2025.07 ~ 2025.09</time><div><b style="--c:var(--orange)">㈜임페리얼스포츠</b><span class="muted">사원</span></div><p>스포츠용품 판매 및 고객 응대<br>재고 관리와 매장 프로모션 운영</p></li>
+      <li><time>2018.02 ~ 2025.01</time><div><b style="--c:var(--green)">육군본부</b><span class="muted">중사</span></div><p>정보통신 운용 매뉴얼 개발 및 교육<br>외부 제휴 행사와 정보통신 예산 관리</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <p class="kind">주요 프로젝트 · 교육 콘텐츠 기획</p>
+        <h2>초등 체육 수업 활동 교사 지도서 기획 및 초안 작성</h2>
+      </div>
+      <p>초등 교사가 스내그골프 수업을 준비하고 차시별로 진행할 수 있도록 15주 교안을 기획하고 초안을 작성했습니다.</p>
+    </div>
+    <div class="book">
+      <img src="images/guide-cover.jpg" width="446" height="625" alt="스내그골프 초등학교 체육 수업 활동 교사지도서 표지">
+      <img src="images/guide-contents.jpg" width="446" height="625" alt="지도서 목차와 15차시 수업 주제 표">
+      <span class="tape a">15주 스내그골프 교안</span>
+      <span class="tape b">기획·초안 작성</span>
+    </div>
+    <div class="two">
+      <dl class="facts">
+        <div><dt>차시별 활동</dt><dd>주차별 활동 순서와 지도 방법</dd></div>
+        <div><dt>수업 준비</dt><dd>교구 사용법, 활동 대형, 안전 수칙</dd></div>
+      </dl>
+      <div>
+        <p style="margin-bottom:18px"><strong>초등 체육 수업 활동 교사 지도서</strong><br>15주 수업안과 지도 방법을 담은 교사용 자료</p>
+        <a class="pill" href="https://drive.google.com/file/d/1kiCA6WF2ES93kQpFw21zx9liXzlJmn-K/view?usp=sharing" target="_blank" rel="noopener">지도서 보기</a>
+      </div>
+    </div>
+    <div class="weeks">
+      <h3>굴리기부터 실외 라운드까지, 15차시 구성</h3>
+      <ol>
+        <li style="--n:2"><span>1차시</span>오리엔테이션, 안전 교육</li>
+        <li style="--n:3"><span>2~5차시</span>롤러로 롤링 자세와 타겟 연습</li>
+        <li style="--n:2"><span>6~7차시</span>런처로 치핑</li>
+        <li style="--n:2"><span>8~9차시</span>피칭</li>
+        <li style="--n:2"><span>10~11차시</span>런칭, 스윙과 피니시</li>
+        <li style="--n:4"><span>12~15차시</span>드라이빙 레인지, 실내 6홀 라운드, 실외 파3 라운드 체험</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="health">
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <p class="kind">주요 프로젝트 · 행사 기획·운영</p>
+        <h2>서울경수초 ‘3+ 건강 채움 데이’ 기획·운영</h2>
+      </div>
+      <p>서울경수초에서 진행한 학교 연계 행사로, 행사 흐름을 설계하고 당일 운영을 총괄했습니다.</p>
+    </div>
+    <div class="film">
+      <figure>
+        <a class="play" href="https://youtu.be/-pu5_n-Bd54?si=zy1Bqlilot0J5knv" target="_blank" rel="noopener">
+          <img src="images/health-video.jpg" width="1038" height="586" alt="스크린 앞에 참가자들이 나란히 서 있는 행사 현장">
+          <span class="pill">현장 스케치영상 보기</span>
+        </a>
+        <figcaption>현장 스케치영상 제작 결과물</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>담당 업무</dt><dd>행사 기획 및 현장 운영 총괄</dd></div>
+        <div><dt>행사 계획</dt><dd>세부 운영 계획, 행사 개요 등</dd></div>
+        <div><dt>현장 스케치영상</dt><dd>주요 현장 촬영 및 편집</dd></div>
+        <div><dt>일시와 참가 대상</dt><dd>2026년 2월 5일, 약 200명</dd></div>
+      </dl>
+    </div>
+    <div class="zone-intro">
+      <h3>몸·마음·정신으로 나눈 구역 기획</h3>
+      <p class="ask">스내그골프가 아이들의 신체적·정서적 발달에 어떤 효과를 줄 수 있을까?</p>
+      <p>이 고민에서 출발해 ‘3+ 건강’을 세 구역으로 나누고, 구역마다 알맞은 활동을 예로 들어 기획했습니다.</p>
+    </div>
+    <ul class="zones">
+      <li>
+        <div class="disc"><h4>몸</h4><p>신체 밸런스와<br>협응력</p></div>
+        <dl><dt>활동 예시</dt><dd>런처로 스윙 궤적 익히기와 풀스윙</dd><dt>신체 발달</dt><dd>온몸을 함께 쓰며 신체 조절 능력 향상</dd></dl>
+      </li>
+      <li>
+        <div class="disc"><h4>마음</h4><p>심리적 안정과<br>평정심</p></div>
+        <dl><dt>활동 예시</dt><dd>롤러로 거리별 퍼팅과 타겟 안착</dd><dt>정서 발달</dt><dd>힘을 세밀하게 다루며 자기 조절력 향상</dd></dl>
+      </li>
+      <li>
+        <div class="disc"><h4>정신</h4><p>집중력과<br>전략적 사고</p></div>
+        <dl><dt>활동 예시</dt><dd>목표 타겟을 노리는 포인트 공략</dd><dt>사고력 발달</dt><dd>거리와 코스를 분석하며 문제 해결력 향상</dd></dl>
+      </li>
+    </ul>
+    <h3>40분 행사 흐름</h3>
+    <ol class="flow">
+      <li><time class="serif">13:00</time>개회식 및 인사 말씀</li>
+      <li><time class="serif">13:05</time>영상 시청 및 구호</li>
+      <li><time class="serif">13:10</time>프로와 함께하는 구역별 시타</li>
+      <li><time class="serif">13:20</time>정리 및 이동</li>
+      <li><time class="serif">13:30</time>시타·장타 이벤트와 타겟 챌린지</li>
+    </ol>
+  </div>
+</section>
+<section class="papers">
+  <div class="wrap two">
+    <figure><img src="images/health-plan.jpg" width="697" height="683" loading="lazy" alt="3+ 건강 채움 데이 세부 운영 계획: 행사명, 일시, 장소, 참가대상"><figcaption>세부 운영 계획</figcaption></figure>
+    <figure><img src="images/health-schedule.png" width="558" height="661" loading="lazy" alt="세부 운영 일정표와 구역별 활동 내용, 교육적 가치"><figcaption>운영 일정과 구역별 활동</figcaption></figure>
+  </div>
+</section>
+
+<section id="genesis">
+  <svg class="shapes" viewBox="0 0 560 200" aria-hidden="true" fill="#fff"><path d="M0 0h100a50 50 0 0 1-100 0M0 60h100a50 50 0 0 1-100 0M250 0h50v50a50 50 0 1 1-50-50zM460 0h100v100H460z"/><path d="M400 0h10a50 50 0 0 1 0 100h-10z" opacity=".4"/></svg>
+  <div class="wrap">
+    <div class="title" style="padding-top:clamp(20px,7vw,110px)">
+      <div>
+        <p class="kind">주요 프로젝트 · 대회 기획·운영</p>
+        <h2>2026 제네시스 챔피언십 체험부스 운영 총괄</h2>
+      </div>
+      <p>대회 기간 체험부스 운영을 총괄하고, 현장 상황에 맞춰 프로그램 진행을 조율했습니다.</p>
+    </div>
+    <dl class="nums">
+      <div><dt>참가 인원</dt><dd class="serif"><small>약</small>300<small>명</small></dd></div>
+      <div><dt>2026년 10월 22일부터 25일까지</dt><dd class="serif">4<small>일</small></dd></div>
+      <div><dt>풀스윙, 롤러 지그재그 달리기, 퍼팅</dt><dd class="serif">3<small>코스</small></dd></div>
+    </dl>
+    <div class="mosaic">
+      <figure><img src="images/fanvillage-cover.jpg" width="719" height="398" loading="lazy" alt="제네시스 챔피언십 팬 빌리지 결과보고서 표지"></figure>
+      <div>
+        <img src="images/fanvillage-coaching.jpg" width="1400" height="788" loading="lazy" alt="체험부스에서 참가자 옆에 서서 퍼팅을 지도하는 모습">
+        <img src="images/fanvillage-layout.jpg" width="719" height="385" loading="lazy" alt="결과보고서의 프로그램 배치도">
+      </div>
+    </div>
+    <div class="two">
+      <dl class="facts">
+        <div><dt>운영 개요</dt><dd>운영 일정과 체험 프로그램 구성, 운영인력 등</dd></div>
+        <div><dt>운영 결과</dt><dd>참여 현황, 현장사진, 현장영상 촬영 및 제작</dd></div>
+      </dl>
+      <div>
+        <p style="margin-bottom:18px"><strong>체험 프로그램 현장 운영</strong><br>현장 영상은 유튜브 쇼츠에서 볼 수 있습니다.</p>
+        <a class="pill" href="https://youtube.com/shorts/q8o0WpGuiXg?si=y5QnViypzD76qfIs" target="_blank" rel="noopener">체험부스 현장 영상 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap work">
+    <div>
+      <p class="kind">㈜바이스앤 학교체육팀</p>
+      <h2>학교 체육 수업과 지도자 연수</h2>
+    </div>
+    <ul class="list">
+      <li><small>유치원·초등학교 수업</small><h3>스내그골프 수업 매뉴얼 개발</h3><p>교사가 주차별 수업을 운영할 수 있도록 차시 구성과 활동별 지도 방법을 정리했습니다.</p></li>
+      <li><small>유치원·초등학교 수업</small><h3>정규 수업 및 방과후 현장 지도</h3><p>서울압구정초와 당정초 등에서 직접 수업을 진행하고, 수업 내용을 일지로 남겨 매뉴얼 기획에 활용했습니다.</p></li>
+      <li><small>분기별 지도자 자격 연수</small><h3>연수 기획과 운영 총괄</h3><p>참가자를 모집하고 교육 자료를 제작했습니다. 만족도 조사를 진행하고 현장을 촬영해 연수 홍보자료를 만들었습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap work">
+    <div>
+      <p class="kind">㈜바이스앤 학교체육팀</p>
+      <h2>스포츠 행사 기획과 홍보</h2>
+    </div>
+    <ul class="list">
+      <li><small>전국 대회</small><h3>제13회 이희건 한일교류재단배 전국 스내그골프 대회</h3><p>대회 현장을 운영하고, 홍보영상을 기획·촬영했습니다.</p></li>
+      <li><small>학교·기관 연계 행사</small><h3>3+ 건강 채움 데이</h3><p>서울경수초 행사 운영을 총괄하고 대본과 스토리보드를 기획했습니다.</p></li>
+      <li><small>학교·기관 연계 행사</small><h3>스페이스원 체험 행사</h3><p>현대프리미엄아울렛에서 스내그골프 체험 행사를 기획하고 현장을 운영했습니다.</p></li>
+      <li><small>콘텐츠 제작</small><h3>교육·홍보 영상</h3><p>Premiere Pro와 After Effects로 영상을 기획, 촬영 및 편집했습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="army">
+  <div class="wrap work">
+    <div>
+      <p class="kind">육군본부 중사, 2018.02 ~ 2025.01</p>
+      <h2>정보통신 매뉴얼 개발과 교육</h2>
+      <div class="award"><b>군단장 표창</b><span>지휘통신체계 운용능력 발전 유공</span></div>
+    </div>
+    <ul class="list">
+      <li><h3>운용 매뉴얼 개발</h3><p>실무 운용자의 피드백을 수렴해 상용 정보통신장비 운용 매뉴얼을 작성했습니다. 지휘관에게 운용 방안을 발표하고 간부를 교육했습니다.</p></li>
+      <li><h3>기업 협업</h3><p>SK텔레콤과 간부 대상 통신기기 정비 지원 행사를 기획하고 운영을 총괄했습니다.</p></li>
+      <li><h3>예산</h3><p>부대별 정보통신 예산 소요를 취합해 연간 계획을 세우고 예산을 집행했습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ops">
+  <div class="wrap">
+    <div class="work">
+      <div>
+        <p class="kind">매장 및 사내 운영</p>
+        <h2>재고 관리와 업무 공유</h2>
+      </div>
+      <ul class="list">
+        <li><small>㈜임페리얼스포츠</small><h3>스포츠 리테일 운영</h3><p>스포츠용품 온·오프라인 판매와 고객 응대, 교환·환불 처리와 A/S 접수를 맡았습니다. 판매 데이터를 기반으로 재고 실사와 발주 요청을 하고, 시즌별 상품 진열과 매장 프로모션을 운영했습니다.</p></li>
+        <li><small>㈜바이스앤 학교체육팀</small><h3>물류 데이터와 업무 현황 관리</h3><p>AI 도구(ChatGPT, Claude)로 물류 추적 및 데이터 처리를 자동화하고, 팀의 일일·정기 업무를 대시보드에 모아 현황을 공유했습니다. 대시보드는 사내 PC를 서버로 활용해 운영했습니다.</p></li>
+      </ul>
+    </div>
+    <div class="dash">
+      <h3>팀 업무 대시보드</h3>
+      <p>일일·정기 업무와 진행 상황을 한 화면에서 확인</p>
+      <dl class="feats">
+        <div><dt>계정과 권한</dt><dd>직원 가입 신청과 관리자 승인, 권한 구분</dd></div>
+        <div><dt>변경 이력과 복구</dt><dd>작업 기록 확인, 삭제 항목 30일 보관</dd></div>
+        <div><dt>자동 백업과 배송 조회</dt><dd>매일 오후 6시 백업, 배송 상태 확인</dd></div>
+        <div><dt>시간대별 화면 색상</dt><dd>시간에 따라 흰색·검정·녹색 전환</dd></div>
+      </dl>
+      <p class="note">버전 1.3.3 화면이며, 표시된 숫자는 예시입니다.</p>
+      <img src="images/vise-n-dashboard-133.png" width="2046" height="996" loading="lazy" alt="사내 업무 대시보드 1.3.3의 메인 화면. 왼쪽에 캘린더, 교육사업, 행사 운영, 상담, 판매현황, 변경 이력, 휴지통 메뉴가 있고 오른쪽에 등록 현황과 오늘 처리할 일이 보인다. 숫자는 예시">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <img class="form" src="images/ring.png" width="1100" height="1100" loading="lazy" alt="">
+  <h2 lang="en"><i>Thank you</i>for watching</h2>
+  <address>
+    유준환
+    <a href="mailto:junhwan0729@gmail.com">junhwan0729@gmail.com</a>
+  </address>
+</footer>
+
+<script>
+{
+  const bands = [...document.querySelectorAll('section, footer')], root = document.documentElement;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const now = bands.findLast(b => b.getBoundingClientRect().top <= 53) || bands[0];
+    const s = getComputedStyle(now), clear = s.backgroundColor === 'rgba(0, 0, 0, 0)';
+    root.style.setProperty('--bar', clear ? '#fff' : s.backgroundColor);
+    root.style.setProperty('--barink', s.color);
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  paint();
+}
+</script>
+</body>
+</html>
