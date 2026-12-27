@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>유준환 포트폴리오</title>
-<meta name="claude:search" content="기획, 운영, 교육, 콘텐츠 제작 경력을 담은 유준환의 웹 포트폴리오. 학력과 경력, 스내그골프 교사 지도서, 3+ 건강 채움 데이, 제네시스 챔피언십 체험부스 프로젝트와 업무 경험, 연락처를 한 페이지에서 스크롤하며 본다. 초록 표지와 흑백 매듭 조형, 프로젝트마다 다른 색면으로 구성했다. Portfolio, resume, personal site.">
+<meta name="claude:search" content="기획, 운영, 교육, 콘텐츠 제작 경력을 담은 유준환의 웹 포트폴리오. 학력과 경력, 스내그골프 교사 지도서, 3+ 건강 채움 데이, 제네시스 챔피언십 체험 부스 프로젝트와 업무 경험, 연락처를 한 페이지에서 스크롤하며 본다. 초록 표지와 흑백 매듭 조형, 프로젝트마다 다른 색면으로 구성했다. Portfolio, resume, personal site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="복잡한 일도 직접 해보고, 누구나 쉽게 할 수 있게 바꾸는 유준환의 포트폴리오">
@@ -108,6 +108,12 @@ header nav a:hover{text-decoration:underline}
 
 #health{background:var(--blue);color:#fff}
 .film{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);align-items:center}
+@media(min-width:861px){
+  #health .title{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-bottom:clamp(32px,3.4vw,48px)}
+  #health .facts{gap:0}
+  #health .facts>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid rgb(255 255 255/.35)}
+  #health .facts>div:last-child{border-bottom:1px solid rgb(255 255 255/.35)}
+}
 .film img{width:100%;border-radius:50% / 50%;aspect-ratio:16/10;object-fit:cover}
 .play{display:grid;place-items:center;border-radius:50%}
 .play>*{grid-area:1/1}
@@ -247,7 +253,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     <ul>
       <li><a class="pill" href="#guide">교육 콘텐츠</a></li>
       <li><a class="pill" href="#health">학교 행사</a></li>
-      <li><a class="pill" href="#genesis">대회 체험부스</a></li>
+      <li><a class="pill" href="#genesis">대회 체험 부스</a></li>
     </ul>
   </div>
 </section>
@@ -301,23 +307,23 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     <div class="title">
       <div>
         <p class="kind">주요 프로젝트 · 교육 콘텐츠 기획</p>
-        <h2>초등 체육 수업 활동 교사 지도서 기획 및 초안 작성</h2>
+        <h2>초등 체육 수업 활동 교사 지도서 기획 및 제작</h2>
       </div>
-      <p>초등 교사가 스내그골프 수업을 준비하고 차시별로 진행할 수 있도록 15주 교안을 기획하고 초안을 작성했습니다.</p>
+      <p>초등 교사가 스내그골프 수업을 준비하고 차시별로 진행할 수 있도록 15주 교안을 기획·제작했습니다.</p>
     </div>
     <div class="book">
       <img src="images/guide-cover.jpg" width="446" height="625" alt="스내그골프 초등학교 체육 수업 활동 교사지도서 표지">
       <img src="images/guide-contents.jpg" width="446" height="625" alt="지도서 목차와 15차시 수업 주제 표">
       <span class="tape a">15주 스내그골프 교안</span>
-      <span class="tape b">기획·초안 작성</span>
+      <span class="tape b">기획·제작</span>
     </div>
     <div class="two">
       <dl class="facts">
-        <div><dt>차시별 활동</dt><dd>주차별 활동 순서와 지도 방법</dd></div>
+        <div><dt>차시별 활동</dt><dd>활동 순서와 지도 방법</dd></div>
         <div><dt>수업 준비</dt><dd>교구 사용법, 활동 대형, 안전 수칙</dd></div>
       </dl>
       <div>
-        <p style="margin-bottom:18px"><strong>초등 체육 수업 활동 교사 지도서</strong><br>15주 수업안과 지도 방법을 담은 교사용 자료</p>
+        <p style="margin-bottom:18px"><strong>초등 체육 수업 활동 교사 지도서</strong><br>15주 교안과 지도 방법을 담은 교사용 자료</p>
         <a class="pill" href="https://drive.google.com/file/d/1kiCA6WF2ES93kQpFw21zx9liXzlJmn-K/view?usp=sharing" target="_blank" rel="noopener">지도서 보기</a>
       </div>
     </div>
@@ -342,32 +348,32 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
         <p class="kind">주요 프로젝트 · 행사 기획·운영</p>
         <h2>서울경수초 ‘3+ 건강 채움 데이’ 기획·운영</h2>
       </div>
-      <p>서울경수초에서 진행한 학교 연계 행사로, 행사 흐름을 설계하고 당일 운영을 총괄했습니다.</p>
+      <p>서울경수초에서 진행한 학교 연계 행사의 흐름을 설계하고 당일 운영을 총괄했습니다.</p>
     </div>
     <div class="film">
       <figure>
         <a class="play" href="https://youtu.be/-pu5_n-Bd54?si=zy1Bqlilot0J5knv" target="_blank" rel="noopener">
           <img src="images/health-video.jpg" width="1038" height="586" alt="스크린 앞에 참가자들이 나란히 서 있는 행사 현장">
-          <span class="pill">현장 스케치영상 보기</span>
+          <span class="pill">현장 스케치 영상 보기</span>
         </a>
-        <figcaption>현장 스케치영상 제작 결과물</figcaption>
+        <figcaption>현장 스케치 영상 제작 결과물</figcaption>
       </figure>
       <dl class="facts">
         <div><dt>담당 업무</dt><dd>행사 기획 및 현장 운영 총괄</dd></div>
         <div><dt>행사 계획</dt><dd>세부 운영 계획, 행사 개요 등</dd></div>
-        <div><dt>현장 스케치영상</dt><dd>주요 현장 촬영 및 편집</dd></div>
+        <div><dt>현장 스케치 영상</dt><dd>주요 현장 촬영 및 편집</dd></div>
         <div><dt>일시와 참가 대상</dt><dd>2026년 2월 5일, 약 200명</dd></div>
       </dl>
     </div>
     <div class="zone-intro">
       <h3>몸·마음·정신으로 나눈 구역 기획</h3>
-      <p class="ask">스내그골프가 아이들의 신체적·정서적 발달에 어떤 효과를 줄 수 있을까?</p>
-      <p>이 고민에서 출발해 ‘3+ 건강’을 세 구역으로 나누고, 구역마다 알맞은 활동을 예로 들어 기획했습니다.</p>
+      <p class="ask">스내그골프는 아이들의 신체적·정서적 발달에 어떤 효과가 있을까?</p>
+      <p>이 고민에서 출발해 ‘3+ 건강’을 세 구역으로 나누고 구역마다 활동 예시를 정해 기획했습니다.</p>
     </div>
     <ul class="zones">
       <li>
         <div class="disc"><h4>몸</h4><p>신체 밸런스와<br>협응력</p></div>
-        <dl><dt>활동 예시</dt><dd>런처로 스윙 궤적 익히기와 풀스윙</dd><dt>신체 발달</dt><dd>온몸을 함께 쓰며 신체 조절 능력 향상</dd></dl>
+        <dl><dt>활동 예시</dt><dd>런처로 스윙 궤적 익히기, 풀스윙</dd><dt>신체 발달</dt><dd>온몸을 함께 쓰며 신체 조절 능력 향상</dd></dl>
       </li>
       <li>
         <div class="disc"><h4>마음</h4><p>심리적 안정과<br>평정심</p></div>
@@ -401,9 +407,9 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     <div class="title" style="padding-top:clamp(20px,7vw,110px)">
       <div>
         <p class="kind">주요 프로젝트 · 대회 기획·운영</p>
-        <h2>2026 제네시스 챔피언십 체험부스 운영 총괄</h2>
+        <h2>2026 제네시스 챔피언십 체험 부스 운영 총괄</h2>
       </div>
-      <p>대회 기간 체험부스 운영을 총괄하고, 현장 상황에 맞춰 프로그램 진행을 조율했습니다.</p>
+      <p>대회 기간에 체험 부스 운영을 총괄하고 현장 상황에 맞춰 프로그램 진행을 조율했습니다.</p>
     </div>
     <dl class="nums">
       <div><dt>참가 인원</dt><dd class="serif"><small>약</small>300<small>명</small></dd></div>
@@ -413,18 +419,18 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     <div class="mosaic">
       <figure><img src="images/fanvillage-cover.jpg" width="719" height="398" loading="lazy" alt="제네시스 챔피언십 팬 빌리지 결과보고서 표지"></figure>
       <div>
-        <img src="images/fanvillage-coaching.jpg" width="1400" height="788" loading="lazy" alt="체험부스에서 참가자 옆에 서서 퍼팅을 지도하는 모습">
+        <img src="images/fanvillage-coaching.jpg" width="1400" height="788" loading="lazy" alt="체험 부스에서 참가자 옆에 서서 퍼팅을 지도하는 모습">
         <img src="images/fanvillage-layout.jpg" width="719" height="385" loading="lazy" alt="결과보고서의 프로그램 배치도">
       </div>
     </div>
     <div class="two">
       <dl class="facts">
-        <div><dt>운영 개요</dt><dd>운영 일정과 체험 프로그램 구성, 운영인력 등</dd></div>
-        <div><dt>운영 결과</dt><dd>참여 현황, 현장사진, 현장영상 촬영 및 제작</dd></div>
+        <div><dt>운영 개요</dt><dd>운영 일정과 체험 프로그램 구성, 운영 인력 등</dd></div>
+        <div><dt>운영 결과</dt><dd>참여 현황, 현장 사진, 현장 영상 촬영 및 제작</dd></div>
       </dl>
       <div>
         <p style="margin-bottom:18px"><strong>체험 프로그램 현장 운영</strong><br>현장 영상은 유튜브 쇼츠에서 볼 수 있습니다.</p>
-        <a class="pill" href="https://youtube.com/shorts/q8o0WpGuiXg?si=y5QnViypzD76qfIs" target="_blank" rel="noopener">체험부스 현장 영상 보기</a>
+        <a class="pill" href="https://youtube.com/shorts/q8o0WpGuiXg?si=y5QnViypzD76qfIs" target="_blank" rel="noopener">체험 부스 현장 영상 보기</a>
       </div>
     </div>
   </div>
@@ -438,8 +444,8 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
     </div>
     <ul class="list">
       <li><small>유치원·초등학교 수업</small><h3>스내그골프 수업 매뉴얼 개발</h3><p>교사가 주차별 수업을 운영할 수 있도록 차시 구성과 활동별 지도 방법을 정리했습니다.</p></li>
-      <li><small>유치원·초등학교 수업</small><h3>정규 수업 및 방과후 현장 지도</h3><p>서울압구정초와 당정초 등에서 직접 수업을 진행하고, 수업 내용을 일지로 남겨 매뉴얼 기획에 활용했습니다.</p></li>
-      <li><small>분기별 지도자 자격 연수</small><h3>연수 기획과 운영 총괄</h3><p>참가자를 모집하고 교육 자료를 제작했습니다. 만족도 조사를 진행하고 현장을 촬영해 연수 홍보자료를 만들었습니다.</p></li>
+      <li><small>유치원·초등학교 수업</small><h3>정규 수업 및 방과후 현장 지도</h3><p>서울압구정초와 당정초 등에서 직접 수업을 진행하고 그 내용을 일지로 남겨 매뉴얼 기획에 활용했습니다.</p></li>
+      <li><small>분기별 지도자 자격 연수</small><h3>연수 기획과 운영 총괄</h3><p>참가자를 모집하고 교육 자료를 제작했습니다. 만족도 조사를 진행하고 현장을 촬영해 연수 홍보 자료를 만들었습니다.</p></li>
     </ul>
   </div>
 </section>
@@ -451,10 +457,10 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       <h2>스포츠 행사 기획과 홍보</h2>
     </div>
     <ul class="list">
-      <li><small>전국 대회</small><h3>제13회 이희건 한일교류재단배 전국 스내그골프 대회</h3><p>대회 현장을 운영하고, 홍보영상을 기획·촬영했습니다.</p></li>
+      <li><small>전국 대회</small><h3>제13회 이희건 한일교류재단배 전국 스내그골프 대회</h3><p>대회 현장을 운영하고 홍보 영상을 기획·촬영했습니다.</p></li>
       <li><small>학교·기관 연계 행사</small><h3>3+ 건강 채움 데이</h3><p>서울경수초 행사 운영을 총괄하고 대본과 스토리보드를 기획했습니다.</p></li>
       <li><small>학교·기관 연계 행사</small><h3>스페이스원 체험 행사</h3><p>현대프리미엄아울렛에서 스내그골프 체험 행사를 기획하고 현장을 운영했습니다.</p></li>
-      <li><small>콘텐츠 제작</small><h3>교육·홍보 영상</h3><p>Premiere Pro와 After Effects로 영상을 기획, 촬영 및 편집했습니다.</p></li>
+      <li><small>콘텐츠 제작</small><h3>교육·홍보 영상</h3><p>Premiere Pro와 After Effects로 영상을 기획·촬영·편집했습니다.</p></li>
     </ul>
   </div>
 </section>
@@ -467,7 +473,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
       <div class="award"><b>군단장 표창</b><span>지휘통신체계 운용능력 발전 유공</span></div>
     </div>
     <ul class="list">
-      <li><h3>운용 매뉴얼 개발</h3><p>실무 운용자의 피드백을 수렴해 상용 정보통신장비 운용 매뉴얼을 작성했습니다. 지휘관에게 운용 방안을 발표하고 간부를 교육했습니다.</p></li>
+      <li><h3>운용 매뉴얼 개발</h3><p>실무 운용자의 의견을 수렴해 상용 정보통신장비 운용 매뉴얼을 작성했습니다. 지휘관에게 운용 방안을 발표하고 간부를 교육했습니다.</p></li>
       <li><h3>기업 협업</h3><p>SK텔레콤과 간부 대상 통신기기 정비 지원 행사를 기획하고 운영을 총괄했습니다.</p></li>
       <li><h3>예산</h3><p>부대별 정보통신 예산 소요를 취합해 연간 계획을 세우고 예산을 집행했습니다.</p></li>
     </ul>
@@ -482,8 +488,8 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
         <h2>재고 관리와 업무 공유</h2>
       </div>
       <ul class="list">
-        <li><small>㈜임페리얼스포츠</small><h3>스포츠 리테일 운영</h3><p>스포츠용품 온·오프라인 판매와 고객 응대, 교환·환불 처리와 A/S 접수를 맡았습니다. 판매 데이터를 기반으로 재고 실사와 발주 요청을 하고, 시즌별 상품 진열과 매장 프로모션을 운영했습니다.</p></li>
-        <li><small>㈜바이스앤 학교체육팀</small><h3>물류 데이터와 업무 현황 관리</h3><p>AI 도구(ChatGPT, Claude)로 물류 추적 및 데이터 처리를 자동화하고, 팀의 일일·정기 업무를 대시보드에 모아 현황을 공유했습니다. 대시보드는 사내 PC를 서버로 활용해 운영했습니다.</p></li>
+        <li><small>㈜임페리얼스포츠</small><h3>스포츠 리테일 운영</h3><p>스포츠용품 온·오프라인 판매와 고객 응대, 교환·환불 처리와 A/S 접수를 맡았습니다. 판매 데이터를 바탕으로 재고를 실사하고 발주를 요청했습니다. 시즌별로 상품을 진열하고 매장 프로모션도 운영했습니다.</p></li>
+        <li><small>㈜바이스앤 학교체육팀</small><h3>물류 데이터와 업무 현황 관리</h3><p>AI 도구(ChatGPT, Claude)로 물류 추적과 데이터 처리를 자동화하고 팀의 일일·정기 업무를 대시보드에 모아 현황을 공유했습니다. 대시보드는 사내 PC를 서버로 활용해 운영했습니다.</p></li>
       </ul>
     </div>
     <div class="dash">
@@ -495,7 +501,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
         <div><dt>자동 백업과 배송 조회</dt><dd>매일 오후 6시 백업, 배송 상태 확인</dd></div>
         <div><dt>시간대별 화면 색상</dt><dd>시간에 따라 흰색·검정·녹색 전환</dd></div>
       </dl>
-      <p class="note">버전 1.3.3 화면이며, 표시된 숫자는 예시입니다.</p>
+      <p class="note">버전 1.3.3 화면이며 표시된 숫자는 예시입니다.</p>
       <img src="images/vise-n-dashboard-133.png" width="2046" height="996" loading="lazy" alt="사내 업무 대시보드 1.3.3의 메인 화면. 왼쪽에 캘린더, 교육사업, 행사 운영, 상담, 판매현황, 변경 이력, 휴지통 메뉴가 있고 오른쪽에 등록 현황과 오늘 처리할 일이 보인다. 숫자는 예시">
     </div>
   </div>
