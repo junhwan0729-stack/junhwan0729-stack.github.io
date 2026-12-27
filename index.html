@@ -106,13 +106,13 @@ header nav a:hover{text-decoration:underline}
 .weeks li:nth-child(n+6){background:#fff;color:var(--ink)}
 .weeks li:nth-child(n+6) span{color:#17633a}
 
-#health{background:var(--blue);color:#fff}
+#health,#result{background:var(--blue);color:#fff}
 .film{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);align-items:center}
 @media(min-width:861px){
   #health .title{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-bottom:clamp(32px,3.4vw,48px)}
-  #health .facts{gap:0}
-  #health .facts>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid rgb(255 255 255/.35)}
-  #health .facts>div:last-child{border-bottom:1px solid rgb(255 255 255/.35)}
+  :is(#health,#result) .facts{gap:0}
+  :is(#health,#result) .facts>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid rgb(255 255 255/.35)}
+  :is(#health,#result) .facts>div:last-child{border-bottom:1px solid rgb(255 255 255/.35)}
 }
 .film img{width:100%;border-radius:50% / 50%;aspect-ratio:16/10;object-fit:cover}
 .play{display:grid;place-items:center;border-radius:50%}
@@ -123,6 +123,9 @@ figcaption{margin-top:12px;font-size:15px;opacity:.9}
 .zone-intro{margin-top:clamp(56px,7vw,96px);display:grid;gap:14px}
 .zone-intro p{max-width:44em;line-height:1.65}
 .zone-intro .ask{font-size:clamp(24px,3vw,40px);line-height:1.35;letter-spacing:-.03em;font-weight:700;color:var(--lime);max-width:none;text-wrap:balance}
+#result .two{align-items:center}
+#result .zone-intro{margin-top:0;justify-items:start}
+#result .pill{background:#fff;color:var(--blue);border-color:#fff;margin-top:14px}
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,3.5vw,48px) 0 clamp(56px,7vw,96px)}
 .disc{aspect-ratio:1/.72;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-content:center;text-align:center;padding:8%;line-height:1.45;font-weight:600}
 .zones li:nth-child(2) .disc{background:var(--sky);margin-inline:-5%;aspect-ratio:1.1/.72;position:relative;z-index:1}
@@ -362,7 +365,7 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
         <div><dt>담당 업무</dt><dd>행사 기획 및 현장 운영 총괄</dd></div>
         <div><dt>행사 계획</dt><dd>세부 운영 계획, 행사 개요 등</dd></div>
         <div><dt>현장 스케치 영상</dt><dd>주요 현장 촬영 및 편집</dd></div>
-        <div><dt>일시와 참가 대상</dt><dd>2026년 2월 5일, 약 200명</dd></div>
+        <div><dt>일시와 참가 인원</dt><dd>2026년 2월 5일, 약 180명</dd></div>
       </dl>
     </div>
     <div class="zone-intro">
@@ -398,6 +401,22 @@ footer address a{display:table;min-height:44px;padding:4px 0;color:var(--lime);t
   <div class="wrap two">
     <figure><img src="images/health-plan.jpg" width="697" height="683" loading="lazy" alt="3+ 건강 채움 데이 세부 운영 계획: 행사명, 일시, 장소, 참가대상"><figcaption>세부 운영 계획</figcaption></figure>
     <figure><img src="images/health-schedule.png" width="558" height="661" loading="lazy" alt="세부 운영 일정표와 구역별 활동 내용, 교육적 가치"><figcaption>운영 일정과 구역별 활동</figcaption></figure>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap two">
+    <div class="zone-intro">
+      <h3>‘3+ 건강 채움 데이’ 행사 결과</h3>
+      <p class="ask">행사를 연 교실에서 2026년 정규 수업이 이어졌습니다.</p>
+      <a class="pill" href="https://www.mhnse.com/news/articleView.html?idxno=506904" target="_blank" rel="noopener">언론 보도 보기</a>
+    </div>
+    <dl class="facts">
+      <div><dt>참가 인원</dt><dd>약 180명 (계획 약 200명)</dd></div>
+      <div><dt>만족도</dt><dd>학생, 학부모, 교사 모두 매우 만족</dd></div>
+      <div><dt>후속 수업</dt><dd>서울경수초 스내그 에듀테크 교실에서 2026년 정규 수업 진행</dd></div>
+      <div><dt>언론 보도</dt><dd>MHN, 2026년 2월 5일</dd></div>
+    </dl>
   </div>
 </section>
 
