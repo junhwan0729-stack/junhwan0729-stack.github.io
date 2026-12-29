@@ -1,0 +1,2490 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 대시보드 체험판 | 유준환 포트폴리오</title><meta name="description" content="가상 데이터로 체험하는 학교체육팀 업무 대시보드"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+:root{--ink:#20261d;--muted:#606957;--paper:#f5f6ef;--white:#fff;--line:#dfe4d7;--dark:#202b1b;--green:#425832;--lime:#d9ef98;--pale:#eaf2da;--amber:#fff0cc;--slate:#edeef4;--r:16px;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-width:300px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7b974e;outline-offset:2px}h1,h2,h3,p{margin:0}svg{vertical-align:middle}small{font-size:inherit}.skip{position:fixed;left:10px;top:-100px;background:white;padding:10px;z-index:5}.skip:focus{top:10px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;background:#fbfcf7;border-right:1px solid var(--line);padding:27px 16px 18px;z-index:2}.brand{display:flex;align-items:center;gap:10px;padding:0 7px 28px}.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--dark);color:var(--lime);flex:none}.mark svg{width:28px;height:28px}.brand b{font-size:17px;letter-spacing:-.45px;display:block}.brand small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.nav-label{font-size:10px;letter-spacing:.10em;color:#69725e;padding:12px 10px 8px;font-weight:800}.nav-link{display:flex;align-items:center;gap:11px;padding:10px 11px;margin-bottom:3px;border-radius:9px;font-size:13px;font-weight:650;color:#495342;min-height:41px}.nav-link:hover{background:#f0f3e8}.nav-link[aria-current="page"]{background:#e7efd8;color:#304525;font-weight:800}.nav-link svg,.button svg{width:17px;height:17px;flex:none}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:15px 5px 0}.sidebar-foot strong,.sidebar-foot small{display:block;font-size:11px}.sidebar-foot small{color:var(--muted);margin-top:4px}.workspace-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--pale);border-radius:9px;font-weight:850;color:var(--green)}
+.shell{margin-left:224px;min-height:100vh;display:flex;flex-direction:column}.topbar{min-height:69px;background:#fbfcf7;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 34px}.breadcrumb,.top-actions,.row-actions,.inline,.subheading,.panel-head,.section-head{display:flex;align-items:center;gap:10px}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb b{color:var(--ink);font-weight:700}.top-actions{flex:none}main{max-width:1520px;width:100%;margin:0 auto;padding:28px 34px 35px;flex:1}main:focus{outline:none}.footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;padding:14px 34px;border-top:1px solid var(--line);letter-spacing:.025em}.footer b{margin:0 4px}.button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:750;color:var(--ink);white-space:nowrap;min-height:35px}.button:hover{background:#f0f4e8;border-color:#bac7aa}.button.primary{background:var(--dark);color:#fff;border-color:var(--dark)}.button.primary:hover{background:#3b5030}.button.quiet{background:transparent}.button.lime{background:var(--lime);border-color:var(--lime);color:var(--dark)}.button.lime:hover{background:#e9f6c1}.button.danger{color:#9c3232}.button[aria-pressed="true"]{background:var(--pale);color:#33492a;border-color:#a9bd91}.icon-btn{padding:5px 8px;min-width:34px}.tag{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#edf0e8;color:#4d5847;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750;line-height:1.25}.tag.good{background:#e5f1d6;color:#385229}.tag.warn{background:var(--amber);color:#715114}.tag.cool{background:#e6edf7;color:#37537b}.tag.example{background:#ede6fa;color:#654480}.muted{color:var(--muted)}.banner{background:#f0e9fa;border:1px solid #ddcfee;color:#563972;border-radius:10px;margin-bottom:16px;padding:10px 12px;font-size:12px}.error{background:#fff0ee;color:#9e3230;border-color:#edc8c1}.loading{padding:50px;text-align:center;color:var(--muted)}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,39%);min-height:228px;background:#273720;border-radius:19px;color:#fff;margin-bottom:19px;border:1px solid #253320}.hero-content{z-index:1;padding:26px 28px}.eyebrow{color:#cfe794;font-size:11px;letter-spacing:.13em;font-weight:850;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#cfe794}.hero h1{font-size:clamp(25px,3vw,41px);letter-spacing:-.06em;line-height:1.16}.hero p{font-size:13px;color:#dae4d0;margin:10px 0 17px;line-height:1.6}.hero .quiet{color:#f4f8eb;border-color:#617052}.hero .quiet:hover{background:#394d30}.hero-art{align-self:stretch;width:100%;height:100%;position:relative;min-height:150px}.hero-art svg{position:absolute;inset:0;width:100%;height:100%}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{display:block;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;min-width:0}.stat:hover{border-color:#9eae8d}.stat-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:760;color:#495443}.stat-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--pale);color:var(--green)}.stat-icon svg{width:15px;height:15px}.stat strong{display:block;font-size:27px;letter-spacing:-.045em;margin:6px 0 2px}.stat small{display:block;color:var(--muted);font-size:10px;line-height:1.45}.dash-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.panel-head,.section-head{justify-content:space-between;padding:15px 16px;flex-wrap:wrap}.panel-head{border-bottom:1px solid #edf0e8}.panel-head h2{font-size:15px;letter-spacing:-.035em}.panel-head small{color:var(--muted);display:block;font-size:11px;margin-top:4px}.dash-list{padding:6px 14px 12px}.dash-row{display:grid;grid-template-columns:45px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #edf0e8}.dash-row:last-child{border-bottom:0}.dash-row b{display:block;font-size:12px;overflow-wrap:anywhere}.dash-row small{font-size:10px;color:var(--muted)}.date-block{display:grid;justify-items:center;background:#f0f4e8;border-radius:8px;padding:5px 0;line-height:1.1}.date-block b{font-size:15px}.date-block small{font-size:9px;margin-top:3px}.workflow{display:grid;gap:9px;padding:13px}.workflow a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;background:#f6f8f1;border:1px solid #e9eee1;border-radius:10px;padding:8px 10px}.workflow a:hover{background:#edf2e4}.workflow b{display:block;font-size:12px}.workflow small{display:block;font-size:10px;margin-top:3px;color:var(--muted)}
+.page-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px;flex-wrap:wrap}.page-head .kicker{color:#506745;font-weight:850;font-size:10px;letter-spacing:.10em;margin-bottom:7px}.page-head h1{font-size:32px;letter-spacing:-.065em}.page-head p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);background:#fbfcf9}.filters label{display:grid;gap:5px;font-size:10px;color:var(--muted);font-weight:750;min-width:100px;flex:1 1 100px}.filters label.search{flex:2 1 150px}.filters input,.filters select{width:100%;min-width:0}.segment{display:inline-flex;background:#eef2e7;border:1px solid var(--line);padding:3px;border-radius:9px;gap:3px}.segment .button{border:1px solid transparent;background:transparent;min-height:29px;padding:4px 10px}.segment .button[aria-pressed="true"]{background:#fff;border-color:var(--line)}.section-head{font-size:12px;color:var(--muted);padding-top:11px;padding-bottom:11px}.section-head b{color:var(--ink)}.scroller{overflow:auto}.records{border-collapse:collapse;width:100%;text-align:left;font-size:12px;min-width:640px}.records th{background:#f4f6ef;color:#59634f;padding:9px 12px;font-size:10px;white-space:nowrap}.records td{border-top:1px solid #edf0e8;padding:10px 12px;vertical-align:middle;overflow-wrap:anywhere}.records td:first-child,.records th:first-child{padding-left:16px}.records tr:hover td{background:#f9faf7}.name-button{border:0;background:none;color:var(--ink);text-align:left;padding:0;font-weight:800;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.name-button:hover{text-decoration:underline}.cell-note{display:block;color:var(--muted);font-size:10px;margin-top:3px;white-space:pre-line}.cell-stack{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.records .status-select{font-size:11px;padding:5px 7px;min-width:72px;min-height:28px}.empty{display:grid;justify-items:center;text-align:center;padding:25px 15px;gap:8px;color:var(--muted);font-size:12px;line-height:1.5}.empty b{color:var(--ink);font-size:13px}.empty-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--green)}.empty-icon svg{width:18px;height:18px}.empty .button{margin-top:4px}.tracking{background:#eef3e4;margin-bottom:15px;padding:13px 15px;border:1px solid #dce5d1;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tracking h2{font-size:14px}.tracking p{font-size:11px;color:var(--muted);margin-top:4px}.tracking .inline{flex-wrap:wrap}
+.calendar-area{padding:0 14px 15px}.calendar-wrap{overflow:auto}.calendar{min-width:610px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:9px;overflow:hidden}.weekday,.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.weekday{padding:7px;text-align:center;background:#f0f4e8;color:var(--muted);font-size:11px;font-weight:750}.day{min-height:80px;padding:5px;display:flex;flex-direction:column;gap:3px;background:white;overflow:hidden}.day.other{background:#f7f8f4;color:#6c7467}.day.today{background:#f2f8e8}.day-number{font-size:10px;font-weight:800;padding:2px 4px}.day.today .day-number{color:#36522b}.cal-item{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#edf2e3;color:#344a29;border:0;border-left:2px solid #749458;border-radius:4px;text-align:left;padding:3px 4px;font-size:10px;width:100%}.cal-item.example{background:#f1ebfa;border-color:#8869a7;color:#58376f}.unscheduled{margin-top:13px}.unscheduled h3{margin-bottom:5px;font-size:13px}.unscheduled .inline{flex-wrap:wrap}
+dialog{padding:0;width:min(690px,calc(100% - 26px));max-height:90vh;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:white;box-shadow:0 16px 50px #202b1b45}dialog::backdrop{background:#16201177}.dialog-head{position:sticky;top:0;z-index:1;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:14px 17px}.dialog-head h2{font-size:18px;letter-spacing:-.03em}.dialog-body{padding:16px 17px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:grid;align-content:start;gap:5px;font-size:12px;font-weight:750;min-width:0}.field.wide{grid-column:1/-1}.field small{font-weight:500;font-size:10px;color:var(--muted);line-height:1.45}.field input,.field select,.field textarea{width:100%;min-width:0}.field textarea{resize:vertical;min-height:82px}input,select,textarea{background:#fff;border:1px solid #ccd5c4;border-radius:7px;padding:7px 9px;color:var(--ink);font-size:12px;min-height:34px}input::placeholder,textarea::placeholder{color:#687260}.dialog-footer{display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid var(--line);padding:12px 17px;flex-wrap:wrap}.dialog-footer .danger{margin-right:auto}.dialog-message{margin:0 17px 10px;padding:8px;border-radius:8px;font-size:12px}.dialog-message:empty{display:none}.chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chooser .button{justify-content:start;padding:12px}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.detail{border-radius:8px;background:#f5f7f0;padding:9px;min-width:0;font-size:12px;overflow-wrap:anywhere}.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail.wide{grid-column:1/-1}.detail p{white-space:pre-wrap;line-height:1.65}.related{border-top:1px solid var(--line);padding-top:11px;margin-top:12px}.related h3{font-size:13px;margin-bottom:7px}.related .inline{flex-wrap:wrap}.related .linked-list{display:grid;gap:6px;margin-top:9px}.linked-item{border:1px solid var(--line);border-radius:8px;padding:7px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}.url-link{color:#38532c;text-decoration:underline;overflow-wrap:anywhere}#toast{position:fixed;bottom:20px;right:20px;z-index:4;background:var(--dark);color:#fff;font-size:12px;padding:10px 15px;border-radius:8px;box-shadow:0 4px 12px #0002;max-width:calc(100% - 40px)}#toast:empty{display:none}
+@media(max-width:980px){.sidebar{width:181px}.shell{margin-left:181px}.topbar,main,.footer{padding-left:21px;padding-right:21px}.dash-grid{grid-template-columns:1fr}.hero-content{padding:22px}.records{min-width:590px}}@media(max-width:680px){.sidebar{position:static;width:auto;padding:9px 10px 5px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:1px 3px 6px}.brand .mark{width:32px;height:32px}.brand .mark svg{width:23px;height:23px}.brand b{font-size:14px}.brand small{font-size:9px}.sidebar nav{display:flex;gap:2px;overflow:auto}.nav-label,.sidebar-foot{display:none}.nav-link{font-size:11px;min-height:34px;padding:6px 8px;gap:4px;white-space:nowrap;margin-bottom:0}.nav-link svg{width:14px;height:14px}.shell{margin-left:0}.topbar,main,.footer{padding-left:12px;padding-right:12px}.topbar{min-height:47px;padding-top:6px;padding-bottom:6px}.breadcrumb{gap:4px;font-size:10px}.top-actions{gap:4px}.top-actions .button{padding:5px 7px;min-height:29px;font-size:10px}main{padding-top:12px}.hero{grid-template-columns:1fr;min-height:193px}.hero-art{position:absolute;right:-38px;top:0;width:60%;opacity:.42}.hero-content{padding:17px}.hero p{max-width:240px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px}.stat strong{font-size:22px}.page-head h1{font-size:25px}.footer{font-size:9px}.dialog-body{padding:12px}.field small{font-size:9px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}.heading-icon{margin-right:7px;color:var(--green)}.heading-icon svg{width:15px;height:15px}.details-meta{margin-bottom:12px;flex-wrap:wrap}
+
+.inquiry-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inquiry-stats .stat { text-align: left; }
+.inquiry-stats .stat[aria-pressed="true"] { background: var(--pale); border-color: #a9bd91; }
+.inquiry-stats .stat strong span { margin-left: 3px; font-size: 12px; color: var(--muted); }
+.inquiry-date { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.tag.late { background: #fff0ee; color: #9e3230; }
+.history-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.history-heading h3 { margin: 0; }
+.history-context { margin-bottom: 12px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.contact-history { display: grid; gap: 8px; padding: 0; list-style: none; }
+.contact-history li { padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.contact-history time { font-size: 11px; font-weight: 750; }
+.contact-history p { margin-top: 5px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.cal-item.with-status { display: flex; align-items: center; gap: 4px; }
+.cal-item .cal-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cal-item .tag { flex: none; padding: 2px 4px; font-size: 9px; }
+.cal-item.multi-day:not(.example) { background: #e7efe8; border-left-color: #4b7458; }
+
+.dash-cards { margin-bottom: 18px; }
+.dash-cards .stats { margin: 0; padding: 12px; }
+.dash-cards .stat strong span { margin-left: 3px; font-size: 12px; color: var(--muted); }
+.quote-items { min-width: 160px; white-space: pre-line; }
+
+.quote-upload{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;margin-bottom:18px;border:1px dashed #9dae8d;border-radius:14px;background:#eef4e6;font-size:16px}.quote-upload h2{font-size:18px;margin-bottom:7px}.quote-upload p{line-height:1.55;margin-bottom:7px}.quote-upload small{font-size:14px;color:var(--muted)}.quote-upload.dragging{background:#dcebc8;border:2px solid var(--green)}.upload-picker{position:relative;cursor:pointer;font-size:14px;padding:11px 15px}.upload-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.upload-picker:focus-within{outline:3px solid #7b974e;outline-offset:3px}.import-help{font-size:14px;line-height:1.7;color:var(--muted);margin:8px 0 16px}.import-summary{font-size:16px;font-weight:700;margin-bottom:12px}.import-list{display:grid;gap:10px;list-style:none;padding:0;margin:0}.import-entry{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;align-items:start;gap:10px;flex-wrap:wrap;font-size:14px}.import-entry>div:first-child{flex:1;min-width:160px}.import-entry b{overflow-wrap:anywhere}.import-entry small{display:block;color:var(--muted);margin-top:5px;font-size:13px}.import-entry>.tag{font-size:13px}.import-entry p{flex-basis:100%;line-height:1.55;overflow-wrap:anywhere}.import-entry .import-note{color:var(--muted)}.import-entry .button{font-size:14px}.dialog-body .quote-upload{flex-direction:column;align-items:stretch}.dialog-body .quote-upload h2{font-size:16px}.dialog-body .quote-upload p{font-size:14px}#quote-review-form .field,#quote-review-form input,#quote-review-form textarea{font-size:14px}@media(max-width:680px){.quote-upload{flex-direction:column;align-items:stretch;padding:17px}.page-head .row-actions{flex-wrap:wrap}.detail .button[download]{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
+
+.invoice-editor{border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;font-weight:500}.invoice-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.invoice-heading h3{font-size:16px}.invoice-editor>p{font-size:14px;line-height:1.6;color:var(--muted);margin:10px 0}#invoice-inputs{display:grid;gap:10px}.invoice-input-row{display:flex;align-items:end;gap:8px}.invoice-input-row .field{flex:1;font-size:14px}.invoice-input-row input{font-size:16px}.invoice-input-row .button,.invoice-heading .button,.invoice-detail .button{font-size:14px}.invoice-numbers,.invoice-links,.invoice-detail{display:grid;gap:8px}.invoice-numbers span{display:grid;gap:3px}.invoice-numbers small,.invoice-parcel small{font-size:13px;display:block;color:var(--muted);margin-bottom:4px}.invoice-numbers b{font-size:14px}.invoice-parcel{display:flex;align-items:center;justify-content:space-between;gap:12px}.invoice-parcel b{font-size:16px;overflow-wrap:anywhere}.invoice-parcel>span{min-width:0}.invoice-detail>.button{justify-self:start}.invoice-links{margin-bottom:8px}.invoice-links .button{font-size:13px}.order-history p{font-size:14px}.cancellation-context{font-size:16px;line-height:1.7;margin-bottom:10px}#cancel-confirmation-form .field,#cancel-confirmation-form input,#cancel-confirmation-form textarea,#cancel-confirmation-form select{font-size:14px}.stage-note{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}.detail>.button{margin-left:8px}.records td:has([data-action="change-order-stage"]){min-width:170px}.records [data-action="change-order-stage"]{margin-top:6px;font-size:14px}@media(max-width:420px){.invoice-input-row{flex-wrap:wrap}.invoice-input-row .field{flex-basis:100%}.invoice-parcel{flex-wrap:wrap}}
+
+/* Sales report, scoped to the sales page and dashboard summary. */
+.sales-home,.sales-head,.sales-current,.sales-gaps,.sales-home div,.sales-metric>span{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sales-home{background:var(--dark);color:white;padding:16px 20px;border-radius:var(--r);margin-bottom:18px;font-size:14px;gap:12px 22px}
+.sales-home strong{font-size:1.45rem;color:var(--lime);letter-spacing:-.025em}
+.sales-home>b{margin-left:auto}.sales-home small{color:#ffdf94}.sales-home svg,.sales-metric svg{width:17px;height:17px}
+.sales-panel,.sales-tools{margin-bottom:16px}
+.sales-head{padding:16px 20px 6px;gap:8px}
+.sales-head h2{font-size:1.125rem;letter-spacing:-.04em;margin-right:6px}
+.sales-head select,.sales-head span,.sales-current .button,.sales-gaps,.sales-gaps .button,.sales-rule{font-size:.875rem}
+.sales-head span{margin-left:auto;color:var(--muted)}.sales-head b{font-size:1.05rem;color:var(--ink);margin-left:4px}
+.sales-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:8px 20px 12px;border-bottom:1px solid var(--line)}
+.sales-bar{padding:6px 0;min-width:0;border-radius:8px;border:0;background:transparent;color:var(--muted);font-size:.875rem;font-weight:650}
+.sales-bar svg{display:block;width:64%;max-width:60px;margin:auto auto 4px;height:60px;fill:#91ad6b}
+.sales-bar:hover,.sales-metric:hover{background:#f1f6e8}
+.sales-bar[aria-pressed=true]{background:var(--pale);color:var(--green);font-weight:850}
+.sales-bar[aria-pressed=true] svg{fill:var(--green)}
+.sales-current{padding:10px 20px 8px}.sales-current h3{font-size:1rem}.sales-current .button{padding:4px 9px;min-height:28px}
+.sales-metrics{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;padding:0 20px}
+.sales-metric{background:#f8faf5;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;min-width:0;overflow-wrap:anywhere}
+.sales-metric>span{font-size:.925rem;font-weight:750;justify-content:space-between;gap:4px}
+.sales-metric strong{display:block;font-size:clamp(1.25rem,2vw,1.75rem);margin:5px 0;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.sales-metric small{font-size:.875rem;color:var(--muted)}
+.sales-metric:last-child{background:var(--dark);color:white}.sales-metric:last-child strong{color:var(--lime)}.sales-metric:last-child small{color:#e2e8da}
+.sales-metric[aria-pressed=true]{outline:2px solid #779d42;outline-offset:1px}
+.sales-rule{margin:12px 20px 15px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.sales-gaps{padding:10px 20px;background:#fff7e3;color:#764e10;gap:8px;font-weight:700}.sales-gaps .button{border-color:#ebd8ad;color:#65430f;white-space:normal}
+.sales-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sales-tools .quote-upload,.sales-tools .tracking{margin:0;padding:16px;flex-wrap:wrap}
+.sales-tools .quote-upload small{font-size:.8125rem}.field[hidden]{display:none}
+.records .date-button,.records [data-action="send-quote"]{font-size:.875rem;margin-top:5px;padding:5px 8px}
+@media(max-width:850px){
+  .sales-head span{margin-left:0}.sales-head h2{flex-basis:100%}
+  .sales-tools{grid-template-columns:1fr}.sales-metric{padding:12px}.sales-head,.sales-current,.sales-bars,.sales-metrics,.sales-gaps{padding-left:12px;padding-right:12px}
+}
+@media(max-width:620px){
+  .sales-metrics{grid-template-columns:1fr 1fr}.sales-metric:last-child{grid-column:1/-1}
+  .sales-bars{grid-template-columns:repeat(6,1fr);gap:4px}.sales-bar svg{height:34px}
+  .sales-rule{margin:10px 12px}.sales-head span{flex-basis:100%}.sales-home>b{margin-left:0}
+}
+
+.shipment-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 16px;color:var(--muted);background:#ebf1e2;border:1px solid #d7e1c9;border-radius:12px;font-size:.875rem;margin-bottom:14px}
+.shipment-strip strong{color:#354e24}.shipment-strip svg{width:19px;height:19px;margin-right:4px}
+.shipment-strip .button{font-size:.875rem;margin-left:auto;padding:5px 10px;min-height:31px}
+.invoice-numbers b,.invoice-parcel b{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.invoice-numbers .parcel-note,.invoice-parcel .parcel-note{font-size:.8125rem;margin:4px 0 0;line-height:1.45;color:#415e81;white-space:nowrap}
+.invoice-numbers .arrived,.invoice-parcel .arrived{color:#396128}
+.shipment-strip .needs-review,.invoice-numbers .needs-review,.invoice-parcel .needs-review{color:#924808;font-weight:700}
+#convert-order-form .invoice-editor{margin-top:12px}
+.sales-panel~.panel .records{font-size:.875rem;min-width:1030px}
+.sales-panel~.panel .records th,.sales-panel~.panel .filters label,.sales-panel~.panel .records .status-select{font-size:.8125rem}
+.sales-panel~.panel .records td:nth-child(5){white-space:nowrap;font-weight:700}
+.sales-panel~.panel .records td:nth-child(2){min-width:135px}
+.sales-panel~.panel .records td:nth-child(7){min-width:127px}
+.shipment-strip .needs-review{border-color:#dbc79e;background:#fff8e8;margin-left:0}
+.shipment-strip .needs-review[aria-pressed=true]{border-color:#a97625}
+.records .invoice-numbers{min-width:130px}
+.records .invoice-numbers .needs-review{white-space:normal;word-break:keep-all}
+
+.records .quote-check{width:17px;height:17px;min-height:0;margin:0;vertical-align:middle;cursor:pointer;accent-color:var(--green)}
+.records tr:has(.quote-check:checked) td{background:var(--pale)}
+#quote-count{color:var(--green)}
+
+#delete-checked,.dialog-footer .delete-commit{font-size:.875rem;font-weight:700;border:1px solid #e5b8b3;background:#fff6f4;color:#982b24}
+#delete-checked{margin-left:12px;padding:6px 12px;vertical-align:middle}
+#delete-checked:disabled{border-color:var(--line);background:#f5f6f2;color:var(--muted);opacity:.75}
+#delete-checked:hover:not(:disabled),.dialog-footer .delete-commit{background:#a33229;color:white;border-color:#a33229}
+.dialog-footer .delete-commit:hover{background:#852720}
+.deletion-note{font-size:.9375rem;line-height:1.65;word-break:keep-all}
+.deletion-note+.deletion-note{margin-top:6px;color:var(--muted)}
+.deletion-list{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line);max-height:40vh;overflow:auto}
+.deletion-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 4px;font-size:.9375rem;overflow-wrap:anywhere}
+.deletion-list small{display:block;margin-top:4px;color:var(--muted);font-size:.875rem}
+.deletion-list strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Individual quote and confirmed-order tables share the existing sales filters. */
+.sales-results-head{flex-wrap:wrap;row-gap:8px}
+.sales-group-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sales-group-nav .button{font-size:.8125rem;padding:5px 9px;border:1px solid var(--line);background:var(--white)}
+.sales-groups{display:grid;gap:22px;padding:0 0 20px}
+.sales-group{min-width:0;scroll-margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sales-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#f4f6ef;border-left:4px solid #7a9164}
+.sales-group-orders .sales-group-head{background:#eaf2da;border-left-color:var(--green)}
+.sales-group-head h3{font-size:1rem;letter-spacing:-.025em;margin:0}
+.sales-group-count{font-size:.875rem;font-weight:700;color:var(--green)}
+.sales-panel~.panel .sales-group-quotes .records{min-width:700px}
+.sales-group-quotes .records td:nth-child(3){min-width:140px}
+.sales-group-quotes .records td:nth-child(4){min-width:150px}
+.sales-group-quotes .quote-action{white-space:normal;min-width:130px}
+.sales-group-empty{padding:24px 16px;text-align:center;color:var(--muted);font-size:.875rem}
+.sales-group .records th{font-size:.8125rem;background:#fafbf7}
+.sales-group .records td:first-child,.sales-group .records th:first-child{width:42px}
+@media(max-width:680px){.sales-groups{gap:16px}.sales-group-head{padding:12px}}
+
+#local-data.pending{background:#fff3d9;color:#764b10;border-color:#ead6a6}
+.office{display:grid;gap:18px;font-size:1rem;line-height:1.6}
+.office-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.office-counts div{background:var(--paper);padding:14px;border-radius:10px}
+.office-counts span{display:block;font-size:.875rem;color:var(--muted)}
+.office-counts strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.office section{border-top:1px solid var(--line);padding-top:16px}
+.office h3{font-size:1.05rem}.office p{margin:5px 0 12px;color:var(--muted);font-size:.9375rem;overflow-wrap:anywhere}
+.office .office-result{background:var(--pale);color:var(--green);border-radius:9px;padding:12px;margin:0}
+.office-controls{display:flex;gap:10px;flex-wrap:wrap}
+.office label.button{position:relative;cursor:pointer;overflow:hidden}
+.office label.button:focus-within{outline:2px solid var(--green)}
+#office-files{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.office summary{cursor:pointer;font-weight:650;font-size:.9375rem}
+.office ol{max-height:180px;overflow:auto;padding-left:26px;font-size:.875rem;overflow-wrap:anywhere}
+.office progress{width:100%;accent-color:var(--green)}
+.office ol a{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.history-changes{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:.8125rem;line-height:1.5}
+.history-changes li{overflow-wrap:anywhere;white-space:pre-wrap}
+.history-changes del{color:var(--muted)}
+.records .history-changes{margin:0}
+.history-table{min-width:860px}
+.trash-table,.account-table{min-width:700px}
+.trash-table .inline,.account-table .inline{gap:6px;flex-wrap:nowrap}
+.trash-table .button,.account-table .button{font-size:.8125rem;padding:5px 9px;min-height:32px;white-space:nowrap}
+.history-table td:first-child,.history-table td:nth-child(2),.trash-table td:nth-child(2){white-space:nowrap}
+.history-table td:last-child{min-width:300px}
+.history-more{display:flex;justify-content:center;padding:14px}
+.nav-count{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:10px;background:#a33229;color:#fff;font-size:.75rem;font-weight:700;text-align:center}
+.account-table td:first-child,.account-table .tag{white-space:nowrap}
+.account-home{margin-bottom:20px}
+.account-list{list-style:none;margin:0;padding:6px 18px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px}
+.account-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.account-list small{display:block;color:var(--muted);font-size:.8125rem}
+.account-list span:first-child{min-width:0;overflow-wrap:anywhere}
+.account-rest{margin:0;padding:0 18px 14px;color:var(--muted);font-size:.875rem}
+.issued-password{font:600 1.15rem/1.5 Consolas,monospace;background:var(--paper);padding:14px;border-radius:10px;user-select:all;overflow-wrap:anywhere}
+.wordmark{display:inline-block;flex:none;height:.86em;aspect-ratio:828/199;background:currentColor;mask:none center/contain no-repeat;print-color-adjust:exact}
+@media(forced-colors:active){.wordmark{background:CanvasText}}
+.eyebrow .wordmark{height:.95em}
+.brand .wordmark{display:block;height:1.12em}
+.brand small{margin-top:6px}
+.sidebar-foot .wordmark{display:block;height:1.4em}
+.sidebar-foot small{margin-top:7px}
+.footer .wordmark{height:1.15em;vertical-align:-.16em}
+
+/* Time-of-day themes set by app.js. :where() keeps the original specificity; screen only, so printing keeps the original colors. */
+@media screen{
+:root[data-theme=white]{--ink:#1a1a1a;--muted:#5f5f5f;--paper:#fff;--line:#e0e0e0;--dark:#1a1a1a;--green:#333;--lime:#fff;--pale:#efefef;--soft:#f7f7f7;--hover:#efefef;--edge:#a8a8a8;--text:#444;--hero:#f4f4f4;--solid:#1a1a1a;--on-solid:#fff}
+:root[data-theme=black]{color-scheme:dark;--ink:#f2f2f2;--muted:#a9a9a9;--paper:#000;--white:#141414;--line:#333;--dark:#262626;--green:#ddd;--lime:#fff;--pale:#2b2b2b;--amber:#3d2f0c;--soft:#1c1c1c;--hover:#292929;--edge:#666;--text:#ccc;--hero:#141414;--solid:#f2f2f2;--on-solid:#111}
+:where([data-theme=white],[data-theme=black]){
+.sidebar,.topbar{background:var(--paper)}
+.skip,.button,.stat,.panel,.day,dialog,.dialog-head,input,select,textarea,.segment .button[aria-pressed="true"]{background:var(--white)}
+.button.quiet,.segment .button{background:transparent}
+.segment .button[aria-pressed="true"]{background:var(--white)}
+.nav-label,.nav-link,.stat-top,.page-head .kicker,.records th,.tag,.url-link,.day.today .day-number,.shipment-strip strong{color:var(--text)}
+.nav-link:hover,.button:hover,.workflow a:hover,.sales-bar:hover,.sales-metric:hover,.quote-upload.dragging{background:var(--hover)}
+.nav-link[aria-current="page"],.button[aria-pressed="true"],.inquiry-stats .stat[aria-pressed="true"]{background:var(--pale);color:var(--ink)}
+.button:hover,.stat:hover,.button[aria-pressed="true"],.inquiry-stats .stat[aria-pressed="true"],.quote-upload{border-color:var(--edge)}
+.workflow a,.filters,.segment,.records th,.records tr:hover td,.detail,.tracking,.quote-upload,.shipment-strip,.weekday,.day.other,.day.today,.date-block,.sales-metric,.sales-group-head,.sales-group .records th,#delete-checked:disabled{background:var(--soft)}
+.sales-group-orders .sales-group-head,.records tr:has(.quote-check:checked) td,.tag,.cal-item,.cal-item.multi-day:not(.example){background:var(--pale)}
+.workflow a,.tracking,.shipment-strip,.panel-head,.dash-row,.records td,input,select,textarea{border-color:var(--line)}
+.day.other{color:var(--muted)}
+.day.today{box-shadow:inset 0 0 0 2px var(--edge)}
+.cal-item{color:var(--ink)}
+.cal-item,.cal-item.multi-day:not(.example),.sales-group-head{border-left-color:var(--edge)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.button.primary,.button.lime{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.button.primary:hover,.button.lime:hover{background:var(--edge);border-color:var(--edge);color:#000}
+.hero{background:var(--hero);border-color:var(--line);color:var(--ink)}
+.hero p,.eyebrow{color:var(--text)}
+.eyebrow::before{background:var(--text)}
+.hero .quiet{color:var(--ink);border-color:var(--edge)}
+.hero .quiet:hover{background:var(--hover)}
+.hero-art{filter:grayscale(1)}
+.sales-metric:last-child{background:var(--dark)}
+.sales-metric:last-child small{color:#ddd}
+.sales-metric[aria-pressed=true]{outline-color:var(--edge)}
+.sales-bar svg{fill:var(--edge)}
+.sales-bar[aria-pressed=true]{background:var(--pale)}
+.sales-bar[aria-pressed=true] svg{fill:var(--green)}
+#staff-id{color:var(--text)}
+#staff-exit{background:var(--soft);border-color:var(--line);color:var(--ink)}
+#staff-exit:hover{background:var(--hover)}
+}
+:where([data-theme=white]) .hero-art{filter:grayscale(1) invert(1)}
+/* Status colors keep their meaning; black needs dark versions. */
+:where([data-theme=white],[data-theme=black]){
+.tag.good{background:#e5f1d6;color:#385229}
+.tag.warn{background:var(--amber);color:#715114}
+.tag.cool{background:#e6edf7;color:#37537b}
+.tag.example{background:#ede6fa;color:#654480}
+.tag.late{background:#fff0ee;color:#9e3230}
+.cal-item.example{background:#f1ebfa;border-color:#8869a7;color:#58376f}
+.button.danger{color:#9c3232}
+.shipment-strip .needs-review{background:#fff8e8;border-color:#dbc79e}
+#local-data.pending{background:#fff3d9;color:#764b10;border-color:#ead6a6}
+#delete-checked:not(:disabled),.dialog-footer .delete-commit{background:#fff6f4;color:#982b24;border-color:#e5b8b3}
+#delete-checked:hover:not(:disabled),.dialog-footer .delete-commit{background:#a33229;color:#fff;border-color:#a33229}
+.dialog-footer .delete-commit:hover{background:#852720}
+}
+:where([data-theme=black]){
+.tag.good{background:#203a17;color:#b9e09d}
+.tag.warn{color:#f3cf7c}
+.tag.cool{background:#1b2c45;color:#a9c8f5}
+.tag.example,.cal-item.example,.banner{background:#30213f;color:#d9bdf3}
+.banner{border-color:#54396d}
+.tag.late,.error{background:#451b19;color:#ffb3ab}
+.error{border-color:#713330}
+.button.danger{color:#ff9b93}
+.sales-gaps,#local-data.pending,.shipment-strip .needs-review{background:#3d2f0c;color:#f3cf7c;border-color:#6b5520}
+.sales-gaps .button{color:#f3cf7c;border-color:#6b5520}
+.invoice-numbers .needs-review,.invoice-parcel .needs-review{color:#f3b066}
+.invoice-numbers .parcel-note,.invoice-parcel .parcel-note{color:#a9c8f5}
+.invoice-numbers .arrived,.invoice-parcel .arrived{color:#b9e09d}
+#delete-checked:not(:disabled){background:#451b19;color:#ffb3ab;border-color:#713330}
+#delete-checked:hover:not(:disabled){background:#a33229;color:#fff;border-color:#a33229}
+dialog::backdrop{background:#000b}
+}
+}
+
+/* 체험판 안내 */
+.demo-note{padding:9px 24px;background:#1f2a1a;color:#fff;font-size:14px;line-height:1.5;text-align:center}
+.example-btn{display:none!important}
+
+</style></head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<aside class="sidebar">
+  <a href="#home" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 23.5a10 10 0 0 1 19 0M12 23.5a5.2 5.2 0 0 1 9.7 0M16.5 16V5.5l8 3-8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="23.5" r="1.6" fill="currentColor"/></svg></span><span><b>TEAM OPS</b><small>업무 대시보드 체험판</small></span></a>
+  <nav id="navigation" aria-label="업무 메뉴"></nav>
+  <div class="sidebar-foot"><div><strong>체험판</strong><small id="local-mode">저장되지 않는 가상 데이터</small></div></div>
+</aside>
+<div class="shell">
+  <div class="demo-note" role="note">체험판입니다. 고객, 주문, 일정은 모두 가상이며 입력한 내용은 저장되거나 전송되지 않습니다.</div>
+  <header class="topbar"><div class="breadcrumb"><b>워크스페이스</b><span aria-hidden="true">/</span><span id="crumb">대시보드</span></div><div class="top-actions"><button type="button" class="button" id="local-data" data-action="office">처음 상태로</button><button type="button" class="button quiet example-btn" data-action="samples" aria-pressed="false">예시 보기</button><button type="button" class="button primary" data-action="new"><span aria-hidden="true">＋</span> 새 항목</button></div></header>
+  <main id="main" tabindex="-1"><div id="example-banner"></div><div id="view" aria-busy="true"><div class="loading">운영 데이터를 불러오는 중이에요.</div></div></main>
+  <footer class="footer"><span>포트폴리오용 체험판 <b>·</b> 유준환</span><span>기준 시간 Asia/Seoul</span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+const kinds = ['schedule', 'school', 'event', 'lesson', 'task', 'inquiry', 'content', 'order', 'template'];
+const statusOptions = ['검토중', '예정', '진행중', '완료', '보류'];
+const inquiryTypes = ['학교·기관', '지도자', '고객'];
+const inquiryStages = ['신규 문의', '상담 중', '제안·견적 전달', '회신 대기', '확정', '종료'];
+const contactChannels = ['전화', '이메일', '카카오톡·문자', '대면', '기타'];
+const isOpenInquiry = record => !['확정', '종료'].includes(record.status);
+const scheduledKinds = ['schedule', 'school', 'event', 'lesson', 'task', 'content'];
+const scheduleEndDate = record => record.endDate || record.date;
+function scheduleIncludesDate(record, day) {
+  return Boolean(record.date && record.date <= day && day <= scheduleEndDate(record));
+}
+function calendarScheduleStatus(record, today) {
+  if (!record.date || !scheduledKinds.includes(record.kind)) return '';
+  if (record.date > today) return '예정';
+  if (scheduleIncludesDate(record, today)) return '진행중';
+  return '완료';
+}
+const repeatOptions = [['', '반복 안 함'], ['daily', '매일'], ['weekly', '매주'], ['monthly', '매월']];
+const dayMs = 86400000;
+const lastScheduleDate = '9999-12-31';
+const scheduleDay = date => Date.parse(date+'T00:00:00Z') / dayMs;
+const dateFromScheduleDay = day => new Date(day * dayMs).toISOString().slice(0,10);
+const scheduleLength = record => scheduleDay(scheduleEndDate(record)) - scheduleDay(record.date) + 1;
+function shortestRepeatGap(record) {
+  if (record.repeat === 'monthly') return Math.max(28, Number(record.date.slice(-2)));
+  return record.repeat === 'weekly' ? 7 : 1;
+}
+
+function repeatStart(record, day, direction) {
+  const first = record.date;
+  const last = record.repeatUntil || lastScheduleDate;
+  const target = direction > 0 ? (day < first ? first : day) : (day > last ? last : day);
+  if (target < first || target > last) return '';
+  if (record.repeat !== 'monthly') {
+    const gap = shortestRepeatGap(record);
+    const elapsed = (scheduleDay(target) - scheduleDay(first)) / gap;
+    const offset = direction > 0 ? Math.ceil(elapsed) : Math.floor(elapsed);
+    const startDay = scheduleDay(first) + offset * gap;
+    return startDay <= scheduleDay(last) ? dateFromScheduleDay(startDay) : '';
+  }
+
+  const dayOfMonth = first.slice(-2);
+  const month = new Date(target.slice(0,7)+'-01T00:00:00Z');
+  while (month.getUTCFullYear() >= 0 && month.getUTCFullYear() <= 9999) {
+    const key = month.toISOString().slice(0,7);
+    if (key < first.slice(0,7) || key > last.slice(0,7)) break;
+    const candidate = key+'-'+dayOfMonth;
+    const withinDirection = direction > 0 ? candidate >= target : candidate <= target;
+    if (withinDirection && candidate >= first && candidate <= last &&
+      new Date(candidate+'T00:00:00Z').getUTCDate() === Number(dayOfMonth)) return candidate;
+    month.setUTCMonth(month.getUTCMonth() + direction);
+  }
+  return '';
+}
+
+function makeOccurrence(record, start) {
+  const end = Math.min(scheduleDay(start) + scheduleLength(record) - 1, scheduleDay(lastScheduleDate));
+  return { ...record, date:start, endDate:dateFromScheduleDay(end), occurrenceDate:start };
+}
+
+function occurrenceOn(record, day) {
+  if (!record.repeat) return scheduleIncludesDate(record, day) ? record : null;
+  const start = repeatStart(record, day, -1);
+  if (!start || scheduleDay(day) - scheduleDay(start) >= scheduleLength(record)) return null;
+  return makeOccurrence(record, start);
+}
+
+function representativeOccurrence(record, day, preferred = '') {
+  if (!record.repeat) return record;
+  if (preferred && repeatStart(record, preferred, -1) === preferred) return makeOccurrence(record, preferred);
+  const current = occurrenceOn(record, day);
+  if (current) return current;
+  const start = repeatStart(record, day, 1) || repeatStart(record, day, -1);
+  return start ? makeOccurrence(record, start) : record;
+}
+const deliveryOptions = ['미정', '출고대기', '출고완료', '배송중', '배송완료', '반송'];
+const approvalOptions = ['미정', '결재대기', '결재요청', '승인', '반려'];
+const quoteStages = ['견적 발행', '회신 대기', '견적 종료', '견적 취소'];
+const incomingStage = '견적 요청';
+const confirmedOrder = '주문 확정';
+const logisticsViews = [
+  ['incoming',incomingStage], ['issued','견적 발행'], ['reply','회신 대기'], ['confirmed','주문 확정'], ['dispatch','출고 대기'],
+  ['quote-due','견적 후속 연락'], ['approval-due','배송 후 결재 대기'], ['closed','견적 종료'], ['cancelled','견적 취소']
+];
+const quoteIssueDate = record => record.quoteDate ??
+  (/^견적일[ \t]+(\d{4}-\d{2}-\d{2})[ \t]*$/m.exec(record.body || '')?.[1] || '');
+function orderStage(record) {
+  if (record.orderStage) return record.orderStage;
+  const hasOrderActivity = record.date || orderInvoices(record).length ||
+    (record.delivery && record.delivery !== '미정') || (record.approval && record.approval !== '미정');
+  return quoteIssueDate(record) && !hasOrderActivity ? quoteStages[0] : confirmedOrder;
+}
+const isConfirmedOrder = record => record.kind === 'order' && orderStage(record) === confirmedOrder;
+// Quote dates are calendar dates in Korea, independent of the server timezone.
+function quoteExpiryDate(record) {
+  const issue=quoteIssueDate(record);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(issue)) return '';
+  const time=Date.parse(issue+'T00:00:00Z');
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0,10)!==issue) return '';
+  const expiry=new Date(time+7*dayMs).toISOString().slice(0,10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(expiry) ? expiry : '';
+}
+function expiredQuoteOn(record, today) {
+  if (record.kind!=='order' || record.example || !quoteStages.slice(0,2).includes(orderStage(record))) return '';
+  // Protect even inconsistent imported records that contain actual order activity.
+  if (record.date || record.deliveredDate || orderInvoices(record).length ||
+      (record.delivery && record.delivery!=='미정') || (record.approval && record.approval!=='미정')) return '';
+  const expiry=quoteExpiryDate(record);
+  return expiry && expiry<=today ? expiry : '';
+}
+function newestRegistrationFirst(a,b) {
+  return (b.registrationOrder || 0)-(a.registrationOrder || 0) ||
+    (quoteIssueDate(b) || b.requestDate || b.date || '').localeCompare(quoteIssueDate(a) || a.requestDate || a.date || '') ||
+    a.title.localeCompare(b.title,'ko');
+}
+
+// The selected month scopes quote management by issue date. Requests that
+// have never been issued belong to their request month; confirmed orders
+// stay available across months so shipping and payment work is not hidden.
+function matchesSalesListMonth(record, month) {
+  if (record.kind !== 'order' || isConfirmedOrder(record)) return true;
+  const date=quoteIssueDate(record) || record.requestDate || '';
+  return date.slice(0,7) === month;
+}
+
+// Keep all quote stages together and separate orders once confirmed.
+function salesRecordGroups(rows) {
+  const quotes=[], orders=[];
+  for (const record of rows) {
+    if (record.kind!=='order') continue;
+    (isConfirmedOrder(record)?orders:quotes).push(record);
+  }
+  return {quotes:quotes.sort(newestRegistrationFirst),orders:orders.sort(newestRegistrationFirst)};
+}
+
+function matchesLogisticsView(record, view, today) {
+  if (!view) return true;
+  if (record.kind !== 'order') return false;
+  const stage = orderStage(record);
+  switch (view) {
+    case 'incoming': return stage === incomingStage;
+    case 'issued': return stage === quoteStages[0];
+    case 'reply': return stage === quoteStages[1];
+    case 'closed': return stage === quoteStages[2];
+    case 'cancelled': return stage === '견적 취소';
+    case 'confirmed': return stage === confirmedOrder;
+    case 'dispatch': return stage === confirmedOrder && record.delivery === '출고대기';
+    case 'quote-due': return [incomingStage, quoteStages[0], quoteStages[1]].includes(stage) &&
+      Boolean(record.quoteFollowUpDate && record.quoteFollowUpDate <= today);
+    case 'approval-due': return stage === confirmedOrder && record.delivery === '배송완료' &&
+      ['결재대기','결재요청'].includes(record.approval);
+    default: return false;
+  }
+}
+const taskTypes = ['타임테이블', '스태프 배치', '공지문'];
+const contentTypes = ['교사지도서', '수업자료', '학생 인터뷰', '촬영', '영상', '기사', 'SNS'];
+const templateTypes = ['공지문', '운영 문안', '학교 안내', '반복 문구'];
+const evidenceOptions = ['미확인', '확인됨'];
+const kindLabels = { schedule:'일반 일정', school:'학교', event:'행사', lesson:'수업', task:'운영 항목', inquiry:'상담', content:'콘텐츠', order:'주문', template:'템플릿' };
+const trackingNumber = value => String(value ?? '').replace(/[\s-]/g, '');
+const maxInvoices = 100;
+function orderInvoices(record) {
+  const values = Array.isArray(record.invoices) ? record.invoices : [record.invoice];
+  return [...new Set(values.filter(value => typeof value === 'string').map(trackingNumber).filter(Boolean))];
+}
+const trackingUrl = value => {
+  const number = trackingNumber(value);
+  return /^\d{8,20}$/.test(number)
+    ? '#' + number
+    : '';
+};
+// 09:00-14:00 white, 14:00-18:00 black, otherwise the original colors. Korea has no DST.
+const themeAt = date => {
+  const hour = (date.getUTCHours() + 9) % 24;
+  return hour >= 9 && hour < 14 ? 'white' : hour >= 14 && hour < 18 ? 'black' : '';
+};
+const todayInKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone:'Asia/Seoul' }).format(new Date());
+
+// Receipt, issue and delivery belong to separate months even on the same record.
+function deliveredOrder(r) {
+  return !r.example && isConfirmedOrder(r) && r.delivery === '배송완료';
+}
+function salesGap(r, basis='delivery') {
+  if (!deliveredOrder(r)) return '';
+  if (!quoteIssueDate(r) || !/^\d{1,12}$/.test(r.amount || '') || Number(r.amount) <= 0) return '견적일·금액 확인';
+  return basis === 'delivery' && !r.deliveredDate ? '완료일 미입력' : '';
+}
+function salesDates(r, basis='delivery') {
+  if (r.kind !== 'order' || r.example) return {};
+  const sent = quoteIssueDate(r);
+  const sold = deliveredOrder(r) && !salesGap(r,basis);
+  return { inbound:r.requestDate || '', sent, sales:sold ? (basis === 'quote' ? sent : r.deliveredDate) : '' };
+}
+function salesReport(records, year, basis='delivery') {
+  const months = Array.from({length:12},(_,i)=>({
+    key:year+'-'+String(i+1).padStart(2,'0'), inbound:0, sent:0, quoted:0, sales:0, amount:0
+  }));
+  const byKey = new Map(months.map(m=>[m.key,m]));
+  let missingDate=0, missingQuote=0, pendingAmount=0;
+  for (const r of records) {
+    const dates=salesDates(r,basis);
+    const received=byKey.get(dates.inbound?.slice(0,7));
+    const issued=byKey.get(dates.sent?.slice(0,7));
+    const delivered=byKey.get(dates.sales?.slice(0,7));
+    if (received) received.inbound++;
+    if (issued) { issued.sent++; issued.quoted+=Number(r.amount)||0; }
+    if (delivered) { delivered.sales++; delivered.amount+=Number(r.amount); }
+    const gap=salesGap(r,basis);
+    if (gap==='완료일 미입력') { missingDate++; pendingAmount+=Number(r.amount); }
+    else if (gap) missingQuote++;
+  }
+  return {months, total:months.reduce((sum,m)=>sum+m.amount,0), missingDate, missingQuote, pendingAmount};
+}
+
+// 가상 데이터. 실제 고객·주문·일정과 관련이 없습니다. 날짜는 여는 날을 기준으로 계산합니다.
+function demoSeed(D) {
+  let n=0;
+  const id=()=>'00000000-0000-4000-8000-'+String(++n).padStart(12,'0');
+  const rows=[], add=(kind,data)=>{const r={id:id(),kind,...data};rows.push(r);return r.id;};
+  const A='운영 담당 A', B='운영 담당 B', C='교육 담당 C';
+  const plan={evidence:'확인됨',status:'예정'};
+  const s1=add('school',{title:'가상 별빛초등학교',location:'강당',owner:C,status:'진행중',evidence:'확인됨',date:D(-40),body:'5학년 4개 반, 15차시 수업. 체험용 가상 학교입니다.'});
+  const s2=add('school',{title:'가상 솔바람초등학교',location:'운동장',owner:C,status:'진행중',evidence:'확인됨',date:D(-25),body:'3학년 방과후 수업. 체험용 가상 학교입니다.'});
+  const s3=add('school',{title:'가상 물결초등학교',location:'체육관',owner:A,status:'검토중',date:D(20),body:'다음 학기 도입 검토 중. 체험용 가상 학교입니다.'});
+  for (const [school,title,session,d,time,end,status] of [
+    [s1,'퍼팅 기본 자세','4차시',-7,'10:40','11:20','완료'],[s1,'타겟 거리 조절','5차시',0,'10:40','11:20','예정'],[s1,'치핑 자세 익히기','6차시',7,'10:40','11:20','예정'],
+    [s2,'안전교육과 교구 소개','1차시',-3,'14:00','14:40','완료'],[s2,'롤링 연습','2차시',4,'14:00','14:40','예정'],[s2,'모둠별 미니 게임','3차시',11,'14:00','14:40','예정']])
+    add('lesson',{title,session,schoolId:school,date:D(d),time,endTime:end,status,owner:C,evidence:'확인됨'});
+  add('content',{title:'퍼팅 수업 활동지',subtype:'수업자료',schoolId:s1,status:'완료',owner:C,evidence:'확인됨'});
+  add('content',{title:'차시별 교사 지도서 초안',subtype:'교사지도서',schoolId:s2,status:'진행중',owner:C});
+  const e1=add('event',{title:'가상 어린이 골프 체험의 날',date:D(9),time:'09:30',endTime:'16:00',location:'가상 시민체육관',owner:B,...plan,body:'예상 참가자 120명. 체험용 가상 행사입니다.'});
+  const e2=add('event',{title:'가상 지도자 기초 연수',date:D(23),endDate:D(24),location:'가상 연수원',owner:A,...plan});
+  for (const [title,subtype,d,time,end,role,event,status,body] of [
+    ['참가자 접수와 안내','타임테이블',9,'09:30','10:00','접수 데스크',e1,'예정',''],['체험존 오전 운영','스태프 배치',9,'10:00','12:00','체험존 1~4번',e1,'예정',''],
+    ['행사 당일 집결 공지','공지문',6,'','','',e1,'진행중','행사 당일 08:30까지 시민체육관 정문에 모여 주세요.'],['연수 교안 확인','타임테이블',18,'','','',e2,'검토중','']])
+    add('task',{title,subtype,date:D(d),time,endTime:end,role,eventId:event,status,owner:B,evidence:'미확인',body});
+  add('schedule',{title:'주간 운영 회의',date:D(-14),time:'09:30',endTime:'10:00',repeat:'weekly',location:'회의실',owner:A,status:'진행중',evidence:'확인됨'});
+  add('schedule',{title:'교구 재고 점검',date:D(2),time:'15:00',endTime:'16:00',owner:B,...plan});
+  for (const [title,inquiryType,topic,d,status,nextAction,contacts,school] of [
+    ['가상 물결초등학교','학교·기관','방과후 수업 도입 문의',0,'제안·견적 전달','제안서 검토 결과 확인',[[-6,'전화','수업 인원과 희망 요일을 확인했습니다.'],[-3,'이메일','15차시 수업 제안서를 전달했습니다.']],s3],
+    ['가상 지도자 가','지도자','기초 연수 일정 문의',-1,'회신 대기','참석 가능한 날짜 확인',[[-4,'카카오톡·문자','연수 일정 두 가지를 안내했습니다.']]],
+    ['가상 고객 나','고객','초등 저학년용 교구 구성 상담',3,'상담 중','인원에 맞는 구성 안내',[[-1,'전화','학생 20명 기준으로 문의했습니다.']]],
+    ['가상 해오름복지관','학교·기관','주말 체험 프로그램 문의',5,'신규 문의','담당자와 통화',[]],
+    ['가상 솔바람초등학교','학교·기관','3학년 방과후 수업 확정',-20,'확정','',[[-30,'대면','수업 장소와 안전 기준을 확인했습니다.']],s2]])
+    add('inquiry',{title,inquiryType,topic,date:D(d),status,nextAction,owner:A,schoolId:school||'',contactName:'체험 담당자',phone:'010-0000-0000',email:'',
+      contacts:contacts.map(([day,channel,note])=>({date:D(day),channel,note}))});
+  const goods={full:['입문 교구 세트',240000],mat:['퍼팅 연습 매트',58000],ball:['연습공 12개입',18000],target:['접이식 과녁',42000],club:['어린이용 클럽',65000]};
+  let q=0,box=0;
+  const order=(title,basket,o)=>{
+    const items=basket.map(([k,c])=>goods[k][0]+' × '+c).join('\n'), amount=basket.reduce((t,[k,c])=>t+goods[k][1]*c,0);
+    const invoices=Array.from({length:o.boxes||0},()=>'00000000'+String(++box).padStart(4,'0'));
+    add('order',{title,items,amount:String(amount),orderStage:'주문 확정',requestDate:'',quoteDate:'',quoteFollowUpDate:'',date:'',delivery:'미정',approval:'미정',deliveredDate:'',trackingMode:'auto',
+      quoteNumber:o.quoteDate?'DEMO-'+String(++q).padStart(3,'0'):'',phone:'010-0000-0000',address:'가상시 체험구 연습로 1',body:'',...o,boxes:undefined,invoices,invoice:invoices[0]||''});
+  };
+  // 최근 11개월 완료 주문: 월별 판매금액 그래프에 쓰입니다.
+  [[330,'가상 새봄초등학교',[['full',3],['ball',4]]],[298,'가상 고객 다',[['mat',4]]],[270,'가상 한빛체육관',[['full',4],['target',3]]],[241,'가상 도담초등학교',[['full',6]]],
+   [212,'가상 해오름복지관',[['club',10],['mat',5]]],[183,'가상 고객 라',[['full',2],['ball',6]]],[151,'가상 푸른들초등학교',[['full',7],['target',4]]],[121,'가상 한빛체육관',[['club',12]]],
+   [92,'가상 새봄초등학교',[['full',8],['mat',6]]],[63,'가상 별빛초등학교',[['full',9],['ball',10]]],[37,'가상 도담초등학교',[['full',7],['target',6]]]]
+    .forEach(([ago,title,basket])=>order(title,basket,{quoteDate:D(-ago-8),date:D(-ago-5),delivery:'배송완료',deliveredDate:D(-ago),approval:'승인',boxes:1}));
+  order('가상 별빛초등학교',[['full',5],['mat',4]],{quoteDate:D(-15),date:D(-13),delivery:'배송완료',deliveredDate:D(-10),approval:'결재요청',boxes:2});
+  order('가상 고객 마',[['club',6],['ball',3]],{quoteDate:D(-9),date:D(-8),delivery:'배송완료',deliveredDate:D(-2),approval:'결재대기',boxes:1});
+  order('가상 푸른들초등학교',[['full',4],['target',2]],{quoteDate:D(-6),date:D(-4),delivery:'배송중',approval:'미정',boxes:2});
+  order('가상 한빛체육관',[['mat',8]],{quoteDate:D(-3),date:D(-1),delivery:'출고대기',approval:'미정'});
+  order('가상 솔바람초등학교',[['full',3],['ball',5]],{orderStage:'견적 발행',quoteDate:D(-2),quoteFollowUpDate:D(1)});
+  order('가상 고객 바',[['club',4],['target',1]],{orderStage:'회신 대기',quoteDate:D(-5),quoteFollowUpDate:D(0)});
+  order('가상 새봄초등학교',[['mat',10]],{orderStage:'견적 발행',quoteDate:D(-12)});
+  order('가상 물결초등학교',[['full',6]],{orderStage:'견적 요청',requestDate:D(0)});
+  add('template',{title:'행사 당일 스태프 집결 안내',subtype:'공지문',body:'안녕하세요. [행사명] 운영 스태프 집결 안내드립니다.\n[날짜] [시간]까지 [집결 장소]에 도착해 주세요.\n담당 업무는 [배치표]에서 확인해 주세요.'});
+  add('template',{title:'수업 전날 학교 안내',subtype:'학교 안내',body:'안녕하세요. 내일 [시간] [장소]에서 [차시] 수업이 진행됩니다.\n운동화와 편한 복장을 준비해 주세요.'});
+  add('template',{title:'견적 후속 연락',subtype:'반복 문구',body:'안녕하세요. [발송일]에 보내 드린 견적서와 관련해 연락드립니다.\n수량이나 구성을 바꾸고 싶으시면 말씀해 주세요.'});
+  return rows;
+}
+
+// 서버 대신 이 화면의 메모리에서만 동작합니다. 외부로 보내거나 저장하는 정보가 없습니다.
+const demoFetch=(()=>{
+const systemActor='자동 처리', self='demo';
+const invalid=message=>{throw Object.assign(new Error(message),{status:400});};
+const auditKeys=['title','topic','inquiryType','status','contactName','phone','email','owner','nextAction','schoolId','eventId','subtype',
+  'date','endDate','time','endTime','repeat','repeatUntil','location','session','role','evidence','source','url',
+  'orderStage','requestDate','quoteDate','quoteFollowUpDate','quoteNumber','amount','items','approval','delivery','deliveredDate','invoices','trackingMode','address','body'];
+
+function auditValue(kind,record,key) {
+  if (kind==='order') {
+    if (key==='orderStage') return orderStage(record);
+    if (key==='quoteDate') return quoteIssueDate(record);
+    if (key==='invoices') return orderInvoices(record).join(', ');
+    if (key==='delivery' || key==='approval') return record[key] || '미정';
+    if (key==='trackingMode') return record.trackingMode || 'auto';
+  }
+  return String(record[key] ?? '');
+}
+function auditChanges(kind,before,after) {
+  return auditKeys.map(field=>({field,from:auditValue(kind,before,field),to:auditValue(kind,after,field)}))
+    .filter(change=>change.from!==change.to);
+}
+function applyQuoteExpiry(payload, previous) {
+  const expiry=expiredQuoteOn({...payload,kind:'order'},todayInKorea());
+  if (expiry) return {...payload,orderStage:'견적 취소',quoteAutoCancelledOn:expiry};
+  if (payload.orderStage==='견적 취소' && previous?.orderStage==='견적 취소' && previous.quoteAutoCancelledOn)
+    return {...payload,quoteAutoCancelledOn:previous.quoteAutoCancelledOn};
+  return payload;
+}
+
+function inputText(input, key, max = 240) {
+  const value = typeof input[key] === 'string' ? input[key].trim() : '';
+  if (value.length > max) invalid('입력 길이를 확인해 주세요.');
+  return value;
+}
+
+function validDate(date) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
+}
+
+function validateInvoices(input, previous) {
+  let values;
+  if (Object.hasOwn(input,'invoices')) {
+    if (!Array.isArray(input.invoices)) invalid('송장번호 목록을 확인해 주세요.');
+    values=input.invoices;
+  } else if (Object.hasOwn(input,'invoice')) {
+    values=[input.invoice,...(previous ? orderInvoices(previous).slice(1) : [])];
+  } else values=previous ? orderInvoices(previous) : [];
+  if (values.length>maxInvoices) invalid('송장번호는 주문 한 건에 최대 '+maxInvoices+'개까지 등록할 수 있어요.');
+  const numbers=[];
+  for (const value of values) {
+    if (typeof value!=='string' || value.length>40) invalid('송장번호를 확인해 주세요.');
+    const number=trackingNumber(value);
+    if (!number) continue;
+    if (!trackingUrl(number)) invalid('송장번호는 8~20자리 숫자로 입력해 주세요.');
+    if (numbers.includes(number)) invalid('동일한 송장번호가 중복돼 있어요.');
+    numbers.push(number);
+  }
+  return numbers;
+}
+function cancelOrderConfirmation(record, input) {
+  if (record.kind!=='order' || orderStage(record)!==confirmedOrder) invalid('주문 확정 상태에서만 확정을 취소할 수 있어요.');
+  const stage=inputText(input,'orderStage');
+  if (!quoteStages.includes(stage)) invalid('돌아갈 견적 단계를 선택해 주세요.');
+  const quoteDate=Object.hasOwn(input,'quoteDate') ? inputText(input,'quoteDate') : quoteIssueDate(record);
+  if (!validDate(quoteDate)) invalid('견적일을 입력해 주세요.');
+  const reason=inputText(input,'reason',500);
+  const history=record.orderHistory || [];
+  if (history.length>=100) invalid('주문 확정 취소 이력은 최대 100건까지 보관할 수 있어요.');
+  return {
+    ...record,orderStage:stage,quoteDate,deliveredDate:'',date:'',invoice:'',invoices:[],delivery:'미정',approval:'미정',
+    quoteFollowUpDate:Object.hasOwn(input,'quoteFollowUpDate') ? inputText(input,'quoteFollowUpDate') : record.quoteFollowUpDate || '',
+    orderHistory:[...history,{cancelledAt:new Date().toISOString(),orderDate:record.date || '',
+      ...(record.deliveredDate?{deliveredDate:record.deliveredDate}:{}),invoices:orderInvoices(record),delivery:record.delivery || '미정',approval:record.approval || '미정',returnedStage:stage,reason}]
+  };
+}
+
+function addContact(record, input) {
+  const date = inputText(input, 'contactDate');
+  if (!validDate(date) || date > todayInKorea()) invalid('연락일은 오늘 또는 이전 날짜로 입력해 주세요.');
+  const channel = inputText(input, 'channel');
+  if (!contactChannels.includes(channel)) invalid('연락 수단을 선택해 주세요.');
+  const note = inputText(input, 'note', 1500);
+  if (!note) invalid('연락 내용을 입력해 주세요.');
+  const contacts = record.contacts ?? [];
+  if (contacts.length >= 200) invalid('상담 한 건에 연락 이력을 최대 200개까지 저장할 수 있어요.');
+  return {
+    ...record,
+    date: Object.hasOwn(input, 'nextDate') ? inputText(input, 'nextDate') : record.date,
+    nextAction: Object.hasOwn(input, 'nextAction') ? inputText(input, 'nextAction', 500) : record.nextAction,
+    contacts: [...contacts, { date, channel, note }]
+  };
+}
+
+function validate(kind, input, previous) {
+  if (!kinds.includes(kind) || !input || typeof input !== 'object') invalid('등록 유형을 확인해 주세요.');
+  const str = (key, max) => inputText(input, key, max);
+  const choose = (key, values, fallback) => {
+    const value = str(key) || fallback;
+    if (!values.includes(value)) invalid('선택값을 확인해 주세요.');
+    return value;
+  };
+  const title = str('title');
+  if (!title) invalid(kind === 'order' ? '주문 고객을 입력해 주세요.' : '이름 또는 제목을 입력해 주세요.');
+  const body = str('body', 30000);
+  if (kind === 'template') {
+    if (!body) invalid('템플릿 문안을 입력해 주세요.');
+    return { title, body, subtype:choose('subtype', templateTypes, templateTypes[0]) };
+  }
+  const date = str('date');
+  if (date && !validDate(date)) invalid('날짜를 확인해 주세요.');
+  if (kind === 'inquiry') {
+    const topic = str('topic');
+    if (!topic) invalid('상담 주제를 입력해 주세요.');
+    const email = str('email', 254);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid('이메일 주소를 확인해 주세요.');
+    return {
+      title, topic, body, date, email, schoolId: str('schoolId'),
+      contactName: str('contactName'), phone: str('phone', 40), owner: str('owner'),
+      nextAction: str('nextAction', 500), inquiryType: choose('inquiryType', inquiryTypes, ''),
+      status: choose('status', inquiryStages, inquiryStages[0])
+    };
+  }
+  if (kind === 'order') {
+    const amount = str('amount', 15);
+    const items = str('items', 4000);
+    if (!items) invalid('품목을 입력해 주세요.');
+    if (amount && !/^\d{1,12}$/.test(amount)) invalid('금액을 원 단위 숫자로 입력해 주세요.');
+    const invoices = validateInvoices(input,previous);
+    const invoice = invoices[0] || '';
+    let delivery = choose('delivery', deliveryOptions, '미정');
+    const approval = choose('approval', approvalOptions, '미정');
+    const previousStage = previous ? orderStage(previous) : '';
+    const stage = choose('orderStage', [incomingStage,...quoteStages,confirmedOrder],
+      previousStage || orderStage({body,date,invoice,delivery,approval}));
+    const quoteDate = Object.hasOwn(input,'quoteDate') ? str('quoteDate') : quoteIssueDate(previous || {body});
+    const quoteFollowUpDate = Object.hasOwn(input,'quoteFollowUpDate') ? str('quoteFollowUpDate') : previous?.quoteFollowUpDate || '';
+    const requestDate = Object.hasOwn(input,'requestDate') ? str('requestDate') : previous?.requestDate || '';
+    if (requestDate && (!validDate(requestDate) || requestDate > todayInKorea())) invalid('견적 요청일은 오늘 또는 이전 날짜로 입력해 주세요.');
+    if (stage === incomingStage && (!requestDate || quoteDate || previous?.quoteAttachment)) invalid('견적 요청은 요청일만 입력하고 발송일은 비워 주세요.');
+    if (quoteDate && requestDate && requestDate > quoteDate) invalid('견적 발송일은 요청일보다 빠를 수 없어요.');
+    if (quoteDate && !validDate(quoteDate)) invalid('견적일을 확인해 주세요.');
+    if (quoteFollowUpDate && (!validDate(quoteFollowUpDate) || (quoteDate && quoteFollowUpDate < quoteDate))) {
+      invalid('견적 후속 연락일은 견적일과 같거나 이후여야 해요.');
+    }
+    if (stage !== confirmedOrder) {
+      if (!quoteDate && !(requestDate && [incomingStage,'견적 취소','견적 종료'].includes(stage))) invalid('견적 발송일을 입력해 주세요.');
+      if (previousStage === confirmedOrder || date || invoice || delivery !== '미정' || approval !== '미정') {
+        invalid('출고·배송과 결재는 확정 주문에서 관리해 주세요.');
+      }
+    }
+    if (previousStage && previousStage !== confirmedOrder && stage === confirmedOrder) {
+      if (!quoteStages.slice(0,2).includes(previousStage)) invalid('종료·취소된 견적은 견적 발행 또는 회신 대기로 변경한 뒤 주문으로 전환해 주세요.');
+      if (!date) invalid('주문일을 입력해 주세요.');
+      if (delivery === '미정') delivery = '출고대기';
+    }
+    const previousNumbers=previous?orderInvoices(previous):[];
+    const addedParcel=invoices.some(n=>!previousNumbers.includes(n));
+    let trackingMode=choose('trackingMode',['auto','manual'],previous?.trackingMode || 'auto');
+    if (stage!==confirmedOrder || !invoices.length) trackingMode='auto';
+    // A replacement or extra box invalidates a prior whole-order completion.
+    if (addedParcel && trackingMode==='auto' && previous?.delivery==='배송완료' && delivery==='배송완료') delivery='배송중';
+    // Never infer a legacy completion date from an unrelated edit or order date.
+    let deliveredDate = '';
+    if (delivery === '배송완료') {
+      const alreadyDelivered = previous?.delivery === '배송완료';
+      deliveredDate = str('deliveredDate') || (alreadyDelivered ? previous.deliveredDate || '' : todayInKorea());
+      const keptDate=previous?.deliveredDate===deliveredDate && previous?.date===date;
+      const reviewed=input.confirmEarlyDelivery===true && trackingMode==='manual' && quoteDate && previous?.date===date;
+      if (deliveredDate && (!validDate(deliveredDate) || deliveredDate > todayInKorea() ||
+        (date && deliveredDate < date && !keptDate && !reviewed) || (quoteDate && deliveredDate < quoteDate))) {
+        invalid('배송완료일은 견적일과 주문일보다 빠르거나 오늘보다 늦을 수 없어요.');
+      }
+    }
+    return applyQuoteExpiry({ title, body, date, amount, items, invoice, invoices, delivery, approval, requestDate, deliveredDate, trackingMode,
+      orderStage:stage, quoteDate, quoteFollowUpDate,
+      quoteNumber:Object.hasOwn(input,'quoteNumber') ? str('quoteNumber',120) : previous?.quoteNumber || '',
+      phone:Object.hasOwn(input,'phone') ? str('phone',40) : previous?.phone || '',
+      address:Object.hasOwn(input,'address') ? str('address',1000) : previous?.address || '',
+      ...(previous?.quoteAttachment ? {quoteAttachment:previous.quoteAttachment} : {}),
+      ...(previous?.orderHistory ? {orderHistory:previous.orderHistory} : {}) },previous);
+  }
+  const endDate = Object.hasOwn(input, 'endDate') ? str('endDate') : previous?.endDate || '';
+  if (endDate && (!validDate(endDate) || !date || endDate < date)) {
+    invalid('종료일은 시작일과 같거나 이후여야 해요.');
+  }
+  const repeat = Object.hasOwn(input, 'repeat') ? str('repeat') : previous?.repeat || '';
+  if (!repeatOptions.some(([value]) => value === repeat)) invalid('반복 주기를 확인해 주세요.');
+  const repeatUntil = !repeat ? '' : Object.hasOwn(input, 'repeatUntil') ? str('repeatUntil') : previous?.repeatUntil || '';
+  if (repeat) {
+    if (!date) invalid('반복 일정의 시작일을 입력해 주세요.');
+    if (repeatUntil && (!validDate(repeatUntil) || repeatUntil < date)) invalid('반복 종료일은 시작일과 같거나 이후여야 해요.');
+    const schedule = { date, endDate, repeat };
+    if (scheduleLength(schedule) > shortestRepeatGap(schedule)) invalid('반복되는 날짜가 겹치지 않도록 종료일을 조정해 주세요.');
+  }
+  const time = str('time'), endTime = str('endTime');
+  for (const t of [time, endTime]) if (t && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t)) invalid('시간을 확인해 주세요.');
+  const sameDay = !endDate || endDate === date;
+  if (sameDay && endTime && (!time || endTime <= time)) invalid('하루 일정의 종료 시간은 시작 시간 이후여야 해요.');
+  const url = str('url', 2048);
+  if (url && !/^https?:\/\//i.test(url)) invalid('자료 링크는 https:// 또는 http://로 시작해야 해요.');
+  if (url) { try { new URL(url); } catch { invalid('자료 링크를 확인해 주세요.'); } }
+  const schoolId = ['lesson','content'].includes(kind) ? str('schoolId') : '';
+  const eventId = ['task','content'].includes(kind) ? str('eventId') : '';
+  if (kind === 'lesson' && !schoolId) invalid('수업을 연결할 학교를 선택해 주세요.');
+  if (kind === 'task' && !eventId) invalid('운영 항목을 연결할 행사를 선택해 주세요.');
+  const subtype = kind === 'task' ? choose('subtype',taskTypes,taskTypes[0]) : kind === 'content' ? choose('subtype',contentTypes,contentTypes[0]) : '';
+  return { title, date, endDate, repeat, repeatUntil, time, endTime, url, body, schoolId, eventId, subtype, owner:str('owner'),
+    location:str('location'), session:kind === 'lesson' ? str('session') : '', role:kind === 'task' ? str('role') : '',
+    status:choose('status',statusOptions,'검토중'), evidence:choose('evidence',evidenceOptions,'미확인'), source:str('source',2000) };
+}
+
+function canRefresh(order) {
+  return isConfirmedOrder(order) && order.trackingMode!=='manual' && order.delivery!=='반송' &&
+    !(order.delivery==='배송완료' && order.deliveredDate) && orderInvoices(order).length>0;
+}
+function deliveryUpdate(order,parcels) {
+  if (!canRefresh(order) || !parcels.length) return null;
+  const known=parcels.filter(p=>p.status && !p.error);
+  if (!known.length) return null;
+  if (known.some(p=>p.status==='반송')) return {delivery:'반송',deliveredDate:''};
+  if (known.length===parcels.length && known.every(p=>p.status==='배송완료')) {
+    return {delivery:'배송완료',deliveredDate:known.map(p=>p.at.slice(0,10)).sort().pop()};
+  }
+  if (order.delivery==='배송완료') return null; // Legacy manual completion, date still unknown.
+  const stages=['미정','출고대기','출고완료','배송중'];
+  const rank=Math.max(stages.indexOf(order.delivery),...known.map(p=>p.status==='배송완료'?3:stages.indexOf(p.status)));
+  return {delivery:stages[rank],deliveredDate:''};
+}
+
+const D=n=>new Date(Date.parse(todayInKorea()+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+const at=(day,time)=>new Date(D(day)+'T'+time+':00+09:00').toISOString();
+const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
+let rows,trash,log,accounts,seq,order,parcels;
+const person=()=>accounts.find(a=>a.id===self).name;
+function record(entry) {log.unshift({seq:++seq,at:new Date().toISOString(),changes:[],...entry});}
+function reset() {
+  seq=0;order=0;log=[];trash=[];parcels=new Map();
+  accounts=[{id:self,name:'체험 관리자',role:'admin',status:'active',createdAt:at(-60,'09:00'),lastLogin:new Date().toISOString()},
+    {id:'staff-a',name:'운영 담당 A',role:'staff',status:'active',createdAt:at(-58,'10:10'),lastLogin:at(-1,'09:12')},
+    {id:'staff-b',name:'운영 담당 B',role:'staff',status:'active',createdAt:at(-58,'10:20'),lastLogin:at(-2,'13:40')},
+    {id:'staff-c',name:'교육 담당 C',role:'staff',status:'pending',createdAt:at(-1,'16:05'),lastLogin:''}];
+  rows=demoSeed(D).map(({id,kind,schoolId='',eventId='',...input})=>{
+    let payload=validate(kind,{...input,schoolId,eventId,...(kind==='order'?{orderStage:input.orderStage}:{})},null);
+    if (kind==='inquiry') payload.contacts=input.contacts;
+    return {schoolId:'',eventId:'',...payload,id,kind,...(schoolId?{schoolId}:{}),...(eventId?{eventId}:{}),revision:1,updatedAt:new Date().toISOString(),...(kind==='order'?{registrationOrder:++order}:{})};
+  });
+  const pick=(kind,test)=>rows.find(r=>r.kind===kind && test(r));
+  for (const [r,action,actor,day,time,changes] of [
+    [pick('order',r=>r.orderStage==='견적 취소'),'expire',systemActor,-5,'00:10',[{field:'orderStage',from:'견적 발행',to:'견적 취소'}]],
+    [pick('inquiry',r=>r.contacts.length>1),'contact','운영 담당 A',-3,'11:20',[{field:'contact',from:'',to:'이메일 · 15차시 수업 제안서를 전달했습니다.'}]],
+    [pick('order',r=>r.approval==='결재대기'),'shipping',systemActor,-2,'14:05',[{field:'delivery',from:'배송중',to:'배송완료'}]],
+    [pick('order',r=>r.delivery==='출고대기'),'update','운영 담당 B',-1,'10:32',[{field:'orderStage',from:'견적 발행',to:'주문 확정'},{field:'delivery',from:'미정',to:'출고대기'}]]])
+    record({id:r.id,kind:r.kind,title:r.title,action,actor,at:at(day,time),changes});
+  for (const r of rows) for (const number of orderInvoices(r)) parcels.set(number,r.delivery==='배송완료'?{status:'배송완료',at:r.deliveredDate+' 11:00',step:'배송완료'}:{status:'배송중',at:D(-1)+' 18:20',step:'배송중'});
+  const moving=rows.find(r=>r.delivery==='배송중');
+  if (moving) parcels.set(orderInvoices(moving)[0],{status:'배송완료',at:D(-1)+' 11:30',step:'배송완료'});
+}
+const expire=()=>{for (const r of rows) {const day=expiredQuoteOn(r,todayInKorea());if (day) {
+  Object.assign(r,{orderStage:'견적 취소',quoteAutoCancelledOn:day,revision:r.revision+1});
+  record({id:r.id,kind:r.kind,title:r.title,action:'expire',actor:systemActor,changes:[{field:'orderStage',from:'견적 발행',to:'견적 취소'}]});}}};
+function shipments() {
+  expire();
+  const now=Date.now(),view={},orders=rows.filter(isConfirmedOrder),counts=new Map();
+  for (const r of orders) for (const n of orderInvoices(r)) counts.set(n,(counts.get(n)||0)+1);
+  for (const r of orders) {
+    const numbers=orderInvoices(r);
+    if (!numbers.length) continue;
+    view[r.id]=numbers.map(number=>{
+      if (!parcels.has(number)) parcels.set(number,{status:'출고완료',at:D(0)+' 09:00',step:'가상 접수'});
+      return {number,checked:now,...(counts.get(number)>1?{error:'중복 송장'}:{}),...parcels.get(number)};
+    });
+    const next=deliveryUpdate(r,view[r.id]);
+    if (!next || (next.delivery===r.delivery && next.deliveredDate===(r.deliveredDate||''))) continue;
+    record({id:r.id,kind:r.kind,title:r.title,action:'shipping',actor:systemActor,changes:auditChanges('order',r,{...r,...next})});
+    Object.assign(r,next,{revision:r.revision+1});
+  }
+  return {orders,parcels:view,more:false,pending:false,checkedAt:now};
+}
+function handle(method,url,input) {
+  const path=url.pathname, q=url.searchParams;
+  if (path==='/api/demo-reset') {reset();return {ok:true};}
+  if (path==='/api/shipments') return shipments();
+  if (path==='/api/local') return {accounts,self};
+  if (path==='/api/records' && method==='GET') {expire();return {records:rows};}
+  if (path==='/api/history') {
+    const text=(q.get('q')||'').trim().toLowerCase(), id=q.get('id'), before=Number(q.get('before')||0);
+    const found=log.filter(e=>(!id||e.id===id) && (!text||(e.title+' '+e.actor).toLowerCase().includes(text)) && (!before||e.seq<before)).sort((a,b)=>b.at.localeCompare(a.at));
+    return {entries:found.slice(0,50),more:found.length>50};
+  }
+  if (path==='/api/trash') return {days:30,canPurge:true,items:trash.map(t=>({id:t.row.id,kind:t.row.kind,title:t.row.title,amount:t.row.amount||'',quoteNumber:t.row.quoteNumber||'',subtype:t.row.subtype||'',pdf:'',
+    deletedAt:t.at,deletedBy:t.by,expiresAt:new Date(Date.parse(t.at)+30*86400000).toISOString()}))};
+  let m;
+  if (m=/^\/api\/trash\/([a-f0-9-]{36})(\/restore)?$/.exec(path)) {
+    const i=trash.findIndex(t=>t.row.id===m[1]);
+    if (i<0) fail(404,'휴지통에서 항목을 찾을 수 없어요.');
+    const {row}=trash[i];
+    if (m[2]) for (const [parent,name] of [[row.schoolId,'학교'],[row.eventId,'행사']]) if (parent && !rows.some(r=>r.id===parent)) fail(409,'연결된 '+name+'를 먼저 복구해 주세요.');
+    trash.splice(i,1);
+    record({id:row.id,kind:row.kind,title:row.title,action:m[2]?'restore':'purge',actor:person()});
+    if (!m[2]) return {ok:true};
+    row.revision++;rows.push(row);expire();return {record:row};
+  }
+  if (m=/^\/api\/accounts\/([^/]+)\/(\w+)$/.exec(path)) {
+    const a=accounts.find(x=>x.id===decodeURIComponent(m[1])), action=m[2];
+    if (!a) fail(404,'계정을 찾을 수 없어요.');
+    if (action==='approve' || action==='unblock') a.status='active';
+    else if (action==='block') a.status='blocked';
+    else if (action==='reject') accounts=accounts.filter(x=>x!==a);
+    else if (action==='edit') {const name=inputText(input,'name',30);if (!name) invalid('이름을 입력해 주세요.');a.name=name;if (a.id!==self && ['admin','staff'].includes(input.role)) a.role=input.role;}
+    else if (action!=='reset') fail(404,'지원하지 않는 요청이에요.');
+    record({id:a.id,kind:'account',title:a.name,action:'account-'+action,actor:person()});
+    return {accounts,self,...(action==='reset'?{password:'체험용 임시 비밀번호'}:{})};
+  }
+  if (path==='/api/records' && method==='POST') {
+    const row=save(input.kind,input,null);
+    record({id:row.id,kind:row.kind,title:row.title,action:'create',actor:person()});
+    rows.push(row);return {record:row};
+  }
+  m=/^\/api\/records\/([a-f0-9-]{36})(\/contacts|\/cancel-confirmation)?$/.exec(path);
+  const old=m && rows.find(r=>r.id===m[1]);
+  if (!old) fail(404,'항목을 찾을 수 없어요.');
+  if (input.revision!==old.revision) fail(409,'다른 변경이 있어요. 목록을 새로고침한 뒤 다시 시도해 주세요.');
+  if (method==='DELETE') {
+    if (rows.some(r=>r.schoolId===old.id || r.eventId===old.id)) fail(409,'연결된 항목이 있어요. 연결을 먼저 정리해 주세요.');
+    rows=rows.filter(r=>r!==old);trash.unshift({row:old,at:new Date().toISOString(),by:person()});
+    record({id:old.id,kind:old.kind,title:old.title,action:'delete',actor:person()});
+    return {ok:true};
+  }
+  let next=input, prior=old, action='update', changes=[];
+  if (m[2]==='/contacts') {next=addContact(old,input);action='contact';const c=next.contacts.at(-1);changes=[{field:'contact',from:'',to:[c.date,c.channel,c.note].join(' · ')}];}
+  if (m[2]==='/cancel-confirmation') {next=cancelOrderConfirmation(old,input);prior={...old,orderStage:next.orderStage,orderHistory:next.orderHistory};action='cancel';}
+  const row=save(old.kind,next,prior,old);
+  if (old.kind==='inquiry') row.contacts=next.contacts && action==='contact'?next.contacts:old.contacts;
+  changes.push(...auditChanges(old.kind,old,row));
+  if (changes.length) record({id:row.id,kind:row.kind,title:row.title,action,actor:person(),changes});
+  rows[rows.indexOf(old)]=row;return {record:row};
+}
+function save(kind,input,previous,old) {
+  const payload=validate(kind,input,previous);
+  for (const [parent,type] of [[payload.schoolId,'school'],[payload.eventId,'event']]) if (parent && !rows.some(r=>r.id===parent && r.kind===type)) invalid('연결할 학교 또는 행사를 다시 선택해 주세요.');
+  if (kind==='inquiry') payload.contacts=[];
+  return {schoolId:'',eventId:'',...payload,id:old?.id||crypto.randomUUID(),kind,revision:(old?.revision||0)+1,updatedAt:new Date().toISOString(),...(kind==='order'?{registrationOrder:old?.registrationOrder||++order}:{})};
+}
+reset();
+return async (path,{method='GET',body}={})=>{
+  let status=200,data;
+  try {data=structuredClone(handle(method,new URL(path,'https://demo.invalid'),body?JSON.parse(body):{}));}
+  catch(error) {if (!error.status) console.error(error);status=error.status||500;data={error:error.status?error.message:'체험판에서 처리하지 못했어요. 처음 상태로 되돌린 뒤 다시 시도해 주세요.'};}
+  return {ok:status<400,status,json:async()=>data};
+};
+})();
+
+
+const applyTheme = () => { document.documentElement.dataset.theme = themeAt(new Date()); };
+applyTheme();
+window.setInterval(applyTheme, 15000);
+
+const icons = {
+  schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v3l2 1"/>',
+  home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  school:'<path d="m3 8 9-5 9 5v12H3zM9 20v-6h6v6M3 11h18"/>',
+  event:'<path d="M8 21h8m-4-4v4M7 4h10v7a5 5 0 0 1-10 0V4Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m3 0h1M7 17h2m3 0h2"/>',
+  content:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+  inquiry:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/>',
+  order:'<path d="M3 5h12v12H3zM15 9h4l2 4v4h-6"/><circle cx="7.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  template:'<path d="M8 3h9l3 3v11H8zM16 3v4h4M5 7H4v14h12v-1M11 10h6m-6 3h6"/>',
+  task:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
+  lesson:'<path d="M3 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-3H3zM21 5h-6a3 3 0 0 0-3 3v12a4 4 0 0 1 4-3h5z"/>',
+  arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',
+  history:'<path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.4 4M12 8v4l3 2"/>',
+  accounts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5.200a3 3 0 0 1 0 5.600M18 14.500c2 .8 3.200 2.600 3.500 5.500"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>',
+  inbox:'<path d="m3 14 3-8h12l3 8v5H3zM3 14h6l1 2h4l1-2h6"/>',
+  link:'<path d="M13 5h6v6m0-6-9 9m8-1v6H5V6h6"/>',
+  check:'<path d="m5 12 4 4L19 6"/>'
+};
+const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(icons[name] || icons.inbox)+'</svg>';
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const $ = id => document.getElementById(id);
+let today = todayInKorea();
+const isoDate = d => d.toISOString().slice(0,10);
+const fromISO = str => new Date(str + 'T00:00:00Z');
+const shiftDay = (d, count) => { const shifted = new Date(d); shifted.setUTCDate(d.getUTCDate()+count); return shifted; };
+const dateText = value => value ? value.replaceAll('-','.') : '미정';
+const timeText = r => r.time ? r.time + (r.endTime ? ' ~ '+r.endTime : '') : '';
+function schedule(r) {
+  const end = scheduleEndDate(r);
+  if (end > r.date) {
+    const startText = [dateText(r.date), r.time].filter(Boolean).join(' ');
+    const endText = [dateText(end), r.endTime].filter(Boolean).join(' ');
+    return startText+' ~ '+endText;
+  }
+  return dateText(r.date) + (r.date && r.time ? ' · '+timeText(r) : '');
+}
+function repeatLabel(r) {
+  if (r.repeat === 'daily') return '매일';
+  if (r.repeat === 'weekly') {
+    const weekday = new Intl.DateTimeFormat('ko-KR', { weekday:'long', timeZone:'UTC' }).format(fromISO(r.date));
+    return '매주 '+weekday;
+  }
+  return r.repeat === 'monthly' ? '매월 '+Number(r.date.slice(-2))+'일' : '';
+}
+const cost = amount => amount === '' || amount == null ? '미정' : Number(amount).toLocaleString('ko-KR')+'원';
+const pages = {
+  home:['대시보드','OPERATIONS OVERVIEW','home',''],
+  calendar:['통합 캘린더','SCHEDULE','calendar','학교 수업, 대회 일정, 상담 연락 예정일과 운영 일정을 한곳에서 확인하세요.'],
+  education:['교육사업','SCHOOL PROGRAMS','school','학교별 수업 차시와 담당자, 지도서·수업자료, 촬영과 인터뷰를 관리하세요.'],
+  events:['행사 운영','EVENT OPERATIONS','event','대회별 타임테이블, 스태프 배치, 공지문과 제작물을 연결하세요.'],
+  inquiries:['상담 관리','INQUIRY MANAGEMENT','inquiry','학교·기관, 지도자, 고객의 상담 단계와 다음 연락을 관리하세요.'],
+  content:['콘텐츠 보관','CONTENT ARCHIVE','content','기존 교육자료, 영상, 기사, SNS 기록을 찾아보세요.'],
+  logistics:['판매현황','SALES & DELIVERY','order','견적 요청부터 발송, 주문 확정, 배송완료까지 관리하세요.'],
+  templates:['문안 템플릿','TEMPLATE LIBRARY','template','자주 쓰는 안내와 운영 문안을 저장하고 바로 복사하세요.'],
+  history:['변경 이력','CHANGE HISTORY','history','누가 언제 무엇을 바꿨는지 확인하세요.'],
+  trash:['휴지통','TRASH','trash','삭제한 항목은 30일 동안 보관하고 그 뒤 자동으로 영구 삭제해요. 첨부 PDF도 함께 복구돼요.'],
+  accounts:['계정 관리','STAFF ACCOUNTS','accounts','등록된 직원을 확인하고 계정 신청을 승인하세요.']
+};
+const navOrder = ['home','calendar','education','events','inquiries','logistics','templates','history','trash','accounts'];
+const scope = {calendar:['schedule','school','event','lesson','task','inquiry','content','order'],education:['school','lesson','content'],events:['event','task','content'],inquiries:['inquiry'],content:['content'],logistics:['order'],templates:['template']};
+const newKind = {education:'school',events:'event',inquiries:'inquiry',logistics:'order',templates:'template'};
+const blankFilters = () => ({ q:'', school:'', event:'', kind:'', subtype:'', status:'', evidence:'', delivery:'', approval:'', inquiryType:'', followUp:'', flow:'', metric:'', quoteAllDates:false });
+const state = { salesMonth:today.slice(0,7), salesBasis:'delivery', records:[], examples:false, loading:true, error:'', filters:blankFilters(), page:'home', route:'', mode:'list', month:fromISO(today.slice(0,7)+'-01') };
+const exDate = n => isoDate(shiftDay(fromISO(today),n));
+const exBase = { example:true, evidence:'미확인', status:'검토중', date:'', owner:'' };
+const examples = [
+  {id:'ex-school',kind:'school',title:'예시초등학교',location:'체육관',body:'화면 사용법을 보여주는 가상 학교예요.'},
+  {id:'ex-lesson',kind:'lesson',title:'퍼팅 기본 자세',schoolId:'ex-school',session:'3차시',date:exDate(1),time:'10:30',endTime:'11:10',status:'예정'},
+  {id:'ex-resource',kind:'content',title:'퍼팅 수업 활동지',subtype:'수업자료',schoolId:'ex-school',status:'진행중'},
+  {id:'ex-interview',kind:'content',title:'수업 소감 인터뷰 준비',subtype:'학생 인터뷰',schoolId:'ex-school'},
+  {id:'ex-event',kind:'event',title:'스내그골프 교류전 예시',date:exDate(4),location:'예시 체육시설'},
+  {id:'ex-task1',kind:'task',title:'참가자 접수와 개회',eventId:'ex-event',subtype:'타임테이블',date:exDate(4),time:'09:30',endTime:'10:00'},
+  {id:'ex-task2',kind:'task',title:'체험존 오전 운영',eventId:'ex-event',subtype:'스태프 배치',role:'체험존 운영'},
+  {id:'ex-task3',kind:'task',title:'행사 당일 집결 공지',eventId:'ex-event',subtype:'공지문',body:'[행사명] 당일 [시간]까지 [집결 장소]에 모여주세요.'},
+  {id:'ex-video',kind:'content',title:'교류전 현장 하이라이트',subtype:'영상',eventId:'ex-event',date:exDate(6),status:'진행중'},
+  {id:'ex-inquiry-school',kind:'inquiry',title:'예시초등학교',inquiryType:'학교·기관',topic:'방과후 수업 도입 문의',schoolId:'ex-school',date:exDate(0),status:'제안·견적 전달',nextAction:'제안서 검토 일정 확인',contacts:[{date:exDate(-2),channel:'이메일',note:'방과후 수업 운영 제안서를 전달했어요.'}]},
+  {id:'ex-inquiry-coach',kind:'inquiry',title:'예시 지도자',inquiryType:'지도자',topic:'기초 지도자 연수 일정 문의',date:exDate(-1),status:'회신 대기',nextAction:'참석 가능 일정 확인'},
+  {id:'ex-inquiry-customer',kind:'inquiry',title:'예시 고객',inquiryType:'고객',topic:'어린이 교구 구성 상담',date:exDate(3),status:'상담 중',nextAction:'권장 교구 구성 안내'},
+  {id:'ex-order',kind:'order',title:'예시 고객',items:'스내그골프 수업 교구 1세트',amount:'150000',delivery:'출고대기',approval:'결재대기'},
+  {id:'ex-template',kind:'template',title:'행사 당일 스태프 집결 안내',subtype:'공지문',body:'안녕하세요. [행사명] 운영 스태프 집결 안내드립니다.\n[날짜] [시간]까지 [집결 장소]에 도착해 주세요.\n담당 업무는 [배치표]에서 확인해 주세요.'}
+].map(r => ({ ...exBase,...r }));
+const records = () => state.examples ? [...state.records,...examples] : state.records;
+const lookup = id => records().find(r => r.id === id);
+const label = r => r.subtype || kindLabels[r.kind];
+const parentText = r => [lookup(r.schoolId)?.title,lookup(r.eventId)?.title].filter(Boolean).join(' · ');
+const button = (text, action, cls='', attrs='') => '<button type="button" class="button '+cls+'" data-action="'+action+'" '+attrs+'>'+text+'</button>';
+const tag = (text,style='') => '<span class="tag '+style+'">'+esc(text)+'</span>';
+const statusTag = text => tag(text || '미정', ({완료:'good',배송완료:'good',승인:'good',확정:'good',예정:'cool',진행중:'cool',배송중:'cool','상담 중':'cool','제안·견적 전달':'cool','회신 대기':'warn',검토중:'warn',보류:'warn',반려:'warn',미정:'warn'})[text] || '');
+const orderStageTag = record => {
+  const stage = orderStage(record);
+  return tag(stage, ({'견적 요청':'warn','견적 발행':'cool','회신 대기':'warn','주문 확정':'good','견적 취소':'late'})[stage] || '');
+};
+const followUpGroups = [
+  ['overdue','연락 기한 지남'],
+  ['today','오늘 연락'],
+  ['week','다가오는 7일']
+];
+let upcomingContactCutoff = exDate(7);
+function matchesFollowUp(record, group) {
+  if (record.kind !== 'inquiry' || !record.date || !isOpenInquiry(record)) return false;
+  if (group === 'overdue') return record.date < today;
+  if (group === 'today') return record.date === today;
+  return record.date > today && record.date <= upcomingContactCutoff;
+}
+const autoScheduleStatus = record => state.page === 'calendar' ? calendarScheduleStatus(record, today) : '';
+const scheduleStatusLabel = status => status === '완료' ? '완료됨' : status;
+const scheduleStatusTag = status => tag(scheduleStatusLabel(status), ({예정:'cool',진행중:'warn',완료:'good'})[status]);
+const occurrenceAttr = r => r.occurrenceDate ? ' data-occurrence-date="'+esc(r.occurrenceDate)+'"' : '';
+const recordButton = (r, text=r.title) => '<button type="button" class="name-button" data-action="detail" data-id="'+r.id+'"'+occurrenceAttr(r)+'>'+esc(text)+'</button>';
+const exampleTag = r => r.example ? tag('예시','example') : '';
+const evidenceTag = r => r.example || !['school','event','lesson','task','content'].includes(r.kind) ? '' : tag(r.evidence === '확인됨' ? '확인됨' : '미확인',r.evidence === '확인됨' ? 'good' : 'warn');
+const empty = (title,text,action='') => '<div class="empty"><span class="empty-icon">'+icon('inbox')+'</span><b>'+esc(title)+'</b><span>'+esc(text)+'</span>'+action+'</div>';
+const trackingLink = (value, text='배송 조회') => trackingUrl(value) ? '<button type="button" class="button" data-demo-tracking>'+esc(text)+'</button>' : '';
+const option = (value,text,selected) => '<option value="'+esc(value)+'"'+(selected === value ? ' selected' : '')+'>'+esc(text)+'</option>';
+const options = (values,selected) => values.map(v => Array.isArray(v) ? option(v[0],v[1],selected) : option(v,v,selected)).join('');
+const parents = kind => records().filter(r => r.kind === kind).sort((a,b)=>a.title.localeCompare(b.title,'ko')).map(r => [r.id,r.title+(r.example ? ' (예시)' : '')]);
+const titleLink = r => recordButton(r)+(r.subtype || r.session ? '<span class="cell-note">'+esc(r.subtype || r.session)+'</span>' : '')+'<div class="cell-stack">'+exampleTag(r)+evidenceTag(r)+'</div>';
+
+function renderNav() {
+  $('navigation').innerHTML = navOrder.filter(id=>id!=='accounts' || canManageAccounts()).map((id,i) => ([0,2,6].includes(i) ? '<div class="nav-label">'+({0:'WORKSPACE',2:'OPERATIONS',6:'RESOURCES'})[i]+'</div>' : '')+
+    '<a class="nav-link" href="#'+id+'" '+(state.page === id ? 'aria-current="page"' : '')+'>'+icon(pages[id][2])+esc(pages[id][0])+(id==='accounts' && pendingAccounts()?'<span class="nav-count" aria-label="승인 대기 '+pendingAccounts()+'명">'+pendingAccounts()+'</span>':'')+'</a>').join('');
+  $('crumb').textContent = pages[state.page][0];
+}
+function navigate() {
+  const hash = location.hash.slice(1);
+  if (hash === 'main') return;
+  const [page,query] = hash.split('?');
+  const next = Object.hasOwn(pages,page) ? page : 'home';
+  if (state.route !== hash) {
+    state.filters = blankFilters();
+    state.mode = next === 'calendar' ? 'calendar' : 'list';
+    state.page = next;
+    state.route = hash;
+    if (archivePages.includes(next)) { archive.q=''; void loadArchive(); }
+    const params = new URLSearchParams(query);
+    const flow = params.get('flow'), followUp = params.get('followUp');
+    if (next === 'logistics') {
+      if (logisticsViews.some(([value]) => value === flow)) state.filters.flow=flow;
+      const month=params.get('month') || '';
+      // Dashboard status cards explicitly drill down into their all-period counts.
+      state.filters.quoteAllDates=Boolean(state.filters.flow && !month);
+      state.salesMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : today.slice(0,7);
+      state.salesBasis=params.get('basis')==='quote'?'quote':'delivery';
+      if (['inbound','sent','sales','review'].includes(params.get('metric'))) state.filters.metric=params.get('metric');
+    }
+    if (next === 'inquiries' && followUpGroups.some(([value]) => value === followUp)) state.filters.followUp=followUp;
+  }
+  render();
+}
+const heroArt = '<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice"><defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a9c677" opacity=".32"/></pattern></defs><path fill="#2c3e24" d="M0 230C69 191 49 121 121 75 219 9 315 37 361-14h119v244z"/><path fill="#374c2d" d="M63 230c82-42 49-116 116-141 87-32 175 16 301-76v217z"/><path fill="url(#dots)" d="M0 0h480v230H0z"/><g fill="none" stroke="#91ad69" stroke-width="1" opacity=".45"><path d="M34 228c34-36 70-29 107-78 49-65 24-90 102-99 106-13 137 2 220-45"/><path d="M47 230c49-20 93-28 119-75 41-72 46-80 119-80 91 0 125-12 193-48"/><path d="M94 231c47-25 85-40 105-74 31-52 58-60 123-57 62 3 115-23 158-51"/><path d="M127 231c89-20 90-74 132-86 68-20 107 10 183-44 14-10 28-19 38-23"/></g><ellipse cx="319" cy="181" rx="84" ry="23" fill="#506b36" opacity=".75"/><ellipse cx="319" cy="181" rx="55" ry="15" fill="none" stroke="#7a9c57"/><ellipse cx="319" cy="181" rx="24" ry="8" fill="#1e2c18"/><path d="M319 178V55l67 23-67 25" fill="#d9ef98" stroke="#e4f4b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 205c60-39 107-40 159-25" fill="none" stroke="#d7e5c1" stroke-width="1.2" stroke-dasharray="4 5" opacity=".72"/><circle cx="137" cy="204" r="7" fill="#f3f9e7"/></svg></div>';
+function dashboardCards(title, cards) {
+  return '<section class="panel dash-cards"><div class="panel-head"><h2>'+title+'</h2></div><div class="stats">'+
+    cards.map(([url,label,count,note])=>'<a class="stat" href="'+url+'"><span class="stat-top">'+label+'</span><strong>'+count+'<span>건</span></strong><small>'+note+'</small></a>').join('')+
+    '</div></section>';
+}
+function dashboard() {
+  const actual = state.records;
+  const upcomingDay = r => r.date < today ? today : r.date;
+  const upcoming = records().map(r => representativeOccurrence(r,today))
+    .filter(r => r.date && scheduleEndDate(r) >= today && (r.kind === 'inquiry' ? isOpenInquiry(r) :
+      ['schedule','lesson','event','task','content'].includes(r.kind) && (r.repeat || r.status !== '완료')))
+    .sort((a,b) => (upcomingDay(a)+(a.time || '99')).localeCompare(upcomingDay(b)+(b.time || '99'))).slice(0,5);
+  const count = (kind, predicate=()=>true) => actual.filter(r => r.kind === kind && predicate(r)).length;
+  const flowCount = flow => actual.filter(r => matchesLogisticsView(r,flow,today)).length;
+  const flowCard = (flow,caption,note) => ['#logistics?flow='+flow,caption,flowCount(flow),note];
+  const todayWork = [
+    ['#inquiries?followUp=today','오늘 상담 연락',count('inquiry',r=>matchesFollowUp(r,'today')),'연락일이 오늘인 상담'],
+    flowCard('quote-due','견적 후속 연락','오늘 또는 기한이 지난 연락'),
+    flowCard('dispatch','출고 대기','확정 주문 중 출고 대기'),
+    flowCard('approval-due','배송 후 결재 대기','결재대기 또는 결재요청')
+  ];
+  const pipeline = [
+    flowCard('issued','견적 발행','발행한 견적'),
+    flowCard('reply','회신 대기','고객 답변을 기다리는 견적'),
+    flowCard('confirmed','주문 확정','확정된 주문 전체'),
+    flowCard('cancelled','견적 취소','취소 처리한 견적')
+  ];
+  const stats = [
+    ['education','school','등록 학교',count('school'),count('lesson')+'개 수업 차시'],
+    ['events','event','등록 행사',count('event'),count('task')+'개 운영 항목'],
+    ['inquiries','inquiry','진행 중인 상담',count('inquiry',isOpenInquiry),count('inquiry',r=>matchesFollowUp(r,'overdue'))+'건 연락 기한 지남'],
+    ['logistics','order','미완료 배송',count('order',r=>isConfirmedOrder(r)&&!['배송완료','반송'].includes(r.delivery)),flowCount('confirmed')+'건 확정 주문']
+  ];
+  const stamp = new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(fromISO(today));
+  return '<section class="hero"><div class="hero-content"><div class="eyebrow">OPERATIONS</div><h1>학교체육팀 업무 대시보드</h1><p>학교 수업부터 행사, 상담, 배송까지 한곳에서 관리하세요.</p><div class="inline"><a class="button lime" href="#calendar">'+icon('calendar')+' 일정 확인</a>'+button('＋ 새 항목','new','quiet')+'</div></div>'+heroArt+'</section>'+accountHome()+
+    '<div class="stats">'+stats.map(([page,ic,text,n,note])=>'<a class="stat" href="#'+page+'"><div class="stat-top"><span class="stat-icon">'+icon(ic)+'</span>'+text+'</div><strong>'+n+'</strong><small>'+note+'</small></a>').join('')+'</div>'+
+    dashboardCards('오늘 처리할 일',todayWork)+salesHome()+dashboardCards('견적·주문 현황',pipeline)+
+    '<div class="dash-grid"><section class="panel"><div class="panel-head"><div><h2>다가오는 일정</h2><small>'+esc(stamp)+' 기준</small></div><a class="button" href="#calendar">캘린더 '+icon('arrow')+'</a></div><div class="dash-list">'+
+    (upcoming.length ? upcoming.map(r=>{
+      const day = upcomingDay(r);
+      const timing = scheduleEndDate(r) > r.date ? schedule(r) : timeText(r);
+      const status = r.repeat ? scheduleStatusTag(calendarScheduleStatus(r,today)) : statusTag(r.status);
+      return '<div class="dash-row"><div class="date-block"><b>'+Number(day.slice(-2))+'</b><small>'+Number(day.slice(5,7))+'월</small></div><div>'+recordButton(r)+'<small>'+esc([r.kind === 'inquiry' ? '다음 연락' : label(r),parentText(r),timing,r.owner || '담당자 미정'].filter(Boolean).join(' · '))+'</small></div><div class="inline">'+exampleTag(r)+status+'</div></div>';
+    }).join('') : empty('등록된 예정 일정이 없어요','날짜가 정해진 수업, 행사, 상담 연락 일정이 여기에 표시돼요.',button('일정 등록','new')))+'</div></section>'+
+    '<section class="panel"><div class="panel-head"><div><h2>업무 바로가기</h2><small>업무별 현황과 등록</small></div></div><div class="workflow">'+
+    [['education','school','교육사업','차시·자료·학생 인터뷰'],['events','event','행사 운영','타임테이블·배치·공지'],['inquiries','inquiry','상담 관리','연락 이력·다음 연락일'],['logistics','order','판매현황','견적·월별 판매금액·배송']].map(([page,ic,txt,desc])=>'<a href="#'+page+'"><span class="stat-icon">'+icon(ic)+'</span><span><b>'+txt+'</b><small>'+desc+'</small></span>'+icon('arrow')+'</a>').join('')+'</div></section></div>';
+}
+
+
+function pool() {
+  return records().filter(r => scope[state.page].includes(r.kind) &&
+    (state.page !== 'education' || r.kind !== 'content' || r.schoolId) &&
+    (state.page !== 'events' || r.kind !== 'content' || r.eventId) &&
+    (state.page !== 'calendar' || r.kind !== 'inquiry' || (r.date && isOpenInquiry(r))) &&
+    (state.page !== 'calendar' || r.kind !== 'order' || isConfirmedOrder(r)));
+}
+const matchesStatus = record => !state.filters.status || state.filters.status === (autoScheduleStatus(record) || record.status);
+const bySchedule = (a,b) => ((a.date || '9999')+(a.time || '99')).localeCompare((b.date || '9999')+(b.time || '99')) || a.title.localeCompare(b.title,'ko');
+function filtered() {
+  const f = state.filters, q = f.q.trim().toLowerCase();
+  const rows = pool().filter(r =>
+    (!f.kind || f.kind === r.kind) &&
+    (!f.school || f.school === r.schoolId || f.school === r.id) &&
+    (!f.event || f.event === r.eventId || f.event === r.id) &&
+    (!f.subtype || f.subtype === r.subtype) &&
+    (!f.evidence || (!r.example && r.evidence === f.evidence)) &&
+    (!f.delivery || (isConfirmedOrder(r) && f.delivery === r.delivery)) &&
+    (!f.approval || (isConfirmedOrder(r) && f.approval === r.approval)) &&
+    matchesLogisticsView(r,f.flow,today) && matchesSalesMetric(r) &&
+    (!f.inquiryType || f.inquiryType === r.inquiryType) &&
+    (!f.followUp || matchesFollowUp(r, f.followUp)) &&
+    (!q || [r.title,r.quoteNumber,r.owner,r.location,...orderInvoices(r),r.items,r.session,r.role,r.subtype,
+      r.topic,r.contactName,r.phone,r.email,r.nextAction,r.kind==='order'?r.body:'',parentText(r)].some(t => String(t || '').toLowerCase().includes(q)))
+  );
+  if (state.mode === 'calendar') return rows;
+  if (state.page === 'logistics') return rows.sort(newestRegistrationFirst);
+  return rows.map(r => state.page === 'calendar' ? representativeOccurrence(r,today) : r)
+    .filter(matchesStatus).sort(bySchedule);
+}
+const filterSelect = (label,key,values,placeholder='전체') => '<label>'+label+'<select data-filter="'+key+'">'+options([['',placeholder],...values],state.filters[key])+'</select></label>';
+function filters() {
+  const page=state.page, current=scope[page];
+  const statuses = page === 'calendar'
+    ? [...statusOptions.map(value => [value, scheduleStatusLabel(value)]), ...inquiryStages]
+    : statusOptions;
+  const placeholder = page === 'inquiries' ? '대상명, 상담 주제, 담당자, 연락처' :
+    page === 'logistics' ? '고객, 품목, 견적·송장번호' : '이름, 제목, 담당자';
+  return '<div class="filters"><label class="search">검색<input type="search" data-filter="q" placeholder="'+placeholder+'" value="'+esc(state.filters.q)+'"></label>'+
+  (current.length > 1 ? filterSelect('항목 유형','kind',current.map(k=>[k,kindLabels[k]])) : '')+
+  (['calendar','education','content','events'].includes(page) ? filterSelect('학교','school',parents('school')) : '')+
+  (['calendar','events','content','education'].includes(page) ? filterSelect('행사','event',parents('event')) : '')+
+  (current.includes('content') ? filterSelect('콘텐츠 유형','subtype',contentTypes) : '')+
+  (page === 'templates' ? filterSelect('문안 유형','subtype',templateTypes) : '')+
+  (page === 'logistics' ? filterSelect('업무 구분','flow',logisticsViews)+filterSelect('배송상태','delivery',deliveryOptions)+filterSelect('결재상태','approval',approvalOptions) : '')+
+  (page === 'inquiries' ? filterSelect('대상 구분','inquiryType',inquiryTypes)+filterSelect('상담 단계','status',inquiryStages) : '')+
+  (current.includes('content') ? filterSelect(page==='calendar'?'일정·진행 상태':'진행상태','status',statuses)+filterSelect('확인 여부','evidence',evidenceOptions) : '')+
+  button('초기화','filters','quiet')+'</div>';
+}
+function inlineSelect(r,key,values) {
+  return r.example ? statusTag(r[key]) :
+    '<select class="status-select" aria-label="'+esc(r.title)+' '+({status:r.kind==='inquiry'?'상담 단계':'진행상태',delivery:'배송상태',approval:'결재상태'})[key]+'" data-id="'+r.id+'" data-status="'+key+'">'+options(values,r[key])+'</select>';
+}
+function inquiryRow(r) {
+  const lastContact = (r.contacts || []).reduce((latest, contact) => contact.date > latest ? contact.date : latest, '');
+  const due = matchesFollowUp(r,'overdue') ? tag('기한 지남','late') : matchesFollowUp(r,'today') ? tag('오늘','warn') : '';
+  return '<tr><td>'+recordButton(r)+'<small class="cell-note">'+esc([r.inquiryType,r.contactName].filter(Boolean).join(' · '))+'</small>'+
+    (r.example ? '<div class="cell-stack">'+exampleTag(r)+'</div>' : '')+'</td><td>'+esc(r.topic)+'</td>'+
+    '<td>'+inlineSelect(r,'status',inquiryStages)+'</td><td>'+esc(r.owner || '미정')+'</td>'+
+    '<td>'+esc(dateText(lastContact))+'</td><td><div class="inquiry-date">'+esc(dateText(r.date))+due+'</div>'+
+    (r.nextAction ? '<small class="cell-note">'+esc(r.nextAction)+'</small>' : '')+'</td></tr>';
+}
+function statusCell(r) {
+  const automatic = autoScheduleStatus(r);
+  if (automatic) return scheduleStatusTag(automatic);
+  if (r.kind === 'order') return statusTag(r.delivery);
+  return inlineSelect(r, 'status', r.kind === 'inquiry' ? inquiryStages : statusOptions);
+}
+const selectedQuotes = new Set();
+function quoteCheckbox(r) {
+  if (r.example) return '';
+  return '<input type="checkbox" class="quote-check" data-quote="'+esc(r.id)+'" aria-label="'+esc(r.title)+' 선택"'+(selectedQuotes.has(r.id)?' checked':'')+'>';
+}
+function refreshQuoteChecks() {
+  const remove=$('delete-checked');
+  if(!remove) return;
+  const inputs=[...document.querySelectorAll('#results [data-quote]')];
+  const count=inputs.filter(el=>el.checked).length;
+  for (const all of document.querySelectorAll('#results [data-select-all]')) {
+    const group=[...all.closest('.sales-group').querySelectorAll('[data-quote]')];
+    const selected=group.filter(el=>el.checked).length;
+    all.disabled=!group.length;
+    all.checked=selected>0 && selected===group.length;
+    all.indeterminate=selected>0 && selected<group.length;
+  }
+  remove.disabled=count===0;
+  $('quote-count').textContent=count?' · 선택 '+count+'건':'';
+}
+function logisticsRow(record) {
+  const confirmed = isConfirmedOrder(record);
+  const issued = quoteIssueDate(record);
+  const quoteDate = (record.requestDate ? '<small class="cell-note">요청 '+dateText(record.requestDate)+'</small>' : '')+
+    (issued ? '<small class="cell-note">발송 '+dateText(issued)+'</small>' : '');
+  const orderDate = confirmed ? '<small class="cell-note">주문 '+dateText(record.date)+'</small>' : '';
+  const followUp = !confirmed && record.quoteFollowUpDate ?
+    '<small class="cell-note">연락 '+dateText(record.quoteFollowUpDate)+'</small>' : '';
+  const stages = '<td>'+orderStageTag(record)+followUp+'<small class="cell-note">'+esc(orderStageNote(record))+'</small>'+(record.example?'':button('상태 변경','change-order-stage','','data-id="'+record.id+'"'))+'</td>';
+  const shipment = confirmed ?
+    '<td>'+invoiceNumberList(record)+'</td><td>'+inlineSelect(record,'delivery',deliveryOptions)+deliveryCell(record)+'</td><td>'+
+      inlineSelect(record,'approval',approvalOptions)+'</td><td>'+(invoiceTrackingLinks(record)+(record.example?'':button('송장 관리','manage-invoices','','data-id="'+record.id+'"')))+'</td>' :
+    '<td class="quote-action">'+(orderStage(record)===incomingStage?button('견적 발송 기록','send-quote','primary','data-id="'+record.id+'"'):quoteStages.slice(0,2).includes(orderStage(record))?button('주문 확정 · 송장 등록','convert-order','','data-id="'+record.id+'"'):'<span class="muted">주문 확정 후 관리</span>')+'</td>';
+  return '<tr><td>'+quoteCheckbox(record)+'</td><td>'+titleLink(record)+(record.quoteAttachment?localMissing.has(record.id)?'<small class="cell-note">PDF 미이전</small>':'<small class="cell-note">PDF 첨부</small>':'')+quoteDate+orderDate+'</td>'+stages+
+    '<td class="quote-items">'+esc(record.items)+'</td><td>'+cost(record.amount)+'</td>'+shipment+'</tr>';
+}
+function salesGroup(rows,group,title) {
+  const confirmed=group==='orders';
+  const total=rows.filter(r=>!r.example).length;
+  const examples=rows.length-total;
+  const headers=['<input type="checkbox" class="quote-check" data-select-all="'+group+'" aria-label="'+title+' 전체 선택" title="'+title+' 전체 선택">','고객 / 날짜','진행 단계','품목','견적금액',
+    ...(confirmed?['송장번호','배송상태','결재상태','조회']:['작업'])];
+  return '<section class="sales-group sales-group-'+group+'" id="sales-group-'+group+'" aria-labelledby="sales-heading-'+group+'">'+
+    '<div class="sales-group-head"><h3 id="sales-heading-'+group+'" tabindex="-1">'+title+'</h3><span class="sales-group-count">'+total+'건'+(examples?' · 예시 '+examples+'건':'')+'</span></div>'+
+    (rows.length?'<div class="scroller" role="region" aria-label="'+title+' 목록" tabindex="0"><table class="records" aria-labelledby="sales-heading-'+group+'"><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(logisticsRow).join('')+'</tbody></table></div>':
+      '<p class="sales-group-empty">표시할 '+(confirmed?'확정 주문':'견적')+'이 없어요.</p>')+'</section>';
+}
+function salesGroups(rows) {
+  const {quotes,orders}=salesRecordGroups(rows);
+  const monthly=!state.filters.metric;
+  const quoteTitle=monthly?'견적 관리 · '+(state.filters.quoteAllDates?'전체 기간':monthTitle(state.salesMonth)):'견적 관리';
+  const orderTitle=monthly?'주문 확정 · 전체 기간':'주문 확정';
+  return '<div class="sales-groups">'+salesGroup(quotes,'quotes',quoteTitle)+salesGroup(orders,'orders',orderTitle)+'</div>';
+}
+function table(rows) {
+  const page=state.page, template=page==='templates', inquiries=page==='inquiries';
+  if (page==='logistics') return salesGroups(rows);
+  if (!rows.length) {
+    const filtering=Object.values(state.filters).some(Boolean);
+    if (filtering) return empty('조건에 맞는 항목이 없어요','필터를 초기화하거나 다른 검색어를 입력해 보세요.',button('필터 초기화','filters'));
+    if (page==='content') return empty('보관된 콘텐츠가 없어요','교육사업이나 행사 상세에서 등록한 자료가 여기에 표시돼요.');
+    if (inquiries) return empty('아직 등록된 상담이 없어요','학교·기관, 지도자 또는 고객의 첫 상담을 등록하세요.',button('＋ 상담 등록','add-page'));
+    return empty('아직 등록된 항목이 없어요','새 항목을 등록하면 여기서 관리할 수 있어요.',button('＋ 항목 등록','add-page'));
+  }
+  const headers = template ? ['이름','문안 유형','내용','작업'] :
+    inquiries ? ['상담 대상','상담 주제','상담 단계','내부 담당자','최근 연락일','다음 연락 / 할 일'] :
+    ['항목','유형 / 연결','담당자','일정',page==='calendar'?'일정·진행 상태':'진행상태'];
+  const body=rows.map(r => {
+    if (inquiries) return inquiryRow(r);
+    const title = titleLink(r);
+    if (template) return '<tr><td>'+title+'</td><td>'+esc(r.subtype)+'</td><td>'+esc(r.body.slice(0,105))+(r.body.length>105?'…':'')+'</td><td>'+button('복사','copy','','data-id="'+r.id+'"')+'</td></tr>';
+    const rule = r.repeat ? '<small class="cell-note">'+esc(repeatLabel(r))+'</small>' : '';
+    return '<tr><td>'+title+'</td><td>'+esc(label(r))+(parentText(r) ? '<small class="cell-note">'+esc(parentText(r))+'</small>' : '')+'</td><td>'+esc(r.kind === 'order' ? '—' : r.owner || '미정')+'</td><td>'+esc(schedule(r))+rule+'</td><td>'+statusCell(r)+'</td></tr>';
+  }).join('');
+  return '<div class="scroller" role="region" aria-label="업무 목록" tabindex="0"><table class="records"><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function calendarItem(r, day) {
+  const prefix = (r.example?'예시 · ':'')+(r.kind==='inquiry'?'연락 · ':'')+(r.repeat?'↻ ':'');
+  const status = autoScheduleStatus(r);
+  const end = scheduleEndDate(r);
+  const spansDays = end > r.date;
+  const time = day === r.date ? r.time : day === end && r.endTime ? '종료 '+r.endTime : '';
+  const title = esc(prefix+(time?time+' ':'')+r.title);
+  const tooltip = esc(prefix+[r.title, spansDays ? schedule(r) : '', repeatLabel(r), scheduleStatusLabel(status)].filter(Boolean).join(' · '));
+  const content = status ? scheduleStatusTag(status)+'<span class="cal-title">'+title+'</span>' : title;
+  return '<button class="cal-item'+(r.example?' example':'')+(status?' with-status':'')+(spansDays?' multi-day':'')+
+    '" type="button" data-action="detail" data-id="'+r.id+'"'+occurrenceAttr(r)+' title="'+tooltip+'">'+content+'</button>';
+}
+function calendar(rows) {
+  const month=state.month, start=shiftDay(month,-month.getUTCDay());
+  const monthFmt=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',timeZone:'UTC'}).format(month);
+  const week=['일','월','화','수','목','금','토'].map(d=>'<div class="weekday">'+d+'</div>').join('');
+  const dated = rows.filter(r => r.date);
+  const matched = new Map(rows.filter(r => !state.filters.status || (!r.repeat && matchesStatus(r))).map(r => [r.id,r]));
+  const cells=Array.from({length:42},(_,i)=>{
+    const d=shiftDay(start,i), key=isoDate(d);
+    const dayRows=dated.map(r => occurrenceOn(r,key)).filter(r => r && matchesStatus(r)).sort(bySchedule);
+    dayRows.forEach(r => matched.set(r.id,r));
+    return '<div class="day'+(d.getUTCMonth()!==month.getUTCMonth()?' other':'')+(key===today?' today':'')+'"><span class="day-number" aria-label="'+key+'" '+(key===today?'aria-current="date"':'')+'>'+d.getUTCDate()+'</span>'+
+      dayRows.map(r=>calendarItem(r,key)).join('')+'</div>';
+  }).join('');
+  const undated=rows.filter(r => !r.date && matchesStatus(r)).sort(bySchedule);
+  const html = '<div class="calendar-area"><div class="section-head"><b>'+monthFmt+'</b><div class="inline">'+button('‹','prev','icon-btn','aria-label="이전 달"')+button('오늘','today')+button('›','next','icon-btn','aria-label="다음 달"')+'</div></div>'+
+    '<div class="calendar-wrap" role="region" aria-label="'+monthFmt+' 캘린더" tabindex="0"><div class="calendar">'+week+cells+'</div></div>'+
+    '<div class="unscheduled"><h3>일정 미정 '+undated.length+'건</h3><div class="inline">'+(undated.length ? undated.map(r=>button(esc((r.example?'예시 · ':'')+r.title),'detail','','data-id="'+r.id+'"')).join('') : '<small class="muted">일정 미정 항목이 없어요.</small>')+'</div></div></div>';
+  return { html, rows:[...matched.values()] };
+}
+function results() {
+  const recordsToShow = filtered();
+  const rendered = state.mode === 'calendar' ? calendar(recordsToShow) : { html:table(recordsToShow), rows:recordsToShow };
+  const total=rendered.rows.filter(r=>!r.example).length, demos=rendered.rows.length-total;
+  const guide = {
+    calendar:'일정 상태는 한국 시간 기준으로 자동 표시돼요.',
+    logistics:'고객명을 누르면 견적을 수정하거나 주문으로 전환할 수 있어요.',
+    templates:'복사한 문안은 공지나 운영 항목에 붙여넣을 수 있어요.'
+  };
+  const selection=state.page==='logistics'?'<b id="quote-count" aria-live="polite"></b>'+
+    button('선택 삭제','delete-checked','danger','id="delete-checked" disabled'):'';
+  const guideText=state.page==='logistics'?'<div class="sales-group-nav"><span>최근 등록순</span>'+
+    button('견적 관리','jump-sales-group','quiet','data-id="quotes"')+
+    button('주문 확정','jump-sales-group','quiet','data-id="orders"')+'</div>':
+    '<span>'+(guide[state.page] || '제목을 선택하면 상세 내용을 볼 수 있어요.')+'</span>';
+  return '<div class="section-head sales-results-head"><span>등록 항목 <b>'+total+'건</b>'+(demos?' · 예시 '+demos+'건':'')+selection+'</span>'+guideText+'</div>'+
+  rendered.html;
+}
+function renderResults() { const node=$('results'); if (node) {node.innerHTML=results();refreshQuoteChecks();} }
+function inquirySummary() {
+  return '<section class="stats inquiry-stats" aria-label="다음 연락 일정">'+followUpGroups.map(([id,label])=>
+    '<button type="button" class="stat" data-action="follow-up-filter" data-id="'+id+'" aria-pressed="'+(state.filters.followUp===id)+'">'+
+    '<span class="stat-top">'+label+'</span><strong>'+state.records.filter(r=>matchesFollowUp(r,id)).length+'<span>건</span></strong></button>'
+  ).join('')+'</section>';
+}
+function pageHtml() {
+  const p=state.page, [title,kicker,ic,desc]=pages[p], toggle=!['logistics','templates','inquiries'].includes(p);
+  const archiveLink = p==='inquiries' ? '<a href="#content" class="button">콘텐츠 보관</a>' :
+    p==='content' ? '<a href="#inquiries" class="button">상담 관리</a>' : '';
+  const header='<div class="page-head"><div><div class="kicker">'+kicker+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="row-actions">'+
+  archiveLink+
+  (p==='logistics'?button('＋ 견적 요청','new-request','primary')+button('＋ 견적 발송 기록','new-quote')+button('PDF 견적서 추가','import-quotes')+button('송장 조회','find-tracking'):'')+
+  (p==='calendar'?button('＋ 반복 일정','new-repeat'):'')+
+  (p==='education'?button('＋ 수업','create','','data-kind="lesson"'):p==='events'?button('＋ 운영 항목','create','','data-kind="task"'):'')+
+  (p==='content'?'':button('＋ '+(newKind[p]?kindLabels[newKind[p]]+' 등록':'항목 등록'),'add-page',p==='logistics'?'':'primary'))+'</div></div>';
+  const tracker=p==='logistics'?'<section class="tracking"><div><h2>택배 송장 조회</h2><p>입력한 송장번호로 배송 상태를 확인하는 자리예요. 체험판은 외부 조회를 하지 않아요.</p></div><form id="tracking-form" class="inline"><input id="quick-invoice" aria-label="조회할 송장번호" placeholder="송장번호 입력" inputmode="numeric" required><button class="button primary" type="submit">배송 조회 '+icon('link')+'</button></form></section>':'';
+  return header+(p==='logistics'?salesPanel()+trackingBanner():'')+(p==='inquiries'?inquirySummary():'')+'<section class="panel"><div class="panel-head"><div><h2>'+iconForHeading(ic)+esc(p==='calendar'?'일정 보기':p==='inquiries'?'상담 목록':p==='logistics'?'':title+' 목록')+(p==='logistics'?salesFilterTitle():'')+'</h2></div>'+
+  (toggle?'<div class="segment" aria-label="보기 방식">'+button('리스트','mode','','data-mode="list" aria-pressed="'+(state.mode==='list')+'"')+button('캘린더','mode','','data-mode="calendar" aria-pressed="'+(state.mode==='calendar')+'"')+'</div>':'')+
+  '</div>'+filters()+'<div id="results">'+results()+'</div></section>'+(p==='logistics'?'<div class="sales-tools">'+quoteUploadBox()+tracker+'</div>':'');
+}
+const iconForHeading = name => '<span class="heading-icon">'+icon(name)+'</span>';
+function render() {
+  renderNav();
+  document.querySelector('.example-btn').setAttribute('aria-pressed',String(state.examples));
+  document.querySelector('.example-btn').textContent=state.examples?'예시 숨기기':'예시 보기';
+  $('example-banner').innerHTML=state.examples?'<div class="banner"><b>예시 보기</b> · 가상 항목에는 예시 표시가 붙어요. 등록 건수와 실제 업무 데이터에는 포함되지 않아요.</div>':'';
+  $('view').setAttribute('aria-busy',String(state.loading));
+  $('view').innerHTML=state.loading?'<div class="loading">운영 데이터를 불러오는 중이에요.</div>':
+    (state.error ? '<div class="banner error" role="alert">'+esc(state.error)+' '+button('다시 불러오기','reload')+'</div>' : '')+
+    (state.page==='home'?dashboard():archivePages.includes(state.page)?archiveHtml():state.page==='accounts'?accountsHtml():pageHtml());
+  refreshQuoteChecks();
+}
+
+
+const dialog = $('dialog');
+let editor = null;
+let dialogTrigger = null;
+function showDialog(title,body,footer='') {
+  if (!dialog.open) dialogTrigger=document.activeElement;
+  dialog.innerHTML='<div class="dialog-head"><h2 id="dialog-title">'+esc(title)+'</h2>'+button('×','close','icon-btn','aria-label="닫기"')+'</div>'+
+    '<div class="dialog-body">'+body+'</div><div class="dialog-message error" id="dialog-message" role="alert"></div>'+
+    (footer?'<div class="dialog-footer">'+footer+'</div>':'');
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('[autofocus], [data-action="close"]')?.focus();
+}
+dialog.addEventListener('close',()=>{ editor=null; if (dialogTrigger?.isConnected) dialogTrigger.focus(); });
+dialog.addEventListener('cancel',event=>{ if (dialog.querySelector('[aria-busy="true"]')) event.preventDefault(); });
+const msg = text => { const el=$('dialog-message'); if (el) el.textContent=text; };
+function chooser() {
+  editor=null;
+  const available = kinds.filter(kind => kind !== 'content');
+  showDialog('새 항목 등록','<div class="chooser">'+available.map(k=>button(icon(k)+' '+kindLabels[k],'create','','data-kind="'+k+'"')).join('')+'</div>');
+}
+const detail = (label,html,wide=false) => '<div class="detail'+(wide?' wide':'')+'"><small>'+esc(label)+'</small>'+html+'</div>';
+const textDetail = (label,value,wide=false) => detail(label,'<p>'+esc(value || '미정')+'</p>',wide);
+const relatedRecords = record => records()
+  .filter(child => child.schoolId === record.id || child.eventId === record.id)
+  .sort(bySchedule);
+function relatedTo(r) {
+  if (!['school','event'].includes(r.kind)) return '';
+  const entries=relatedRecords(r);
+  const add=(k,t,type='')=>button('＋ '+t,'create','','data-kind="'+k+'" data-'+r.kind+'="'+r.id+'"'+(type?' data-subtype="'+type+'"':''));
+  const buttons=r.example?'':r.kind==='school'?add('lesson','수업')+add('content','교육자료','교사지도서')+add('content','인터뷰·촬영','학생 인터뷰')+add('inquiry','상담'):
+    add('task','타임테이블','타임테이블')+add('task','스태프 배치','스태프 배치')+add('task','공지문','공지문')+add('content','제작물','영상');
+  const groups=r.kind==='school' ? ['수업','상담',...contentTypes] : [...taskTypes,...contentTypes];
+  return '<section class="related"><h3>연결된 항목 '+entries.length+'건</h3><div class="inline">'+buttons+'</div><div class="linked-list">'+
+    (entries.length?groups.map(type=>entries.filter(c=>label(c)===type).map(c=>'<div class="linked-item"><div>'+recordButton(c)+'<small class="cell-note">'+esc([label(c),c.session,schedule(c),c.owner || '담당자 미정'].filter(Boolean).join(' · '))+'</small></div><div class="inline">'+exampleTag(c)+statusTag(c.status)+'</div></div>').join('')).join(''):'<small class="muted">아직 연결된 항목이 없어요.</small>')+'</div></section>';
+}
+function inquiryDetails(r) {
+  return textDetail('상담 주제',r.topic,true)+textDetail('대상 구분',r.inquiryType)+detail('상담 단계',statusTag(r.status))+
+    textDetail('상대 담당자',r.contactName)+textDetail('내부 담당자',r.owner)+
+    textDetail('전화번호',r.phone)+textDetail('이메일',r.email)+
+    textDetail('다음 연락일',dateText(r.date))+textDetail('다음 할 일',r.nextAction)+
+    (r.body?textDetail('상담 메모',r.body,true):'');
+}
+function contactHistory(r) {
+  const history = [...(r.contacts || [])].reverse().sort((a,b) => b.date.localeCompare(a.date));
+  return '<section class="related"><div class="history-heading"><h3>연락 이력 '+history.length+'건</h3>'+
+    (r.example?'':button('＋ 연락 기록','log-contact','','data-id="'+r.id+'"'))+'</div>'+
+    (history.length ? '<ol class="contact-history">'+history.map(contact =>
+      '<li><div class="inline"><time datetime="'+esc(contact.date)+'">'+esc(dateText(contact.date))+'</time>'+tag(contact.channel)+'</div><p>'+esc(contact.note)+'</p></li>'
+    ).join('')+'</ol>' : '<small class="muted">통화, 이메일, 미팅 내용을 기록하면 여기에 모여요.</small>')+'</section>';
+}
+function openDetail(id, occurrenceDate='') {
+  const stored=lookup(id); if(!stored) return;
+  const r = occurrenceDate || state.page==='calendar' ? representativeOccurrence(stored,today,occurrenceDate) : stored;
+  editor=null;
+  const activeQuote = r.kind==='order' && quoteStages.slice(0,2).includes(orderStage(r));
+  const edit=r.example?'':button(r.repeat?'반복 일정 수정':'수정','edit',activeQuote?'':'primary','data-id="'+id+'"'+occurrenceAttr(r));
+  const convert=activeQuote&&!r.example?button('주문으로 전환','convert-order','primary','data-id="'+id+'"'):'';
+  const sendQuote=r.kind==='order' && orderStage(r)===incomingStage ? button('견적 발송 기록','send-quote','primary','data-id="'+id+'"'):'';
+  const cancelConfirmation=isConfirmedOrder(r)&&!r.example?button('주문 확정 취소','cancel-confirmation','','data-id="'+id+'"'):'';
+  const copy=r.kind==='template'||(r.kind==='task'&&r.subtype==='공지문'&&r.body)?button('문안 복사','copy','','data-id="'+id+'"'):'';
+  const scheduledStatus=r.occurrenceDate ? calendarScheduleStatus(r,today) : autoScheduleStatus(r);
+  let blocks;
+  if (r.kind==='order') {
+    const confirmed=isConfirmedOrder(r), issued=quoteIssueDate(r);
+    blocks=detail('진행 단계',orderStageTag(r)+(r.example?'':button('상태 변경','change-order-stage','','data-id="'+r.id+'"'))+ '<p class="stage-note">'+esc(orderStageNote(r))+'</p>')+textDetail('견적금액',cost(r.amount))+
+      (r.requestDate?textDetail('견적 요청일',dateText(r.requestDate)):'')+
+      (issued?textDetail('견적 발송일',dateText(issued)):'')+
+      (deliveredOrder(r)?textDetail('배송완료일',r.deliveredDate?dateText(r.deliveredDate):'미입력')+textDetail('판매금액 반영',salesGap(r) || monthTitle(r.deliveredDate.slice(0,7))+' · '+cost(r.amount)):'')+
+      (confirmed ? textDetail('주문일',dateText(r.date))+detail('배송상태',statusTag(r.delivery))+detail('결재상태',statusTag(r.approval))+
+        detail('송장번호',invoiceDetail(r),true) :
+        textDetail('견적 후속 연락일',dateText(r.quoteFollowUpDate)))+
+      textDetail('품목',r.items,true)+(r.quoteNumber?textDetail('견적번호',r.quoteNumber):'')+
+      (r.phone?textDetail('연락처',r.phone):'')+(r.address?textDetail('주소',r.address,true):'')+
+      (r.quoteAttachment?detail('PDF 견적서 원본',localMissing.has(r.id)?button('원본 가져오기','office'):'<a class="button" href="/api/records/'+r.id+'/quote-file" download>'+esc(r.quoteAttachment.name)+' 다운로드</a>',true):'')+(r.body?textDetail('메모',r.body,true):'');
+  }
+  else if(r.kind==='template') blocks=textDetail('문안 유형',r.subtype)+textDetail('문안',r.body,true);
+  else if(r.kind==='inquiry') blocks=inquiryDetails(r);
+  else blocks=(scheduledStatus ? detail('일정 상태','<span id="calendar-detail-status" data-id="'+id+'"'+occurrenceAttr(r)+'>'+scheduleStatusTag(scheduledStatus)+'</span>') :
+    detail('진행상태',statusTag(r.status)))+textDetail('담당자',r.owner)+textDetail(r.occurrenceDate?'이번 회차':'일정',schedule(r))+
+    (r.repeat?textDetail('반복 주기',repeatLabel(stored))+textDetail('첫 회차 시작일',dateText(stored.date))+
+      textDetail('반복 종료일',r.repeatUntil?dateText(r.repeatUntil):'계속 반복'):'')+
+    (r.location?textDetail('장소',r.location):'')+(r.kind==='lesson'?textDetail('차시',r.session):'')+
+    (r.kind==='task'&&r.subtype==='스태프 배치'?textDetail('역할·배치 위치',r.role):'')+
+    (r.example?'':detail('사실 확인',evidenceTag(r)))+
+    (r.source?textDetail('확인 근거',r.source,true):'')+
+    (r.url?detail('자료 링크','<a class="url-link" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.url)+'</a>',true):'')+
+    (r.body?textDetail(r.subtype==='공지문'?'공지 문안':'내용 / 메모',r.body,true):'');
+  const linked=[lookup(r.schoolId),lookup(r.eventId)].filter(Boolean);
+  const type = r.kind==='order'&&!isConfirmedOrder(r)?'견적':label(r);
+  showDialog(r.title,'<div class="inline details-meta">'+tag(type)+exampleTag(r)+linked.map(x=>button(esc(x.title),'detail','','data-id="'+x.id+'"')).join('')+'</div><div class="details">'+blocks+'</div>'+
+    (r.kind==='inquiry'?contactHistory(r):r.kind==='order'?orderConfirmationHistory(r):relatedTo(r)),
+    deleteButton(r,r.occurrenceDate)+(r.example?'':button('변경 이력','record-history','','data-id="'+r.id+'"'))+copy+button('닫기','close')+cancelConfirmation+edit+convert+sendQuote);
+  if (r.kind==='order') dialog.querySelector('.details').dataset.orderDetail=r.id;
+}
+function deleteButton(record, occurrenceDate) {
+  if (!record.id || record.example) return '';
+  return button(record.repeat?'반복 일정 삭제':'삭제','delete','danger',
+    'data-id="'+record.id+'"'+occurrenceAttr({occurrenceDate}));
+}
+function openDeleteConfirmation(record, occurrenceDate) {
+  const attrs = 'data-id="'+record.id+'"';
+  const back = button('취소','detail','',attrs+occurrenceAttr({occurrenceDate}));
+  const linked = relatedRecords(record).filter(item => !item.example);
+  if (linked.length) {
+    const list = linked.map(item => '<div class="linked-item">'+recordButton(item)+tag(label(item))+'</div>').join('');
+    showDialog('연결된 항목 '+linked.length+'건',
+      '<p>‘'+esc(record.title)+'’을 삭제하려면 아래 항목을 먼저 정리해 주세요. 항목을 열어 삭제하거나 수정에서 연결 대상을 바꿀 수 있어요.</p>'+
+      '<div class="related"><div class="linked-list">'+list+'</div></div>',back);
+    return;
+  }
+  const warning = record.repeat ? '반복 일정의 모든 회차가 휴지통으로 이동해요. 30일 안에 복구할 수 있어요.' : '휴지통으로 이동해요. 30일 안에 복구할 수 있어요.';
+  showDialog(record.repeat?'반복 일정 삭제':'항목 삭제',
+    '<p>‘'+esc(record.title)+'’을 삭제할까요?</p><p class="cell-note">'+warning+'</p>',
+    back+button('삭제','confirm-delete','danger',attrs+' data-revision="'+record.revision+'"'));
+}
+const field = (label,html,{wide=false,hint=''}={}) => '<label class="field'+(wide?' wide':'')+'">'+label+html+(hint?'<small>'+hint+'</small>':'')+'</label>';
+const input = (r,key,attrs='') => '<input name="'+key+'" value="'+esc(r[key])+'" '+attrs+'>';
+const select = (key,values,selected,attrs='') => '<select name="'+key+'" '+attrs+'>'+options(values,selected)+'</select>';
+const textarea = (key,value,attrs='') => '<textarea name="'+key+'" '+attrs+'>'+esc(value)+'</textarea>';
+function openOrderConversion(record) {
+  showDialog('주문으로 전환',
+    '<p class="history-context">‘'+esc(record.title)+'’의 견적 '+esc(cost(record.amount))+'을 주문으로 확정하고 출고 대기에 추가해요.</p>'+
+    '<form id="convert-order-form" data-id="'+record.id+'" data-revision="'+record.revision+'">'+
+    field('주문일',input({date:today},'date','type="date" required'))+invoiceFields(record)+'</form>',
+    button('취소','detail','','data-id="'+record.id+'"')+
+    '<button class="button primary" type="submit" form="convert-order-form">주문 확정</button>');
+}
+function contactEditor(r) {
+  editor=null;
+  const fields = field('연락일',input({contactDate:today},'contactDate','type="date" required max="'+today+'"'))+
+    field('연락 수단',select('channel',[['','선택해 주세요'],...contactChannels],'','required'))+
+    field('연락 내용',textarea('note','','required maxlength="1500" autofocus'),{wide:true})+
+    field('다음 연락일',input({nextDate:r.date},'nextDate','type="date"'))+
+    field('다음 할 일',input(r,'nextAction','maxlength="500"'));
+  showDialog('연락 기록 추가','<p class="history-context">'+esc(r.title)+' · '+esc(r.topic)+'</p>'+
+    '<form id="contact-form" data-id="'+r.id+'" data-revision="'+r.revision+'"><div class="form-grid">'+fields+'</div></form>',
+    button('취소','detail','','data-id="'+r.id+'"')+'<button class="button primary" type="submit" form="contact-form">저장</button>');
+}
+function openEditor(kind,r={},backId='',occurrenceDate='') {
+  if (!kinds.includes(kind) || r.example) return;
+  if (kind==='lesson'&&!state.records.some(x=>x.kind==='school')) {
+    showDialog('연결할 학교가 필요해요','<p>학교를 등록한 뒤 해당 학교에 수업을 추가할 수 있어요.</p>',button('학교 등록','create','primary','data-kind="school"')); return;
+  }
+  if (kind==='task'&&!state.records.some(x=>x.kind==='event')) {
+    showDialog('연결할 행사가 필요해요','<p>행사를 등록한 뒤 타임테이블, 배치 또는 공지문을 추가할 수 있어요.</p>',button('행사 등록','create','primary','data-kind="event"')); return;
+  }
+  editor={kind,existing:r.id?r:null,backId,occurrenceDate};
+  const isOrder=kind==='order', isTemplate=kind==='template';
+  const stage=isOrder?orderStage(r):'';
+  const editingQuote=isOrder&&stage!==confirmedOrder;
+  const typeList=kind==='content'?contentTypes:kind==='task'?taskTypes:isTemplate?templateTypes:null;
+  const parentFields=(key,parent,required=false)=>field(parent==='school'?'학교':'행사',select(key,[['',required?'선택해 주세요':'연결 없음'],...parents(parent).filter(([id])=>!id.startsWith('ex-'))],r[key] || '',required?'required':''));
+  const templateSelect=kind==='task'&&state.records.some(t=>t.kind==='template')?
+    field('저장한 문안 불러오기',select('templateId',[['','템플릿 선택'],...state.records.filter(t=>t.kind==='template').map(t=>[t.id,t.title])],'')+button('본문에 추가','insert-template'),{wide:true}):'';
+  const titleLabel={schedule:'일정명',order:'고객명',school:'학교명',event:'행사명',inquiry:'상담 대상명'}[kind] || '제목';
+  let fields=field(titleLabel,input(r,'title','required maxlength="240" autofocus'),{wide:true});
+  if(typeList) fields+=field(isTemplate?'문안 유형':'유형',select('subtype',typeList,r.subtype || typeList[0]));
+  if(isOrder) {
+    const quote = {...r,quoteDate:quoteIssueDate(r)};
+    const stages=r.id && (quoteIssueDate(r) || r.quoteAttachment) ? quoteStages : [incomingStage,...quoteStages];
+    fields+=editingQuote ? field('진행 단계',select('orderStage',stages,stage)) :
+      input({orderStage:confirmedOrder},'orderStage','type="hidden"')+field('주문일',input(r,'date','type="date"'));
+    fields+=field('견적 요청일',input(r,'requestDate','type="date" max="'+today+'"'),{hint:'인바운드 요청이 있을 때 입력하세요.'})+
+      field('견적 발송일 (견적일)',input(quote,'quoteDate','type="date"'),{hint:editingQuote?'발행 후 7일 이내 주문 미확정 시 자동 취소돼요. 다시 진행하려면 새 발행일을 입력하세요.':'발송한 견적서 건수와 금액에 반영돼요.'});
+    if (editingQuote) fields+=field('견적 후속 연락일',input(r,'quoteFollowUpDate','type="date"'));
+    fields+=field('견적금액 (원)',input(r,'amount','inputmode="numeric" maxlength="12" placeholder="미정" pattern="[0-9]{1,12}"'))+
+      field('품목',textarea('items',r.items,'required maxlength="4000" placeholder="품목명, 수량, 옵션을 입력하세요."'),{wide:true});
+    fields+=field('견적번호',input(r,'quoteNumber','maxlength="120"'))+field('연락처',input(r,'phone','maxlength="40"'))+field('주소',input(r,'address','maxlength="1000"'),{wide:true});
+    if (!editingQuote) fields+=
+      invoiceFields(r)+
+      field('배송상태 (전체)',select('delivery',deliveryOptions,r.delivery || (r.id?'미정':'출고대기')),{hint:'자동 조회 중에는 택배사의 배송 기록이 반영돼요.'})+field('결재상태',select('approval',approvalOptions,r.approval || '미정'))+
+      field('배송완료일',input(r,'deliveredDate','type="date" max="'+today+'"'),{hint:'모든 박스가 도착한 날짜로 판매금액을 집계해요.'});
+  } else if(kind==='inquiry') {
+    const type = r.inquiryType || (r.schoolId?'학교·기관':'');
+    fields+=field('대상 구분',select('inquiryType',[['','선택해 주세요'],...inquiryTypes],type,'required'))+
+      field('상담 단계',select('status',inquiryStages,r.status || inquiryStages[0]))+
+      field('상담 주제',input(r,'topic','required maxlength="240" placeholder="예: 방과후 수업 도입 문의"'),{wide:true})+
+      field('상대 담당자',input(r,'contactName','maxlength="240"'))+
+      field('내부 담당자',input(r,'owner','maxlength="240"'))+
+      field('전화번호',input(r,'phone','type="tel" maxlength="40"'))+
+      field('이메일',input(r,'email','type="email" maxlength="254"'))+
+      parentFields('schoolId','school')+
+      field('다음 연락일',input(r,'date','type="date"'))+
+      field('다음 할 일',input(r,'nextAction','maxlength="500"'),{wide:true});
+  } else if(!isTemplate) {
+    if(['lesson','content'].includes(kind)) fields+=parentFields('schoolId','school',kind==='lesson');
+    if(['task','content'].includes(kind)) fields+=parentFields('eventId','event',kind==='task');
+    if(kind==='lesson') fields+=field('차시',input(r,'session','maxlength="240" placeholder="예: 3차시"'));
+    if(kind==='task') fields+=field('역할·배치 위치',input(r,'role','maxlength="240" placeholder="예: 접수 데스크 / 1조"'));
+    fields+=field('담당자',input(r,'owner','maxlength="240" placeholder="미정"'))+field('장소',input(r,'location','maxlength="240" placeholder="미정"'))+
+      field('시작일',input(r,'date','type="date"'+(r.repeat?' required':'')),{hint:'반복 일정은 첫 회차의 시작일을 입력하세요.'})+
+      field('종료일',input(r,'endDate','type="date" min="'+esc(r.date)+'"'),{hint:'한 회차가 여러 날이면 마지막 날을 입력하세요.'})+
+      field('반복 주기',select('repeat',repeatOptions,r.repeat || ''),{hint:'매주는 시작일과 같은 요일에, 매월은 같은 날짜에 반복해요. 해당 날짜가 없는 달은 건너뛰어요.'})+
+      field('반복 종료일',input(r,'repeatUntil','type="date" min="'+esc(r.date)+'"'+(r.repeat?'':' disabled')),{hint:'이 날까지 시작하는 회차를 표시해요. 비우면 계속 반복돼요.'})+
+      field('진행상태',select('status',statusOptions,r.status || '검토중'))+
+      field('시작 시간',input(r,'time','type="time"'))+field('종료 시간',input(r,'endTime','type="time"'))+
+      field('사실 확인',select('evidence',evidenceOptions,r.evidence || '미확인'),{hint:'활동과 성과를 확인한 경우에만 확인됨으로 표시하세요.'})+
+      field('확인 근거',input(r,'source','maxlength="2000" placeholder="예: 학교 확인 메일, 운영 결과 보고"'))+
+      field('자료 / 결과물 링크',input(r,'url','type="url" maxlength="2048" placeholder="https://"'),{wide:true});
+  }
+  const bodyLabel=isTemplate?'문안':kind==='task'?'운영 내용 / 공지 문안':kind==='inquiry'?'상담 메모':'메모';
+  fields+=templateSelect+field(bodyLabel,textarea('body',r.body,(isTemplate?'required ':'')+'maxlength="30000"'),{wide:true});
+  const heading = stage===incomingStage ? '견적 요청' : editingQuote ? '견적' : r.repeat && kind==='schedule' ? '반복 일정' : kindLabels[kind];
+  const context = r.id && r.repeat ? '<p class="history-context">변경 내용은 이 반복 일정의 모든 회차에 적용돼요.</p>' : '';
+  showDialog(heading+(r.id?' 수정':' 등록'),context+'<form id="record-form"><div class="form-grid">'+fields+'</div></form>',
+    deleteButton(r,occurrenceDate)+button('취소','cancel-edit')+'<button class="button primary" type="submit" form="record-form">저장</button>');
+  if (isOrder) syncSaleFields($('record-form'));
+}
+
+function deletionList(rows) {
+  return '<ul class="deletion-list">'+rows.map(r=>{
+    const date=quoteIssueDate(r) || r.date || r.requestDate;
+    const note=[r.quoteNumber,date && dateText(date),orderStage(r),r.quoteAttachment?'PDF':''].filter(Boolean).join(' · ');
+    return '<li><span><b>'+esc(r.title)+'</b><small>'+esc(note)+'</small></span><strong>'+esc(cost(r.amount))+'</strong></li>';
+  }).join('')+'</ul>';
+}
+function checkedSalesRows() {
+  if(state.page!=='logistics') return [];
+  const checked=new Set([...document.querySelectorAll('#results [data-quote]:checked')].map(el=>el.dataset.quote));
+  return filtered().filter(r=>r.kind==='order' && !r.example && checked.has(r.id) && selectedQuotes.has(r.id));
+}
+function openCheckedDeletion() {
+  // Freeze both the visible selection and its revisions while shipment polling continues.
+  const rows=checkedSalesRows();
+  if(!rows.length) return;
+  const pdfCount=rows.filter(r=>r.quoteAttachment).length;
+  const hidden=selectedQuotes.size-rows.length;
+  const title='견적·주문 '+rows.length+'건을 삭제할까요?';
+  showDialog(title,
+    '<p class="deletion-note">선택한 항목은 판매 집계에서 제외되고 휴지통으로 이동합니다. 30일 안에 복구할 수 있습니다.'+
+    (pdfCount?' 첨부 PDF '+pdfCount+'개도 함께 보관됩니다.':'')+'</p>'+
+    (hidden?'<p class="deletion-note">현재 필터로 숨겨진 '+hidden+'건은 삭제하지 않습니다.</p>':'')+
+    deletionList(rows),
+    button('취소','close','','autofocus')+button(rows.length+'건 삭제','confirm-checked','delete-commit'));
+  const commit=dialog.querySelector('[data-action="confirm-checked"]');
+  commit.addEventListener('click',()=>deleteCheckedRows(rows,commit),{once:true});
+}
+
+function orderStageNote(record) {
+  if(isConfirmedOrder(record)) {
+    const checks=parcelList(record);
+    const done=checks.filter(p=>p.status==='배송완료').length;
+    if(record.delivery==='배송완료') return '배송완료 · '+(record.deliveredDate?dateText(record.deliveredDate):checks.length?'완료일 미입력':'송장 미등록');
+    if(record.delivery==='반송') return '반송 · 판매금액 제외';
+    if(done && done<checks.length) return '부분 배송 · '+done+'/'+checks.length+'개 도착';
+    if(!checks.length) return '송장 등록 대기';
+    return record.delivery==='미정'?'발송 확인 대기':record.delivery+' · 송장 '+checks.length+'개';
+  }
+  if (record.quoteAutoCancelledOn && orderStage(record)==='견적 취소') return '7일 경과 자동 취소 · '+dateText(record.quoteAutoCancelledOn);
+  const expiry=quoteExpiryDate(record);
+  if (quoteStages.slice(0,2).includes(orderStage(record)) && expiry && !record.example) return '자동 취소 예정 '+dateText(expiry);
+  return ({'견적 요청':'견적서 발송 전','견적 발행':'견적 전달 후 주문 확정 전','회신 대기':'고객 답변을 기다리는 견적','주문 확정':'출고·배송·결재 관리 중','견적 종료':'검토와 진행이 종료된 견적','견적 취소':'구매 또는 견적 진행이 취소됨'})[orderStage(record)] || '';
+}
+function invoiceNumberList(record) {
+  const numbers=orderInvoices(record);
+  return numbers.length ? '<div class="invoice-numbers">'+numbers.map((number,index)=>
+    '<span><small>송장 '+(index+1)+'</small><b>'+esc(number)+'</b>'+parcelLabel(record,number)+'</span>').join('')+'</div>' : '<span class="muted">미정</span>';
+}
+function invoiceTrackingLinks(record) {
+  return '<div class="invoice-links">'+orderInvoices(record).map((number,index)=>trackingLink(number,'송장 '+(index+1)+' 조회')).join('')+'</div>';
+}
+function invoiceDetail(record) {
+  const numbers=orderInvoices(record);
+  return '<div class="invoice-detail">'+(numbers.length ? numbers.map((number,index)=>
+    '<div class="invoice-parcel"><span><small>송장 '+(index+1)+'</small><b>'+esc(number)+'</b>'+parcelLabel(record,number)+'</span>'+trackingLink(number,'배송 조회')+'</div>').join('') : '<p>등록된 송장번호가 없어요.</p>')+
+    (record.example?'':button('송장번호 관리','manage-invoices','','data-id="'+record.id+'"'))+'</div>';
+}
+function invoiceInputRow(value='') {
+  return '<div class="invoice-input-row"><label class="field">송장번호<input name="invoices" value="'+esc(value)+'" inputmode="numeric" maxlength="40" placeholder="8~20자리 숫자"></label>'+
+    '<div class="invoice-row-link">'+trackingLink(value,'조회')+'</div>'+button('삭제','remove-invoice','','aria-label="이 송장번호 입력란 삭제"')+'</div>';
+}
+function invoiceFields(record) {
+  const numbers=orderInvoices(record);
+  return '<section class="invoice-editor field wide" aria-label="택배 송장번호"><div class="invoice-heading"><h3>택배 송장번호</h3>'+button('＋ 송장 추가','add-invoice')+'</div>'+
+    '<p>송장별로 택배를 조회하고 마지막 박스가 도착하면 판매금액에 반영해요. 번호는 최대 '+maxInvoices+'개까지 등록할 수 있어요.</p>'+
+    field('배송상태 연동',select('trackingMode',[['auto','자동 조회 · 5분마다'],['manual','수동 관리']],record.trackingMode || 'auto'))+
+    (record.delivery==='배송완료'?'<p>자동 조회에서 송장을 추가하거나 교체하면 전체 배송이 확인될 때까지 판매금액에서 제외돼요.</p>':'')+
+    '<div id="invoice-inputs">'+(numbers.length?numbers:['']).map(invoiceInputRow).join('')+'</div></section>';
+}
+function collectInvoices(form) {
+  const controls=[...form.querySelectorAll('input[name="invoices"]')],values=[],seen=new Set();
+  for (const input of controls) input.setCustomValidity('');
+  for (const input of controls) {
+    const number=trackingNumber(input.value);
+    if (!number) continue;
+    const message=!trackingUrl(number)?'송장번호는 8~20자리 숫자로 입력해 주세요.':seen.has(number)?'동일한 송장번호가 중복돼 있어요.':'';
+    if (message) {input.setCustomValidity(message);input.reportValidity();return null;}
+    seen.add(number);values.push(number);
+  }
+  return values;
+}
+function openInvoiceEditor(record) {
+  if (!isConfirmedOrder(record) || record.example) return;
+  editor=null;
+  showDialog('송장번호 관리','<p class="history-context">'+esc(record.title)+'</p><form id="invoice-form" data-id="'+record.id+'" data-revision="'+record.revision+'">'+invoiceFields(record)+'</form>',
+    button('취소','detail','','data-id="'+record.id+'"')+'<button class="button primary" type="submit" form="invoice-form">송장 저장</button>');
+}
+async function saveInvoiceForm(form) {
+  const record=lookup(form.dataset.id),invoices=collectInvoices(form);
+  if (!record || invoices===null) return;
+  const submit=dialog.querySelector('button[type="submit"]');
+  form.setAttribute('aria-busy','true');submit.disabled=true;msg('');
+  try {
+    const {record:updated}=await request('/api/records/'+record.id,'PUT',{...record,revision:Number(form.dataset.revision),trackingMode:form.elements.trackingMode.value,invoices});
+    storeRecord(updated);render();openDetail(record.id);notify('송장번호를 저장했어요.');
+  } catch(error) {msg(error.message);}
+  finally {form.removeAttribute('aria-busy');submit.disabled=false;}
+}
+function orderConfirmationHistory(record) {
+  const entries=record.orderHistory || [];
+  if (!entries.length) return '';
+  const stamp=value=>new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'}).format(new Date(value));
+  return '<section class="related order-history"><h3>주문 확정 취소 이력 '+entries.length+'건</h3><p class="history-context">취소 전 주문과 배송 정보를 보관해요.</p><ol class="contact-history">'+[...entries].reverse().map(entry=>
+    '<li><div class="inline"><time datetime="'+esc(entry.cancelledAt)+'">'+esc(stamp(entry.cancelledAt))+'</time>'+tag(entry.returnedStage)+'</div>'+
+    '<p>이전 주문일 '+dateText(entry.orderDate)+(entry.deliveredDate?' · 완료일 '+dateText(entry.deliveredDate):'')+' · 배송 '+esc(entry.delivery)+' · 결재 '+esc(entry.approval)+'</p>'+
+    (entry.invoices.length?'<p>이전 송장 '+entry.invoices.map(esc).join(', ')+'</p>':'')+
+    (entry.reason?'<p>취소 사유: '+esc(entry.reason)+'</p>':'')+'</li>').join('')+'</ol></section>';
+}
+function openOrderCancellation(record) {
+  if (!isConfirmedOrder(record) || record.example) return;
+  editor=null;
+  const fields=field('돌아갈 단계',select('orderStage',quoteStages,'회신 대기','required'))+
+    field('견적일',input({quoteDate:quoteIssueDate(record)},'quoteDate','type="date" required'),{hint:'발행 후 7일이 지난 견적은 자동 취소돼요. 다시 진행할 경우 새 발행일을 입력하세요.'})+
+    field('견적 후속 연락일',input(record,'quoteFollowUpDate','type="date"'))+
+    field('취소 사유 (선택)',textarea('reason','','maxlength="500"'),{wide:true});
+  showDialog('주문 확정 취소','<p class="cancellation-context">‘'+esc(record.title)+'’ 주문을 견적 단계로 되돌려요. 현재 주문일·송장·배송·결재 정보는 취소 이력으로 보관하고, 진행 중인 배송·결재 상태를 초기화해요. 고객·품목·금액과 PDF는 유지해요.</p>'+
+    '<p class="history-context">실제 배송·결제 취소는 해당 서비스에서 처리해 주세요.</p><form id="cancel-confirmation-form" data-id="'+record.id+'" data-revision="'+record.revision+'"><div class="form-grid">'+fields+'</div></form>',
+    button('돌아가기','detail','','data-id="'+record.id+'"')+'<button class="button primary" type="submit" form="cancel-confirmation-form">주문 확정 취소</button>');
+}
+async function saveOrderCancellation(form) {
+  const record=lookup(form.dataset.id);
+  if (!record) return;
+  const submit=dialog.querySelector('button[type="submit"]');
+  form.setAttribute('aria-busy','true');submit.disabled=true;msg('');
+  try {
+    const {record:updated}=await request('/api/records/'+record.id+'/cancel-confirmation','POST',{
+      ...Object.fromEntries(new FormData(form)),revision:Number(form.dataset.revision)
+    });
+    storeRecord(updated);render();openDetail(record.id);notify('주문 확정을 취소하고 '+updated.orderStage+' 단계로 변경했어요.');
+  } catch(error) {msg(error.message);}
+  finally {form.removeAttribute('aria-busy');submit.disabled=false;}
+}
+
+const shipmentState={parcels:{},busy:false,again:false,error:false,last:0};
+function parcelList(r) {
+  const results=shipmentState.parcels[r.id] || [];
+  return orderInvoices(r).map(number=>results.find(p=>p.number===number) || {number});
+}
+function koreanTime(stamp) {
+  return new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(stamp);
+}
+function parcelLabel(record,number) {
+  const p=parcelList(record).find(p=>p.number===number);
+  if(record.trackingMode==='manual') return '<small class="parcel-note">수동 관리</small>';
+  if(!p?.checked && !p?.error && (record.delivery==='반송'||record.deliveredDate)) return '';
+  const status=p?.error ? (p.step?p.step+' · ':'')+p.error : p?.step || (shipmentState.error?'재조회 대기':'조회 대기');
+  const time=p?.at ? p.at.slice(5).replace('-','.') : p?.checked?koreanTime(p.checked)+' 조회':'';
+  return '<small class="parcel-note '+(p?.error?'needs-review':p?.status==='배송완료'?'arrived':'')+'">'+esc(status)+(time?'<br>'+esc(time):'')+'</small>';
+}
+function needsShippingReview(r) {
+  return isConfirmedOrder(r) && !r.example && r.trackingMode!=='manual' && r.delivery!=='반송' &&
+    (!orderInvoices(r).length && !r.deliveredDate || parcelList(r).some(p=>p.error));
+}
+function trackingBanner() {
+  const parcels=state.records.filter(r=>isConfirmedOrder(r) && r.trackingMode!=='manual').flatMap(parcelList);
+  const failed=state.records.filter(needsShippingReview).length;
+  const complete=parcels.filter(p=>!p.error && p.status==='배송완료').length;
+  const info=shipmentState.busy?'배송 조회 중…':shipmentState.error?'연결 실패 · 자동 재시도 예정':
+    shipmentState.last?koreanTime(shipmentState.last)+' 갱신':'조회 준비 중';
+  return '<section class="shipment-strip" id="shipment-strip" aria-label="택배 자동 조회">'+
+    '<strong>'+icon('order')+' 택배 자동 조회(가상)</strong><span>5분 간격 · '+info+'</span>'+
+    (complete?'<span>배송완료 '+complete+'개</span>':'')+
+    (failed?button('배송 확인 필요 '+failed+'건','sales-filter','needs-review','data-id="review" aria-pressed="'+(state.filters.metric==='review')+'"'):'')+
+    button('새로고침','sync-parcels','',shipmentState.busy?'disabled':'')+'</section>';
+}
+function refreshShipmentUi(changed) {
+  const banner=$('shipment-strip');
+  if(banner) banner.outerHTML=trackingBanner();
+  if(!changed) return;
+  const active=document.activeElement;
+  const detailId=dialog.open && dialog.querySelector('[data-order-detail]')?.dataset.orderDetail;
+  if(detailId && lookup(detailId)) {
+    const body=dialog.querySelector('.dialog-body'),top=body?.scrollTop || 0;
+    openDetail(detailId);
+    dialog.querySelector('.dialog-body').scrollTop=top;
+  }
+  if (state.page==='home') {render();return;}
+  if (state.page!=='logistics') return;
+  const panel=document.querySelector('.sales-panel');
+  if(panel) panel.outerHTML=salesPanel();
+  const scrollPositions=new Map([...document.querySelectorAll('#results .sales-group .scroller')].map(el=>[el.closest('.sales-group').id,el.scrollLeft]));
+  if(active?.matches('#results select')) {
+    active.addEventListener('blur',()=>renderResults(),{once:true});
+  } else {
+    renderResults();
+    for (const el of document.querySelectorAll('#results .sales-group .scroller')) el.scrollLeft=scrollPositions.get(el.closest('.sales-group').id)||0;
+  }
+}
+let shipmentTimer;
+async function syncParcels() {
+  if(shipmentState.busy) {shipmentState.again=true;return;}
+  clearTimeout(shipmentTimer);
+  shipmentState.busy=true;
+  refreshShipmentUi(false);
+  let changed=false,delay=300000;
+  const start=Date.now();
+  try {
+    const response=await demoFetch('/api/shipments',{cache:'no-store',headers:{'X-Shipping-View':'1'}});
+    if (!response.ok) throw new Error('shipping');
+    const data=await response.json();
+    if(!Array.isArray(data.orders) || !data.parcels) throw new Error('shipping');
+    shipmentState.error=false;
+    shipmentState.last=data.checkedAt;
+    changed=JSON.stringify(data.parcels)!==JSON.stringify(shipmentState.parcels);
+    shipmentState.parcels=data.parcels;
+    const byId=new Map(data.orders.map(r=>[r.id,r]));
+    for(const [i,old] of state.records.entries()) {
+      const r=byId.get(old.id);
+      if (r && old.revision<r.revision) {state.records[i]=r;changed=true;}
+    }
+    if(data.more) delay=350;
+    else if(data.pending) delay=3500;
+    else {
+      const waiting=data.orders.filter(r=>r.trackingMode!=='manual' && r.delivery!=='반송' && !r.deliveredDate)
+        .flatMap(parcelList).filter(p=>p.checked && !['배송완료','반송'].includes(p.status) &&
+          !['주문일 확인','중복 송장'].includes(p.error));
+      for(const p of waiting) delay=Math.min(delay,Math.max(3000,p.checked+300000-data.checkedAt+200));
+    }
+  } catch {shipmentState.error=true;}
+  finally {
+    shipmentState.busy=false;
+    shipmentTimer=setTimeout(syncParcels,shipmentState.again?100:Math.max(350,delay-(Date.now()-start)));
+    shipmentState.again=false;
+    refreshShipmentUi(changed);
+  }
+}
+document.addEventListener('visibilitychange',()=>{
+  if (!document.hidden && !state.loading && !shipmentState.busy && Date.now()-shipmentState.last>30000) void syncParcels();
+});
+
+const salesLabels = {review:'배송 확인 필요',inbound:'견적 요청',sent:'발송한 견적서',sales:'판매금액',missingDate:'완료일 미입력',missingQuote:'견적일·금액 확인'};
+const monthTitle = key => key.slice(0,4)+'년 '+Number(key.slice(5))+'월';
+function salesHome() {
+  const report=salesReport(state.records,today.slice(0,4));
+  const m=report.months[Number(today.slice(5,7))-1];
+  const pending=report.missingDate+report.missingQuote;
+  return '<a class="sales-home" href="#logistics"><div><b>'+Number(m.key.slice(5))+'월 판매금액</b><strong>'+cost(m.amount)+'</strong></div>'+
+    '<span>견적 요청 '+m.inbound+'건 · 발송 '+m.sent+'건 · 배송완료 반영 '+m.sales+'건</span>'+
+    (pending?'<small>전체 기간 중 집계 보류 '+pending+'건</small>':'')+'<b>판매현황 '+icon('arrow')+'</b></a>';
+}
+function matchesSalesMetric(r) {
+  const metric=state.filters.metric;
+  if (!metric) return state.page!=='logistics' || state.filters.quoteAllDates || matchesSalesListMonth(r,state.salesMonth);
+  if (metric==='review') return needsShippingReview(r);
+  if (metric==='missingDate' || metric==='missingQuote') return salesGap(r,state.salesBasis)===salesLabels[metric];
+  return salesDates(r,state.salesBasis)[metric]?.slice(0,7)===state.salesMonth;
+}
+function salesPanel() {
+  const year=state.salesMonth.slice(0,4);
+  const years=new Set([year,today.slice(0,4)]);
+  for(const r of state.records.filter(r=>r.kind==='order')) {
+    for(const date of [r.requestDate,quoteIssueDate(r),r.deliveredDate]) if(date) years.add(date.slice(0,4));
+  }
+  const report=salesReport(state.records,year,state.salesBasis);
+  const m=report.months[Number(state.salesMonth.slice(5))-1];
+  const lastUnassigned=report.missingDate ? state.records.filter(r=>salesGap(r)==='완료일 미입력').map(r=>quoteIssueDate(r).slice(0,7)).sort().pop() : '';
+  const peak=Math.max(1,...report.months.map(row=>row.amount));
+  const bars=report.months.map((row,index)=>{
+    const height=row.amount?Math.max(4,Math.round(60*row.amount/peak)):0;
+    const label=(index+1)+'월 · '+cost(row.amount)+' · '+row.sales+'건';
+    return '<button type="button" class="sales-bar" data-action="sales-month" data-id="'+row.key+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(row===m)+'">'+
+      '<svg viewBox="0 0 40 64" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="'+(62-height)+'" width="40" height="'+(height||2)+'" rx="2"/></svg>'+
+      '<span>'+(index+1)+'월</span></button>';
+  }).join('');
+  const metric=(id,value,note)=>'<button type="button" class="sales-metric" data-action="sales-filter" data-id="'+id+'" aria-pressed="'+(state.filters.metric===id)+'">'+
+    '<span>'+salesLabels[id]+icon('arrow')+'</span><strong>'+value+'</strong><small>'+note+'</small></button>';
+  const basis=state.salesBasis==='quote'?'견적일':'배송완료일';
+  return '<section class="panel sales-panel" aria-label="월별 판매현황"><div class="sales-head"><h2>월별 판매금액</h2>'+
+    '<select id="sales-year" aria-label="판매 연도">'+options([...years].sort().reverse().map(y=>[y,y+'년']),year)+'</select>'+
+    '<select id="sales-basis" aria-label="판매금액 집계 기준">'+options([['delivery','배송완료일 기준'],['quote','견적일 기준']],state.salesBasis)+'</select>'+
+    '<span>연간 합계 <b>'+cost(report.total)+'</b></span></div>'+
+    '<div class="sales-bars">'+bars+'</div>'+
+    '<div class="sales-current"><h3>'+monthTitle(m.key)+'</h3>'+button('이번 달','sales-month','quiet','data-id="'+today.slice(0,7)+'"')+'</div>'+
+    '<div class="sales-metrics">'+metric('inbound',m.inbound+'건','인바운드 · 요청일 기준')+
+    metric('sent',m.sent+'건','견적 합계 '+cost(m.quoted))+metric('sales',cost(m.amount),'배송완료 '+m.sales+'건 · '+basis+' 기준')+'</div>'+
+    '<p class="sales-rule">배송완료로 등록된 견적의 총액만 합산합니다. 송장이 여러 개여도 견적 한 건당 한 번만 반영합니다.</p>'+
+    (report.missingDate||report.missingQuote?'<div class="sales-gaps"><span>집계 보류 · 전체 기간</span>'+
+      (report.missingDate?button('완료일 미입력 '+report.missingDate+'건 · '+cost(report.pendingAmount)+' 보기','sales-filter','','data-id="missingDate"'):'')+
+      (lastUnassigned?'<a class="button" href="#logistics?basis=quote&amp;month='+esc(lastUnassigned)+'&amp;metric=sales">견적일 기준으로 보기 '+icon('arrow')+'</a>':'')+
+      (report.missingQuote?button('견적일·금액 확인 '+report.missingQuote+'건 보기','sales-filter','','data-id="missingQuote"'):'')+'</div>':'')+
+    '</section>';
+}
+function salesFilterTitle() {
+  const key=state.filters.metric;
+  if (!key) return '견적·주문 목록';
+  return (key.startsWith('missing') || key==='review'?'전체 기간':monthTitle(state.salesMonth))+' · '+salesLabels[key]+
+    (key==='sales'?' ('+(state.salesBasis==='quote'?'견적일':'배송완료일')+' 기준)':'')+' '+button('기본 목록','filters');
+}
+function earlierArrival(r) {
+  const parcels=parcelList(r);
+  if (!quoteIssueDate(r) || !parcels.length || !parcels.every(p=>p.status==='배송완료' && (!p.error || p.error==='주문일 확인'))) return '';
+  const last=parcels.map(p=>p.at.slice(0,10)).sort().pop();
+  return last<r.date && last>=quoteIssueDate(r) ? last : '';
+}
+function deliveryCell(r) {
+  if (!deliveredOrder(r) && earlierArrival(r)) return button('도착일 확인','delivery-date','date-button','data-id="'+r.id+'"');
+  if (!deliveredOrder(r)) return '';
+  return button(r.deliveredDate?dateText(r.deliveredDate):'완료일 입력','delivery-date','date-button','data-id="'+r.id+'"')+
+    (salesGap(r,state.salesBasis)==='견적일·금액 확인'?button('견적 정보 수정','edit','','data-id="'+r.id+'"'):'');
+}
+function editDeliveryDate(r) {
+  if (!isConfirmedOrder(r) || r.example) return;
+  editor=null;
+  const early=earlierArrival(r);
+  const value=r.delivery==='배송완료'?r.deliveredDate || '':early || today;
+  const min=early?quoteIssueDate(r):[r.date || '',quoteIssueDate(r)].sort().pop();
+  showDialog('배송완료일 입력','<p class="history-context">'+esc(r.title)+' · 견적금액 '+cost(r.amount)+'</p>'+
+    (early?'<p class="history-context">택배 도착일 '+dateText(early)+'이 주문일 '+dateText(r.date)+'보다 빨라요. 송장이 이 주문과 일치하면 저장해 주세요. 주문일을 유지하고 배송완료일을 판매금액에 반영합니다.</p>':'')+
+    '<form id="delivery-date-form" data-id="'+r.id+'" data-revision="'+r.revision+'">'+
+    field('배송완료일',input({deliveredDate:value},'deliveredDate','type="date" required autofocus max="'+today+'" min="'+esc(min)+'"'),{hint:'여러 박스가 모두 도착한 날짜를 입력해 주세요.'})+
+    (!quoteIssueDate(r)||!Number(r.amount)?'<p class="history-context">견적일과 금액을 모두 입력해야 판매금액에 반영돼요.</p>':'')+'</form>',
+    button('취소','close')+'<button class="button primary" type="submit" form="delivery-date-form">배송완료 저장</button>');
+}
+async function saveDeliveryDate(form) {
+  const r=lookup(form.dataset.id);
+  if (!r || form.getAttribute('aria-busy')==='true') return;
+  form.setAttribute('aria-busy','true');
+  try {
+    const {record}=await request('/api/records/'+r.id,'PUT',{...r,revision:Number(form.dataset.revision),delivery:'배송완료',confirmEarlyDelivery:Boolean(earlierArrival(r)),trackingMode:orderInvoices(r).length?'manual':'auto',deliveredDate:form.elements.deliveredDate.value});
+    storeRecord(record);dialog.close();render();notify('배송완료일을 저장했어요.');
+  } catch(error) {msg(error.message);}
+  finally {form.removeAttribute('aria-busy');}
+}
+function syncSaleFields(form) {
+  const fields=form.elements, stage=fields.orderStage.value;
+  const incoming=stage===incomingStage;
+  fields.requestDate.required=incoming;
+  fields.quoteDate.disabled=incoming;
+  fields.quoteDate.required=quoteStages.slice(0,2).includes(stage);
+  if (fields.quoteDate.required && !fields.quoteDate.value) fields.quoteDate.value=today;
+  if (fields.delivery) {
+    const done=fields.delivery.value==='배송완료';
+    const date=fields.deliveredDate;
+    date.disabled=!done;
+    date.required=done && (editor.existing?.delivery!=='배송완료' || Boolean(editor.existing?.deliveredDate));
+    if(done && !date.value && editor.existing?.delivery!=='배송완료') date.value=today;
+    date.closest('label').hidden=!done;
+  }
+}
+
+// 체험판 전용: 파일 업로드, 백업, 사내 서버 기능은 넣지 않았습니다.
+let quoteImport={entries:[],busy:false};
+const importNote='실제 버전에서는 PDF 견적서를 놓으면 고객명, 견적일, 품목, 금액을 읽어 자동으로 등록합니다. 체험판은 파일을 받지 않습니다.';
+const quoteUploadBox=()=>'<section class="quote-upload" aria-label="PDF 견적서 자동 등록"><div><h2>PDF 견적서 자동 등록</h2><p>'+importNote+'</p></div></section>';
+const openQuoteImport=()=>showDialog('PDF 견적서 추가','<p>'+importNote+'</p>',button('닫기','close','primary'));
+const renderQuoteImport=()=>{}, reviewQuoteEntry=()=>{}, processQuoteEntries=async()=>{}, saveReviewedQuote=async()=>{};
+const localMissing=new Set();
+async function updateOffice() {const info=await request('/api/local');info.accountsChanged=setStaffAccounts(info);return info;}
+async function openStorage() {
+  if (dialog.open) dialog.close();
+  await request('/api/demo-reset','POST',{});
+  state.filters=blankFilters();selectedQuotes.clear();shipmentState.parcels={};
+  await load();
+  if (archivePages.includes(state.page)) await loadArchive();
+  notify('가상 데이터를 처음 상태로 되돌렸어요.');
+}
+const officeAction=async()=>{};
+
+
+const archivePages=['history','trash'];
+const archive={entries:[],more:false,items:[],days:30,canPurge:false,loading:false,error:'',q:'',run:0};
+const historyActions={create:['등록','good'],update:['수정','cool'],contact:['연락 기록','cool'],import:['PDF 등록','good'],attach:['PDF 첨부','cool'],
+  cancel:['주문 확정 취소','warn'],expire:['견적 자동 취소','warn'],shipping:['배송 자동 반영','cool'],delete:['삭제','late'],restore:['복구','good'],purge:['영구 삭제','late'],
+  'account-approve':['계정 승인','good'],'account-reject':['계정 신청 거절','late'],'account-block':['계정 사용 중지','late'],'account-unblock':['계정 다시 사용','good'],
+  'account-reset':['비밀번호 재발급','warn'],'account-edit':['계정 수정','cool']};
+const historyFields={title:'이름·제목',topic:'상담 주제',inquiryType:'대상 구분',status:'진행상태',contactName:'상대 담당자',phone:'연락처',email:'이메일',owner:'담당자',
+  nextAction:'다음 할 일',schoolId:'연결 학교',eventId:'연결 행사',subtype:'유형',date:'날짜',endDate:'종료일',time:'시작 시간',endTime:'종료 시간',repeat:'반복 주기',
+  repeatUntil:'반복 종료일',location:'장소',session:'차시',role:'역할·배치 위치',evidence:'사실 확인',source:'확인 근거',url:'자료 링크',orderStage:'진행 단계',
+  requestDate:'견적 요청일',quoteDate:'견적 발송일',quoteFollowUpDate:'견적 후속 연락일',quoteNumber:'견적번호',amount:'견적금액',items:'품목',approval:'결재상태',
+  delivery:'배송상태',deliveredDate:'배송완료일',invoices:'송장번호',trackingMode:'배송상태 연동',address:'주소',body:'메모·문안',contact:'연락 내용',pdf:'PDF 견적서',accountRole:'권한'};
+const archiveTime=value=>new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(value));
+function historyValue(field,value) {
+  if (!value) return '없음';
+  if (field==='amount') return cost(value);
+  if (field==='trackingMode') return value==='manual'?'수동 관리':'자동 조회';
+  if (field==='repeat') return repeatOptions.find(([key])=>key===value)?.[1] || value;
+  if (field==='schoolId' || field==='eventId') return lookup(value)?.title || '삭제된 항목';
+  return value;
+}
+const historyFieldLabel=(entry,field)=>field==='date'?({order:'주문일',inquiry:'다음 연락일'}[entry.kind] || '시작일'):historyFields[field] || field;
+function historyChanges(entry,brief) {
+  const shorten=text=>brief && text.length>60 ? text.slice(0,60)+'…' : text;
+  const shown=brief?entry.changes.slice(0,3):entry.changes;
+  if (!shown.length) return '';
+  return '<ul class="history-changes">'+shown.map(({field,from,to})=>'<li><b>'+esc(historyFieldLabel(entry,field))+'</b> '+
+    (['contact','pdf'].includes(field)?'':'<del>'+esc(shorten(historyValue(field,from)))+'</del> <span aria-label="변경 후">→</span> ')+
+    '<span>'+esc(shorten(historyValue(field,to)))+'</span></li>').join('')+
+    (entry.changes.length>shown.length?'<li class="muted">외 '+(entry.changes.length-shown.length)+'개 항목</li>':'')+'</ul>';
+}
+const historyTag=entry=>tag(...(historyActions[entry.action] || [entry.action,'']));
+
+async function loadArchive(more=false) {
+  const run=++archive.run,page=state.page;
+  archive.loading=true;archive.error='';
+  if (!more) renderArchive();
+  try {
+    if (page==='trash') {
+      const data=await request('/api/trash');
+      if (run!==archive.run) return;
+      Object.assign(archive,{items:data.items,days:data.days,canPurge:data.canPurge});
+    } else {
+      const params=new URLSearchParams({q:archive.q});
+      if (more && archive.entries.length) params.set('before',archive.entries.at(-1).seq);
+      const data=await request('/api/history?'+params);
+      if (run!==archive.run) return;
+      archive.entries=more?[...archive.entries,...data.entries]:data.entries;
+      archive.more=data.more;
+    }
+  } catch(error) {if (run===archive.run) archive.error=error.message;}
+  finally {if (run===archive.run) {archive.loading=false;renderArchive();}}
+}
+function historyTable() {
+  if (!archive.entries.length) return archive.q?empty('검색한 이력이 없어요','항목 이름이나 작업자 아이디로 다시 검색해 보세요.'):
+    empty('아직 기록된 이력이 없어요','체험을 시작한 뒤의 등록, 수정, 삭제가 여기에 기록돼요.');
+  return '<div class="scroller" role="region" aria-label="변경 이력" tabindex="0"><table class="records history-table"><thead><tr>'+
+    ['일시','작업자','작업','항목','변경 내용'].map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+archive.entries.map(entry=>
+    '<tr><td>'+esc(archiveTime(entry.at))+'</td><td>'+esc(entry.actor)+'</td><td>'+historyTag(entry)+'</td><td>'+
+    '<button type="button" class="name-button" data-action="record-history" data-id="'+esc(entry.id)+'">'+esc(entry.title)+'</button><small class="cell-note">'+esc(kindLabels[entry.kind] || '직원 계정')+'</small></td>'+
+    '<td>'+(historyChanges(entry,true) || '<span class="muted">—</span>')+'</td></tr>').join('')+'</tbody></table></div>'+
+    (archive.more?'<div class="history-more">'+button('이전 이력 더 보기','history-more','',archive.loading?'disabled':'')+'</div>':'');
+}
+function trashTable() {
+  if (!archive.items.length) return empty('휴지통이 비어 있어요','삭제한 항목은 '+archive.days+'일 동안 여기에 보관돼요.');
+  return '<div class="scroller" role="region" aria-label="휴지통 목록" tabindex="0"><table class="records trash-table"><thead><tr>'+
+    ['항목','삭제한 사람','삭제 일시','영구 삭제 예정','작업'].map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+archive.items.map(item=>
+    '<tr><td><b>'+esc(item.title)+'</b><small class="cell-note">'+esc([kindLabels[item.kind],item.subtype,item.quoteNumber,item.amount?cost(item.amount):'',item.pdf?'PDF 포함':''].filter(Boolean).join(' · '))+'</small></td>'+
+    '<td>'+esc(item.deletedBy)+'</td><td>'+esc(archiveTime(item.deletedAt))+'</td><td>'+esc(archiveTime(item.expiresAt))+'</td>'+
+    '<td><div class="inline">'+button('복구','restore-record','primary','data-id="'+esc(item.id)+'"')+button('이력','record-history','','data-id="'+esc(item.id)+'"')+
+    (archive.canPurge?button('영구 삭제','purge-record','danger','data-id="'+esc(item.id)+'"'):'')+'</div></td></tr>').join('')+'</tbody></table></div>';
+}
+function archiveResults() {
+  if (archive.error) return '<div class="banner error" role="alert">'+esc(archive.error)+' '+button('다시 불러오기','archive-reload')+'</div>';
+  if (archive.loading && !(state.page==='trash'?archive.items:archive.entries).length) return '<div class="loading">불러오는 중이에요.</div>';
+  return state.page==='trash'?trashTable():historyTable();
+}
+function renderArchive() {const node=$('archive-results');if (node && archivePages.includes(state.page)) node.innerHTML=archiveResults();}
+function archiveHtml() {
+  const [title,kicker,ic,desc]=pages[state.page];
+  return '<div class="page-head"><div><div class="kicker">'+kicker+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="row-actions">'+button('새로고침','archive-reload')+'</div></div>'+
+    '<section class="panel"><div class="panel-head"><div><h2>'+iconForHeading(ic)+title+'</h2></div></div>'+
+    (state.page==='history'?'<form class="filters" id="history-search"><label class="search">검색<input type="search" name="q" maxlength="100" placeholder="항목 이름, 작업자 이름·아이디" value="'+esc(archive.q)+'"></label><button class="button" type="submit">검색</button></form>':'')+
+    '<div id="archive-results">'+archiveResults()+'</div></section>';
+}
+async function openRecordHistory(id) {
+  try {
+    const {entries,more}=await request('/api/history?'+new URLSearchParams({id}));
+    const record=lookup(id);
+    editor=null;
+    showDialog('변경 이력','<p class="history-context">'+esc(record?.title || entries[0]?.title || '')+'</p>'+
+      (entries.length?'<ol class="contact-history">'+entries.map(entry=>'<li><div class="inline"><time datetime="'+esc(entry.at)+'">'+esc(archiveTime(entry.at))+'</time>'+historyTag(entry)+'<b>'+esc(entry.actor)+'</b></div>'+historyChanges(entry,false)+'</li>').join('')+'</ol>'+
+        (more?'<p class="history-context">최근 이력 '+entries.length+'건만 표시해요.</p>':''):'<p class="muted">체험을 시작한 뒤 변경된 내용이 없어요.</p>'),
+      (record?button('항목 보기','detail','','data-id="'+esc(id)+'"'):'')+button('닫기','close'));
+  } catch(error) {notify(error.message);}
+}
+async function restoreFromTrash(target,id) {
+  target.disabled=true;
+  try {
+    const {record}=await request('/api/trash/'+id+'/restore','POST',{});
+    storeRecord(record);
+    archive.items=archive.items.filter(item=>item.id!==id);
+    renderArchive();
+    void updateOffice().catch(()=>{});
+    notify('‘'+record.title+'’ 항목을 복구했어요.'+(record.quoteAutoCancelledOn?' 발행 후 7일이 지나 견적 취소 단계로 표시돼요.':''));
+  } catch(error) {target.disabled=false;notify(error.message);}
+}
+function openPurgeConfirmation(id) {
+  const item=archive.items.find(item=>item.id===id);
+  if (!item || !archive.canPurge) return;
+  showDialog('영구 삭제','<p>‘'+esc(item.title)+'’을 영구 삭제할까요?</p><p class="deletion-note">복구할 수 없어요.'+(item.pdf?' 첨부 PDF도 함께 삭제돼요.':'')+' 삭제 사실은 이력에 남지만 이전 변경 내용은 지워져요. 이미 만든 백업에는 남아 있을 수 있어요.</p>',
+    button('취소','close','','autofocus')+button('영구 삭제','confirm-purge','delete-commit','data-id="'+esc(id)+'"'));
+}
+async function purgeFromTrash(target,id) {
+  target.disabled=true;target.setAttribute('aria-busy','true');
+  try {
+    await request('/api/trash/'+id,'DELETE',{});
+    archive.items=archive.items.filter(item=>item.id!==id);
+    dialog.close();renderArchive();notify('영구 삭제했어요.');
+  } catch(error) {msg(error.message);}
+  finally {target.disabled=false;target.removeAttribute('aria-busy');}
+}
+
+
+// null means this viewer may not manage accounts; the server decides, not the page.
+let staffAccounts=null,staffSelf='';
+const accountStatus={pending:['승인 대기','warn'],active:['사용 중','good'],blocked:['사용 중지','late']};
+const accountRole={admin:'관리자',staff:'직원'};
+const canManageAccounts=()=>Array.isArray(staffAccounts);
+const pendingAccounts=()=>canManageAccounts()?staffAccounts.filter(a=>a.status==='pending').length:0;
+const accountTime=value=>value?archiveTime(value):'—';
+const accountTitle=a=>(a.name?a.name+' ('+a.id+')':a.id);
+function accountActions(a) {
+  const act=(text,action,cls='')=>button(text,action,cls,'data-id="'+esc(a.id)+'"');
+  if (a.status==='pending') return act('승인','account-approve','primary')+act('거절','account-reject','danger');
+  return act('수정','account-edit')+act('비밀번호 재발급','account-reset')+
+    (a.id===staffSelf?'':a.status==='active'?act('사용 중지','account-block','danger'):act('다시 사용','account-unblock'));
+}
+function accountTable() {
+  if (!staffAccounts.length) return empty('등록된 직원 계정이 없어요','직원이 로그인 화면에서 계정 등록을 신청하면 여기에 표시돼요.');
+  return '<div class="scroller" role="region" aria-label="직원 계정 목록" tabindex="0"><table class="records account-table"><thead><tr>'+
+    ['직원','권한','상태','등록일','최근 로그인','작업'].map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+staffAccounts.map(a=>
+    '<tr><td><b>'+esc(a.name || a.id)+'</b><small class="cell-note">'+esc(a.id)+(a.id===staffSelf?' · 현재 로그인':'')+'</small></td>'+
+    '<td>'+tag(accountRole[a.role],a.role==='admin'?'cool':'')+'</td><td>'+tag(...accountStatus[a.status])+'</td>'+
+    '<td>'+esc(accountTime(a.createdAt))+'</td><td>'+esc(accountTime(a.lastLogin))+'</td><td><div class="inline">'+accountActions(a)+'</div></td></tr>').join('')+'</tbody></table></div>';
+}
+function accountCounts() {
+  const count=status=>staffAccounts.filter(a=>a.status===status).length;
+  return '사용 중 '+count('active')+'명 · 승인 대기 '+count('pending')+'명'+(count('blocked')?' · 사용 중지 '+count('blocked')+'명':'');
+}
+function accountsHtml() {
+  const [title,kicker,ic,desc]=pages.accounts;
+  const head='<div class="page-head"><div><div class="kicker">'+kicker+'</div><h1>'+title+'</h1><p>'+desc+'</p></div></div>';
+  if (!canManageAccounts()) return head+'<section class="panel">'+empty('관리자만 볼 수 있어요','계정 관리가 필요하면 관리자에게 문의해 주세요.')+'</section>';
+  return head+'<section class="panel"><div class="panel-head"><div><h2>'+iconForHeading(ic)+'직원 계정 목록</h2><small>'+accountCounts()+'</small></div></div>'+accountTable()+'</section>';
+}
+// Managers see who is registered as soon as the dashboard opens.
+function accountHome() {
+  if (!canManageAccounts()) return '';
+  const shown=staffAccounts.slice(0,8);
+  return '<section class="panel account-home"><div class="panel-head"><div><h2>직원 계정</h2><small>'+accountCounts()+'</small></div><a class="button" href="#accounts">계정 관리 '+icon('arrow')+'</a></div>'+
+    (shown.length?'<ul class="account-list">'+shown.map(a=>'<li><span><b>'+esc(a.name || a.id)+'</b><small>'+esc(a.id)+' · '+accountRole[a.role]+'</small></span>'+tag(...accountStatus[a.status])+'</li>').join('')+'</ul>'+
+      (staffAccounts.length>shown.length?'<p class="account-rest">외 '+(staffAccounts.length-shown.length)+'명</p>':''):empty('등록된 직원 계정이 없어요','직원이 로그인 화면에서 계정 등록을 신청하면 여기에 표시돼요.'))+'</section>';
+}
+function setStaffAccounts(info) {
+  const before=JSON.stringify(staffAccounts);
+  staffAccounts=info.accounts ?? null;staffSelf=info.self || '';
+  return before!==JSON.stringify(staffAccounts);
+}
+async function sendAccount(id,action,data={}) {
+  const result=await request('/api/accounts/'+encodeURIComponent(id)+'/'+action,'POST',data);
+  setStaffAccounts(result);render();
+  return result;
+}
+const accountConfirm={
+  reject:['계정 신청 거절','의 계정 신청을 거절할까요? 신청 내용이 삭제되고, 필요하면 다시 신청할 수 있어요.','거절','계정 신청을 거절했어요.'],
+  block:['계정 사용 중지','의 계정을 사용 중지할까요? 로그인된 모든 기기에서 바로 접속이 끊겨요.','사용 중지','계정을 사용 중지했어요.'],
+  reset:['비밀번호 재발급','의 비밀번호를 새로 발급할까요? 기존 비밀번호와 로그인은 바로 끊겨요.','재발급','비밀번호를 재발급했어요.']
+};
+function confirmAccount(id,action) {
+  const account=staffAccounts?.find(a=>a.id===id);
+  if (!account) return;
+  const [title,text,label]=accountConfirm[action];
+  showDialog(title,'<p>‘'+esc(accountTitle(account))+'’'+text+'</p>',button('취소','close','','autofocus')+
+    button(label,'account-confirm','delete-commit','data-id="'+esc(id)+'" data-kind="'+action+'"'));
+}
+async function runAccount(target,id,action) {
+  target.disabled=true;target.setAttribute('aria-busy','true');
+  try {
+    const result=await sendAccount(id,action);
+    if (result.password) showDialog('새 비밀번호','<p>‘'+esc(id)+'’ 직원에게만 전달해 주세요. 이 창을 닫으면 다시 볼 수 없어요.</p><p class="issued-password">'+esc(result.password)+'</p>',button('닫기','close'));
+    else {
+      if (dialog.open) dialog.close();
+      notify({approve:'계정을 승인했어요. 이제 로그인할 수 있어요.',unblock:'계정을 다시 사용할 수 있어요.'}[action] || accountConfirm[action][3]);
+    }
+  } catch(error) {if (dialog.open) msg(error.message);else notify(error.message);}
+  finally {target.disabled=false;target.removeAttribute('aria-busy');}
+}
+function editAccount(id) {
+  const a=staffAccounts?.find(a=>a.id===id);
+  if (!a) return;
+  editor=null;
+  const self=a.id===staffSelf;
+  showDialog('계정 수정','<p class="history-context">'+esc(a.id)+'</p><form id="account-form" data-id="'+esc(a.id)+'"><div class="form-grid">'+
+    field('이름',input(a,'name','maxlength="30" autofocus'))+
+    field('권한',select('role',[['staff','직원'],['admin','관리자']],a.role,self?'disabled':''),{hint:self?'본인의 권한은 바꿀 수 없어요.':'관리자는 직원 계정 관리와 휴지통 영구 삭제를 할 수 있어요.'})+'</div></form>',
+    button('취소','close')+'<button class="button primary" type="submit" form="account-form">저장</button>');
+}
+async function saveAccount(form) {
+  if (form.getAttribute('aria-busy')==='true') return;
+  form.setAttribute('aria-busy','true');msg('');
+  try {await sendAccount(form.dataset.id,'edit',{name:form.elements.name.value,role:form.elements.role.value});dialog.close();notify('계정을 수정했어요.');}
+  catch(error) {msg(error.message);}
+  finally {form.removeAttribute('aria-busy');}
+}
+
+
+let toastTimer;
+function notify(message) {
+  $('toast').textContent=message;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').textContent='',4200);
+}
+async function request(path='/api/records',method='GET',data) {
+  if (data && typeof data==='object') {const {orderHistory,quoteAttachment,...editable}=data;data=editable;}
+  const result=await demoFetch(path,{method,cache:'no-store',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
+  const value=await result.json().catch(()=>({}));
+  if(!result.ok) throw new Error(value.error || '서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+  return value;
+}
+async function load() {
+  state.loading=true; state.error=''; render();
+  try { state.records=(await request()).records; await updateOffice().catch(()=>{}); }
+  catch(error) { state.error=error.message; }
+  finally { state.loading=false; render(); if(!state.error) void syncParcels(); }
+}
+function storeRecord(record) {
+  const i=state.records.findIndex(r=>r.id===record.id);
+  const old=state.records[i];
+  if(i===-1) state.records.push(record); else state.records[i]=record;
+  if(record.kind==='order' && (record.trackingMode!==old?.trackingMode || orderInvoices(record).join()!==orderInvoices(old||{}).join())) void syncParcels();
+}
+async function copyRecord(id) {
+  const text=lookup(id)?.body;
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); notify('문안을 복사했어요.'); }
+  catch {
+    const scratch=document.createElement('textarea');
+    scratch.value=text; scratch.setAttribute('readonly','');
+    (dialog.open?dialog:document.body).append(scratch);
+    scratch.select();
+    const copied=document.execCommand('copy');
+    scratch.remove();
+    if(copied) notify('문안을 복사했어요.');
+    else {
+      showDialog('문안 복사','<label class="field">문안을 선택하고 복사하세요.'+textarea('manual-copy',text,'readonly autofocus')+'</label>',button('닫기','close'));
+      dialog.querySelector('textarea').select();
+    }
+  }
+}
+function addPage() { const kind=newKind[state.page]; if(kind) openEditor(kind); else chooser(); }
+document.addEventListener('click',async event=>{
+  const target=event.target.closest('button[data-action]');
+  if (!target) return;
+  const {action,id,kind,school,event:parentEvent,subtype,mode,occurrenceDate}=target.dataset;
+  if (dialog.querySelector('[aria-busy="true"]')) return;
+  switch(action) {
+    case 'office': await openStorage();break;
+    case 'office-pull': await officeAction(target,'transfer'); break;
+    case 'office-backup': await officeAction(target,'backup'); break;
+    case 'record-history': await openRecordHistory(id); break;
+    case 'history-more': target.disabled=true; await loadArchive(true); break;
+    case 'archive-reload': await loadArchive(); break;
+    case 'restore-record': await restoreFromTrash(target,id); break;
+    case 'purge-record': openPurgeConfirmation(id); break;
+    case 'confirm-purge': await purgeFromTrash(target,id); break;
+    case 'account-approve': await runAccount(target,id,'approve'); break;
+    case 'account-unblock': await runAccount(target,id,'unblock'); break;
+    case 'account-reject': confirmAccount(id,'reject'); break;
+    case 'account-block': confirmAccount(id,'block'); break;
+    case 'account-reset': confirmAccount(id,'reset'); break;
+    case 'account-confirm': await runAccount(target,id,kind); break;
+    case 'account-edit': editAccount(id); break;
+    case 'new': chooser(); break;
+    case 'new-repeat': openEditor('schedule',{repeat:'weekly'}); break;
+    case 'sync-parcels': void syncParcels();break;
+    case 'find-tracking': $('quick-invoice')?.focus();break;
+    case 'import-quotes': openQuoteImport(); break;
+    case 'import-results': renderQuoteImport(); break;
+    case 'review-import': reviewQuoteEntry(Number(target.dataset.index)); break;
+    case 'retry-import': { const entry=quoteImport.entries[Number(target.dataset.index)]; if(entry) await processQuoteEntries([entry]); break; }
+    case 'sales-month':
+      state.salesMonth=id;state.filters.metric='';state.filters.quoteAllDates=false;render();
+      document.querySelector('.sales-bar[data-id="'+id+'"]')?.focus({preventScroll:true});break;
+    case 'sales-filter': {
+      const metric=state.filters.metric===id?'':id;
+      state.filters={...blankFilters(),metric};
+      render();$('results').closest('.panel').scrollIntoView({block:'start'});break;
+    }
+    case 'new-request': openEditor('order',{orderStage:incomingStage,requestDate:today});break;
+    case 'send-quote': {
+      const r=lookup(id);
+      if(r && orderStage(r)===incomingStage) openEditor('order',{...r,orderStage:quoteStages[0],quoteDate:today},id);
+      break;
+    }
+    case 'delivery-date': { const r=lookup(id);if(r) editDeliveryDate(r);break; }
+    case 'new-quote': openEditor('order',{orderStage:quoteStages[0],quoteDate:today}); break;
+    case 'add-page': addPage(); break;
+    case 'create': openEditor(kind,{schoolId:school,eventId:parentEvent,subtype},school || parentEvent); break;
+    case 'detail': openDetail(id,occurrenceDate); break;
+    case 'change-order-stage': {const r=lookup(id);if(r && !r.example) {if(isConfirmedOrder(r)) openOrderCancellation(r);else openEditor('order',r,r.id);}break;}
+    case 'cancel-confirmation': {const r=lookup(id);if(r) openOrderCancellation(r);break;}
+    case 'manage-invoices': {const r=lookup(id);if(r) openInvoiceEditor(r);break;}
+    case 'add-invoice': {
+      const container=$('invoice-inputs');if(!container) break;
+      if(container.children.length>=maxInvoices) {msg('송장번호는 최대 '+maxInvoices+'개까지 등록할 수 있어요.');break;}
+      container.insertAdjacentHTML('beforeend',invoiceInputRow());container.lastElementChild.querySelector('input').focus();break;
+    }
+    case 'remove-invoice': {
+      const row=target.closest('.invoice-input-row'),container=row?.parentElement;if(!row) break;row.remove();
+      if(!container.children.length) container.insertAdjacentHTML('beforeend',invoiceInputRow());
+      container.lastElementChild.querySelector('input').focus();break;
+    }
+    case 'convert-order': {
+      const record=lookup(id);
+      if (record?.kind==='order' && !record.example && quoteStages.slice(0,2).includes(orderStage(record))) openOrderConversion(record);
+      break;
+    }
+    case 'log-contact': {
+      const record=lookup(id);
+      if (record?.kind==='inquiry' && !record.example) contactEditor(record);
+      break;
+    }
+    case 'edit': { const r=lookup(id); if(r) openEditor(r.kind,r,r.id,occurrenceDate); break; }
+    case 'close': dialog.close(); break;
+    case 'cancel-edit': if(editor?.backId) openDetail(editor.backId,editor.occurrenceDate); else dialog.close(); break;
+    case 'samples':
+      state.examples=!state.examples;
+      if (!state.examples) {
+        for (const key of ['school','event']) if(state.filters[key].startsWith('ex-')) state.filters[key]='';
+      }
+      render(); break;
+    case 'filters': state.filters=blankFilters(); render(); document.querySelector('input[data-filter="q"]')?.focus(); break;
+    case 'follow-up-filter':
+      state.filters.followUp=state.filters.followUp===id?'':id;
+      render();
+      document.querySelector('button[data-action="follow-up-filter"][data-id="'+id+'"]')?.focus();
+      break;
+    case 'mode': state.mode=mode; render(); document.querySelector('button[data-mode="'+mode+'"]')?.focus(); break;
+    case 'prev':
+    case 'next':
+    case 'today':
+      state.month=action==='today'?fromISO(today.slice(0,7)+'-01'):new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+(action==='prev'?-1:1),1));
+      renderResults(); document.querySelector('button[data-action="'+action+'"]')?.focus(); break;
+    case 'copy': await copyRecord(id); break;
+    case 'reload': await load(); break;
+    case 'insert-template': {
+      const form=$('record-form');
+      const item=lookup(form?.elements.templateId?.value);
+      if (!item) { msg('불러올 템플릿을 선택해 주세요.'); break; }
+      const body=form.elements.body;
+      const combined=(body.value ? body.value+'\n\n' : '')+item.body;
+      if(combined.length>30000) { msg('본문 입력 한도인 30,000자를 넘어요.'); break; }
+      body.value=combined; body.focus(); msg(''); break;
+    }
+    case 'jump-sales-group': {
+      const group=$('sales-group-'+id),heading=$('sales-heading-'+id);
+      group?.scrollIntoView({block:'start'});
+      heading?.focus({preventScroll:true});
+      break;
+    }
+    case 'delete-checked': openCheckedDeletion();break;
+    case 'delete': {
+      const record=lookup(id);
+      if (record && !record.example) openDeleteConfirmation(record,occurrenceDate);
+      break;
+    }
+    case 'confirm-delete': {
+      const record=lookup(id); if(!record || record.example) break;
+      target.disabled=true; target.setAttribute('aria-busy','true');
+      try {
+        await request('/api/records/'+id,'DELETE',{revision:Number(target.dataset.revision)});
+        selectedQuotes.delete(id); localMissing.delete(id); void updateOffice().catch(()=>{});
+        state.records=state.records.filter(r=>r.id!==id);
+        for(const key of ['school','event']) if(state.filters[key]===id) state.filters[key]='';
+        dialog.close(); render(); $('main').focus({preventScroll:true});
+        notify(record.repeat?'반복 일정의 모든 회차를 휴지통으로 옮겼어요.':'항목을 휴지통으로 옮겼어요.');
+      } catch(error) { msg(error.message); }
+      finally { target.disabled=false; target.removeAttribute('aria-busy'); }
+      break;
+    }
+  }
+});
+document.addEventListener('input',event=>{
+  if (event.target.dataset.filter==='q') { state.filters.q=event.target.value; renderResults(); }
+  if (event.target.name==='date' && event.target.form?.elements.endDate) {
+    event.target.form.elements.endDate.min=event.target.value;
+    event.target.form.elements.repeatUntil.min=event.target.value;
+  }
+  if (event.target.name==='invoices') {
+    event.target.closest('.invoice-input-row').querySelector('.invoice-row-link').innerHTML=trackingLink(event.target.value,'조회');
+    event.target.form.querySelectorAll('input[name="invoices"]').forEach(input=>input.setCustomValidity(''));
+  }
+  if (event.target.id==='quick-invoice') event.target.setCustomValidity('');
+});
+const updating = new Set();
+document.addEventListener('change',async event=>{
+  const el=event.target, key=el.dataset.filter;
+  if (el.matches('.quote-check')) {
+    const rows=el.hasAttribute('data-select-all')?el.closest('.sales-group').querySelectorAll('[data-quote]'):[el];
+    for (const row of rows) {
+      row.checked=el.checked;
+      if (row.checked) selectedQuotes.add(row.dataset.quote);
+      else selectedQuotes.delete(row.dataset.quote);
+    }
+    refreshQuoteChecks();
+    return;
+  }
+  if (el.id==='sales-year' || el.id==='sales-basis') {
+    if (el.id==='sales-year') {state.salesMonth=el.value+state.salesMonth.slice(4);state.filters.metric='';state.filters.quoteAllDates=false;}
+    else {state.salesBasis=el.value; if (state.filters.metric.startsWith('missing')) state.filters.metric='';}
+    render();$(el.id).focus({preventScroll:true});return;
+  }
+  if (el.form?.id==='record-form' && ['delivery','orderStage'].includes(el.name)) syncSaleFields(el.form);
+  if (el.name==='repeat' && el.form?.id==='record-form') {
+    el.form.elements.date.required=Boolean(el.value);
+    el.form.elements.repeatUntil.disabled=!el.value;
+  }
+  if(key && key!=='q') { state.filters[key]=el.value; renderResults(); }
+  const status=el.dataset.status, record=lookup(el.dataset.id);
+  if(!status || !record || record.example || updating.has(record.id)) return;
+  if (status==='delivery' && el.value==='배송완료') {
+    el.value=record.delivery;editDeliveryDate(record);return;
+  }
+  updating.add(record.id);
+  const others=Array.from(document.querySelectorAll('select[data-id="'+record.id+'"]'));
+  others.forEach(select=>select.disabled=true);
+  try {
+    const changes={...record,[status]:el.value};
+    if(status==='delivery' && orderInvoices(record).length) changes.trackingMode='manual';
+    delete changes.contacts;
+    const {record:updated}=await request('/api/records/'+record.id,'PUT',changes);
+    storeRecord(updated);
+    if(['inquiries','logistics'].includes(state.page)) render(); else renderResults();
+    notify(status==='delivery' && updated.trackingMode==='manual'?'수동 관리로 변경했어요. 송장 관리에서 자동 조회를 다시 켤 수 있어요.':'상태를 변경했어요.');
+    document.querySelector('select[data-id="'+record.id+'"][data-status="'+status+'"]')?.focus();
+  } catch(error) { el.value=record[status]; notify(error.message); }
+  finally { updating.delete(record.id); others.forEach(select=>select.disabled=false); }
+});
+async function saveContact(form) {
+  const {id,revision}=form.dataset;
+  const data={...Object.fromEntries(new FormData(form)),revision:Number(revision)};
+  const submit=dialog.querySelector('button[type="submit"]');
+  form.setAttribute('aria-busy','true'); submit.disabled=true; msg('');
+  try {
+    const {record}=await request('/api/records/'+id+'/contacts','POST',data);
+    storeRecord(record); render(); openDetail(id); notify('연락 이력을 저장했어요.');
+  } catch(error) { msg(error.message); }
+  finally { form.removeAttribute('aria-busy'); submit.disabled=false; }
+}
+async function convertOrder(form) {
+  const {id,revision}=form.dataset;
+  const record=lookup(id);
+  if (record?.kind!=='order' || record.example) return;
+  const invoices=collectInvoices(form);if(invoices===null) return;
+  const submit=dialog.querySelector('button[type="submit"]');
+  form.setAttribute('aria-busy','true'); submit.disabled=true; msg('');
+  try {
+    const {record:updated}=await request('/api/records/'+id,'PUT',{
+      ...record, revision:Number(revision), date:form.elements.date.value, invoices, trackingMode:form.elements.trackingMode.value, orderStage:confirmedOrder
+    });
+    storeRecord(updated); render(); openDetail(id); notify('주문으로 전환했어요.');
+  } catch(error) { msg(error.message); }
+  finally { form.removeAttribute('aria-busy'); submit.disabled=false; }
+}
+document.addEventListener('submit',async event=>{
+  const form=event.target;
+  if(form.id==='history-search') {event.preventDefault();archive.q=form.elements.q.value.trim();await loadArchive();return;}
+  if(form.id==='account-form') {event.preventDefault();await saveAccount(form);return;}
+  if(form.id==='delivery-date-form') {event.preventDefault();await saveDeliveryDate(form);return;}
+  if(form.id==='cancel-confirmation-form') {event.preventDefault();if(form.getAttribute('aria-busy')!=='true') await saveOrderCancellation(form);return;}
+  if(form.id==='invoice-form') {event.preventDefault();if(form.getAttribute('aria-busy')!=='true') await saveInvoiceForm(form);return;}
+  if(form.id==='quote-review-form') {event.preventDefault();await saveReviewedQuote(form);return;}
+  if(form.id==='tracking-form') {
+    event.preventDefault();
+    const input=$('quick-invoice'), url=trackingUrl(input.value);
+    if(!url) { input.setCustomValidity('송장번호를 8~20자리 숫자로 입력해 주세요.'); input.reportValidity(); return; }
+    notify(demoTrackingNote);
+    return;
+  }
+  if(form.id==='contact-form') {
+    event.preventDefault();
+    if(form.getAttribute('aria-busy')!=='true') await saveContact(form);
+    return;
+  }
+  if(form.id==='convert-order-form') {
+    event.preventDefault();
+    if(form.getAttribute('aria-busy')!=='true') await convertOrder(form);
+    return;
+  }
+  if(form.id!=='record-form' || !editor) return;
+  event.preventDefault();
+  if(form.getAttribute('aria-busy')==='true') return;
+  const {kind,existing,backId,occurrenceDate}=editor;
+  const data={...Object.fromEntries(new FormData(form)),kind};
+  if(kind==='order' && form.querySelector('#invoice-inputs')) {
+    const invoices=collectInvoices(form);if(invoices===null) return;data.invoices=invoices;
+  }
+  if(existing) data.revision=existing.revision;
+  const submit=dialog.querySelector('button[type="submit"]');
+  form.setAttribute('aria-busy','true'); submit.disabled=true; msg('');
+  try {
+    const {record}=await request('/api/records'+(existing?'/'+existing.id:''),existing?'PUT':'POST',data);
+    storeRecord(record); render(); notify('저장했어요.');
+    openDetail(backId || record.id,occurrenceDate);
+  } catch(error) { msg(error.message); }
+  finally { form.removeAttribute('aria-busy'); submit.disabled=false; }
+});
+function refreshToday() {
+  const date = todayInKorea();
+  if (date === today) return;
+  if (state.salesMonth===today.slice(0,7)) state.salesMonth=date.slice(0,7);
+  today = date;
+  upcomingContactCutoff = exDate(7);
+  if (state.page==='home' || state.page==='inquiries') render();
+  if (state.page==='logistics') render();
+  if (!state.loading && !state.error) void syncParcels();
+  if (state.page !== 'calendar') return;
+  renderResults();
+  const status = $('calendar-detail-status');
+  const record = lookup(status?.dataset.id);
+  if (record) status.innerHTML = scheduleStatusTag(calendarScheduleStatus(representativeOccurrence(record,today,status.dataset.occurrenceDate),today));
+}
+window.addEventListener('hashchange',navigate);
+window.addEventListener('focus',refreshToday);
+window.setInterval(refreshToday, 15000);
+navigate();
+load();
+
+async function deleteCheckedRows(rows,commit) {
+  const current=new Map(checkedSalesRows().map(r=>[r.id,r.revision]));
+  if(rows.some(r=>current.get(r.id)!==r.revision)) {
+    commit.disabled=true;
+    msg('선택한 항목이 변경되어 삭제하지 않았습니다. 창을 닫고 목록을 다시 확인해 주세요.');
+    return;
+  }
+  commit.setAttribute('aria-busy','true');
+  commit.disabled=true;
+  const removed=new Set(), failed=[];
+  // Use the same revision check and PDF cleanup as individual deletion.
+  for(let i=0;i<rows.length;i+=4) {
+    const batch=rows.slice(i,i+4);
+    commit.textContent='삭제 중 '+i+' / '+rows.length;
+    const results=await Promise.allSettled(batch.map(r=>request('/api/records/'+r.id,'DELETE',{revision:r.revision})));
+    results.forEach((result,index)=>{
+      const row=batch[index];
+      if(result.status==='fulfilled' && result.value?.ok) {
+        removed.add(row.id);
+        selectedQuotes.delete(row.id); localMissing.delete(row.id);
+        delete shipmentState.parcels[row.id];
+      } else failed.push(row);
+    });
+  }
+  commit.removeAttribute('aria-busy');
+  state.records=state.records.filter(r=>!removed.has(r.id));
+  render();
+  if(removed.size){void updateOffice().catch(()=>{});void syncParcels()}
+  if(failed.length) {
+    showDialog('삭제 완료 '+removed.size+'건 · 확인 필요 '+failed.length+'건',
+      '<p class="deletion-note">아래 항목은 변경되었거나 삭제 결과를 확인하지 못했습니다. 목록을 새로고침한 후 다시 확인해 주세요.</p>'+deletionList(failed),
+      button('닫기','close')+button('목록 새로고침','reload-sales','primary'));
+    dialog.querySelector('[data-action="reload-sales"]').addEventListener('click',()=>{dialog.close();void load();},{once:true});
+    return;
+  }
+  dialog.close();
+  $('main').focus({preventScroll:true});
+  notify('선택한 견적·주문 '+removed.size+'건을 휴지통으로 옮겼어요.');
+}
+
+const demoTrackingNote='체험판의 송장번호는 가상이라 외부 배송 조회를 열지 않아요.';
+document.addEventListener('click',e=>{if(e.target.closest('[data-demo-tracking]'))notify(demoTrackingNote);});
+
+</script>
+</body></html>
