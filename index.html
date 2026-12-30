@@ -184,6 +184,9 @@ figcaption{margin-top:12px;font-size:15px;opacity:.9}
 .shift td:last-child{font-weight:700;color:var(--lime)}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;line-height:1.5}
 .feats dt{font-weight:700;color:var(--lime);margin-bottom:4px}
+.demo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 40px;margin-top:clamp(36px,4vw,56px)}
+#ops .pill{background:#fff;color:var(--green);border-color:#fff}
+#ops .pill:hover{background:var(--green);color:#fff}
 #ops img{margin-top:32px;width:100%;border-radius:14px 14px 0 0}
 
 footer{background:var(--green);color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:space-between;gap:80px}
@@ -363,6 +366,10 @@ footer canvas.form{position:absolute;scale:1.08}
       <div><dt>자동 백업과 배송 조회</dt><dd>매일 오후 6시 백업, 배송 상태 확인</dd></div>
       <div><dt>시간대별 화면 색상</dt><dd>시간에 따라 흰색·검정·녹색 전환</dd></div>
     </dl>
+    <div class="demo">
+      <p><strong>업무 대시보드 체험판</strong><br>가상 데이터로 주요 기능을 직접 사용해 볼 수 있습니다. 입력한 내용은 저장되지 않습니다.</p>
+      <a class="pill" href="dashboard.html" target="_blank" rel="noopener">대시보드 체험하기</a>
+    </div>
     <img src="images/vise-n-dashboard-133.png" width="2046" height="996" loading="lazy" alt="사내 업무 대시보드 1.3.3의 메인 화면. 왼쪽에 캘린더, 교육사업, 행사 운영, 상담, 판매현황, 변경 이력, 휴지통 메뉴가 있고 오른쪽에 등록 현황과 오늘 처리할 일이 보인다. 숫자는 예시">
   </div>
 </section>
